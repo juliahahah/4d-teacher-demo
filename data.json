@@ -1,0 +1,6285 @@
+{
+ "built": "2026-12-01 11:51",
+ "teachers": [
+  "L4P",
+  "OmniX",
+  "4RC",
+  "Any4D",
+  "Track4World"
+ ],
+ "videos": [
+  {
+   "name": "movi_1453",
+   "meta": {
+    "name": "movi_1453",
+    "source": "MOVi-QA test (Kubric MOVi-E)",
+    "video": "/work/a314581027/4d-rgpt-data-fullscale/MOVi/decoded/videos/movi_e__1453.mp4",
+    "frame_count": 24,
+    "fps": 12.0,
+    "indices": [
+     0,
+     1,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     15,
+     16,
+     18,
+     19,
+     21,
+     23
+    ],
+    "saved": 16,
+    "width": 256,
+    "height": 256
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/movi_1453/L4P/rgb.jpg",
+      "rgb_gif": "assets/movi_1453/L4P/rgb.gif",
+      "depth": "assets/movi_1453/L4P/depth.jpg",
+      "depth_gif": "assets/movi_1453/L4P/depth.gif",
+      "dyn": "assets/movi_1453/L4P/dyn.jpg",
+      "dyn_gif": "assets/movi_1453/L4P/dyn.gif",
+      "flow2d": "assets/movi_1453/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/movi_1453/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/movi_1453/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.54,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.43 – 24.7",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.942",
+      "動態像素比例（分數>0.5）": "12.0%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.54,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.004845699295401573,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.016715690676677927,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.03790608420968056
+      },
+      "dyn": {
+       "value": 0.6385246484300684,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.012580136372027735,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.6948717757293734
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/movi_1453/OmniX/rgb.jpg",
+      "rgb_gif": "assets/movi_1453/OmniX/rgb.gif",
+      "depth": "assets/movi_1453/OmniX/depth.jpg",
+      "depth_gif": "assets/movi_1453/OmniX/depth.gif",
+      "dyn": "assets/movi_1453/OmniX/dyn.jpg",
+      "dyn_gif": "assets/movi_1453/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_1453/OmniX/motion.jpg",
+      "motion_gif": "assets/movi_1453/OmniX/motion.gif",
+      "motionxyz": "assets/movi_1453/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_1453/OmniX/motionxyz.gif",
+      "scene": "assets/movi_1453/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 1.2795588970184326,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.295 – 5.1",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.181",
+      "動態像素比例（分數>0.5）": "19.0%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.0449"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.2795588970184326,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.006813152155905137,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.524161447861906,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9192803854017644,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.5000379768098063,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 86
+      },
+      "camera": {
+       "value": 0.004737901242488628,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.22774654361151442
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/movi_1453/4RC/rgb.jpg",
+      "rgb_gif": "assets/movi_1453/4RC/rgb.gif",
+      "depth": "assets/movi_1453/4RC/depth.jpg",
+      "depth_gif": "assets/movi_1453/4RC/depth.gif",
+      "dyn": "assets/movi_1453/4RC/dyn.jpg",
+      "dyn_gif": "assets/movi_1453/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_1453/4RC/motion.jpg",
+      "motion_gif": "assets/movi_1453/4RC/motion.gif",
+      "motionxyz": "assets/movi_1453/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_1453/4RC/motionxyz.gif",
+      "scene": "assets/movi_1453/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x504",
+      "seconds": 6.517702341079712,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.119 – 2.35",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.103",
+      "動態像素比例（分數>0.5）": "3.9%",
+      "|3D 運動| 中位數 / 99%": "0.000767 / 0.0238"
+     },
+     "metrics": {
+      "speed": {
+       "value": 6.517702341079712,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.002285079099237919,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.3690612502793682,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.8700113082655002,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.5869014793223383,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 88
+      },
+      "camera": {
+       "value": 0.0034309896182069125,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.18497315841916223
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/movi_1453/Any4D/rgb.jpg",
+      "rgb_gif": "assets/movi_1453/Any4D/rgb.gif",
+      "depth": "assets/movi_1453/Any4D/depth.jpg",
+      "depth_gif": "assets/movi_1453/Any4D/depth.gif",
+      "dyn": "assets/movi_1453/Any4D/dyn.jpg",
+      "dyn_gif": "assets/movi_1453/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_1453/Any4D/motion.jpg",
+      "motion_gif": "assets/movi_1453/Any4D/motion.gif",
+      "motionxyz": "assets/movi_1453/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_1453/Any4D/motionxyz.gif",
+      "scene": "assets/movi_1453/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x518",
+      "seconds": 0.41680431365966797,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.07 – 21.7",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.955",
+      "動態像素比例（分數>0.5）": "29.0%",
+      "|3D 運動| 中位數 / 99%": "0.00114 / 1.29"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.41680431365966797,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.008135809194466761,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.21386078597348132,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.8202510619452814,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.6711686640318495,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 78
+      },
+      "camera": {
+       "value": 0.011312711848475139,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.6451098512128173
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/movi_1453/Track4World/rgb.jpg",
+      "rgb_gif": "assets/movi_1453/Track4World/rgb.gif",
+      "depth": "assets/movi_1453/Track4World/depth.jpg",
+      "depth_gif": "assets/movi_1453/Track4World/depth.gif",
+      "dyn": "assets/movi_1453/Track4World/dyn.jpg",
+      "dyn_gif": "assets/movi_1453/Track4World/dyn.gif",
+      "flow2d": "assets/movi_1453/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/movi_1453/Track4World/flow2d.gif",
+      "motion": "assets/movi_1453/Track4World/motion.jpg",
+      "motion_gif": "assets/movi_1453/Track4World/motion.gif",
+      "motionxyz": "assets/movi_1453/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_1453/Track4World/motionxyz.gif",
+      "scene": "assets/movi_1453/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x640",
+      "seconds": 3.937755823135376,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.118 – 2.72",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.076",
+      "動態像素比例（分數>0.5）": "34.4%",
+      "|3D 運動| 中位數 / 99%": "0.00253 / 0.122"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.937755823135376,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.007025809492915869,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.013020802462204883,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.03831576928496361
+      },
+      "dyn": {
+       "value": 0.12183594829826616,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.6981390254026015,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.4929518286179644,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 88
+      },
+      "camera": {
+       "value": 0.011737090591109412,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.3209861032758855
+      }
+     }
+    }
+   },
+   "group": "movi",
+   "qa": {
+    "source": "MOVi-QA test（開放式答案，沒有選項）",
+    "items": [
+     {
+      "id": "0a307657",
+      "task": "mov_count",
+      "kind": "動態",
+      "question": "How many of the objects in this video are moving?",
+      "options": [],
+      "answer": "5"
+     },
+     {
+      "id": "d16d88b5",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "04529983",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "ea7c7f24",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "f37129ff",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "065e36c4",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "a21c98d9",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "67513f70",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "f496a512",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "066bf8bc",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "ba81d42c",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 3",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "1a50505f",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 3",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "1d072129",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 2",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "3d4a6d45",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. The distance between them stays about the same",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "469604b0",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. They move closer together",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "e70695f0",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "3efcd4a5",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "e82aa369",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "932ab50f",
+      "task": "faster",
+      "kind": "動態",
+      "question": "B. Object 2",
+      "options": [],
+      "answer": "B"
+     }
+    ]
+   },
+   "cameras": "assets/movi_1453/cameras.png",
+   "ranks": {
+    "depth": {
+     "4RC": 1,
+     "L4P": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "Any4D": 5
+    },
+    "dyn": {
+     "L4P": 1,
+     "OmniX": 2,
+     "4RC": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "Track4World": 1,
+     "L4P": 2
+    },
+    "motion": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "Track4World": 4
+    },
+    "motionxyz": {
+     "Any4D": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "Track4World": 4
+    },
+    "camera": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "Track4World": 4,
+     "L4P": 5
+    },
+    "speed": {
+     "Any4D": 1,
+     "L4P": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/movi_1453/compare3d.png"
+  },
+  {
+   "name": "movi_5674",
+   "meta": {
+    "name": "movi_5674",
+    "source": "MOVi-QA test (Kubric MOVi-E)",
+    "video": "/work/a314581027/4d-rgpt-data-fullscale/MOVi/decoded/videos/movi_e__5674.mp4",
+    "frame_count": 24,
+    "fps": 12.0,
+    "indices": [
+     0,
+     1,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     15,
+     16,
+     18,
+     19,
+     21,
+     23
+    ],
+    "saved": 16,
+    "width": 256,
+    "height": 256
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/movi_5674/L4P/rgb.jpg",
+      "rgb_gif": "assets/movi_5674/L4P/rgb.gif",
+      "depth": "assets/movi_5674/L4P/depth.jpg",
+      "depth_gif": "assets/movi_5674/L4P/depth.gif",
+      "dyn": "assets/movi_5674/L4P/dyn.jpg",
+      "dyn_gif": "assets/movi_5674/L4P/dyn.gif",
+      "flow2d": "assets/movi_5674/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/movi_5674/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/movi_5674/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "2.32 – 21.7",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.734",
+      "動態像素比例（分數>0.5）": "18.1%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0026478066574782133,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.016271866780443463,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.03015795350074768
+      },
+      "dyn": {
+       "value": 0.9234690733292806,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.013708507858368458,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.7016542174751634
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/movi_5674/OmniX/rgb.jpg",
+      "rgb_gif": "assets/movi_5674/OmniX/rgb.gif",
+      "depth": "assets/movi_5674/OmniX/depth.jpg",
+      "depth_gif": "assets/movi_5674/OmniX/depth.gif",
+      "dyn": "assets/movi_5674/OmniX/dyn.jpg",
+      "dyn_gif": "assets/movi_5674/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5674/OmniX/motion.jpg",
+      "motion_gif": "assets/movi_5674/OmniX/motion.gif",
+      "motionxyz": "assets/movi_5674/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5674/OmniX/motionxyz.gif",
+      "scene": "assets/movi_5674/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8483560085296631,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.354 – 2.77",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.147",
+      "動態像素比例（分數>0.5）": "28.0%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.061"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8483560085296631,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.004197766407996577,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.8948185526158641,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9758447045947805,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.3023552454421836,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 58
+      },
+      "camera": {
+       "value": 0.004897099728101783,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.1391549844064144
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/movi_5674/4RC/rgb.jpg",
+      "rgb_gif": "assets/movi_5674/4RC/rgb.gif",
+      "depth": "assets/movi_5674/4RC/depth.jpg",
+      "depth_gif": "assets/movi_5674/4RC/depth.gif",
+      "dyn": "assets/movi_5674/4RC/dyn.jpg",
+      "dyn_gif": "assets/movi_5674/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5674/4RC/motion.jpg",
+      "motion_gif": "assets/movi_5674/4RC/motion.gif",
+      "motionxyz": "assets/movi_5674/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5674/4RC/motionxyz.gif",
+      "scene": "assets/movi_5674/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x504",
+      "seconds": 5.84740948677063,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.286 – 2.98",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0938",
+      "動態像素比例（分數>0.5）": "13.6%",
+      "|3D 運動| 中位數 / 99%": "0.00083 / 0.0409"
+     },
+     "metrics": {
+      "speed": {
+       "value": 5.84740948677063,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0016563715180382133,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.6930132949369796,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9810311875930822,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.3605940583680187,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 60
+      },
+      "camera": {
+       "value": 0.003235055818102831,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.09178089572464194
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/movi_5674/Any4D/rgb.jpg",
+      "rgb_gif": "assets/movi_5674/Any4D/rgb.gif",
+      "depth": "assets/movi_5674/Any4D/depth.jpg",
+      "depth_gif": "assets/movi_5674/Any4D/depth.gif",
+      "dyn": "assets/movi_5674/Any4D/dyn.jpg",
+      "dyn_gif": "assets/movi_5674/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5674/Any4D/motion.jpg",
+      "motion_gif": "assets/movi_5674/Any4D/motion.gif",
+      "motionxyz": "assets/movi_5674/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5674/Any4D/motionxyz.gif",
+      "scene": "assets/movi_5674/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x518",
+      "seconds": 0.27580761909484863,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.33 – 16.1",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.498",
+      "動態像素比例（分數>0.5）": "27.3%",
+      "|3D 運動| 中位數 / 99%": "0.000894 / 1.25"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.27580761909484863,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.005661312915074018,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.5406368675546588,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9197269223981918,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.4433442049239967,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 60
+      },
+      "camera": {
+       "value": 0.03192028722125984,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.497333854463549
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/movi_5674/Track4World/rgb.jpg",
+      "rgb_gif": "assets/movi_5674/Track4World/rgb.gif",
+      "depth": "assets/movi_5674/Track4World/depth.jpg",
+      "depth_gif": "assets/movi_5674/Track4World/depth.gif",
+      "dyn": "assets/movi_5674/Track4World/dyn.jpg",
+      "dyn_gif": "assets/movi_5674/Track4World/dyn.gif",
+      "flow2d": "assets/movi_5674/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/movi_5674/Track4World/flow2d.gif",
+      "motion": "assets/movi_5674/Track4World/motion.jpg",
+      "motion_gif": "assets/movi_5674/Track4World/motion.gif",
+      "motionxyz": "assets/movi_5674/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5674/Track4World/motionxyz.gif",
+      "scene": "assets/movi_5674/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x640",
+      "seconds": 3.242781162261963,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.287 – 3.01",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0666",
+      "動態像素比例（分數>0.5）": "37.4%",
+      "|3D 運動| 中位數 / 99%": "0.00599 / 0.0583"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.242781162261963,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.015463354997336864,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.016372063614354147,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.0305061973631382
+      },
+      "dyn": {
+       "value": 0.2445040750552106,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.610290478589685,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.31364264367095573,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 62
+      },
+      "camera": {
+       "value": 0.010770635570138732,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.095264894932661
+      }
+     }
+    }
+   },
+   "group": "movi",
+   "qa": {
+    "source": "MOVi-QA test（開放式答案，沒有選項）",
+    "items": [
+     {
+      "id": "f7501024",
+      "task": "mov_count",
+      "kind": "動態",
+      "question": "How many of the objects in this video are moving?",
+      "options": [],
+      "answer": "3"
+     },
+     {
+      "id": "cea37879",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "1887c51b",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "417100be",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "aac91869",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "690655f4",
+      "task": "acceleration",
+      "kind": "動態",
+      "question": "B. It speeds up",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "b3cba2c7",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "c0b46c5f",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "9b58dc58",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "67b1e544",
+      "task": "approach",
+      "kind": "動態",
+      "question": "B. It moves farther away from the camera",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "2101f630",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 2",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "ca07f7c0",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 3",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "026d643c",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 2",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "223feeb0",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. The distance between them stays about the same",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "77bb2e8e",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. They move closer together",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "d41b856a",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "952c2f06",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "A"
+     }
+    ]
+   },
+   "cameras": "assets/movi_5674/cameras.png",
+   "ranks": {
+    "depth": {
+     "4RC": 1,
+     "L4P": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "dyn": {
+     "L4P": 1,
+     "OmniX": 2,
+     "4RC": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "motion": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "Track4World": 4
+    },
+    "motionxyz": {
+     "Any4D": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "OmniX": 4
+    },
+    "camera": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Track4World": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/movi_5674/compare3d.png"
+  },
+  {
+   "name": "movi_5893",
+   "meta": {
+    "name": "movi_5893",
+    "source": "MOVi-QA test (Kubric MOVi-E)",
+    "video": "/work/a314581027/4d-rgpt-data-fullscale/MOVi/decoded/videos/movi_e__5893.mp4",
+    "frame_count": 24,
+    "fps": 12.0,
+    "indices": [
+     0,
+     1,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     15,
+     16,
+     18,
+     19,
+     21,
+     23
+    ],
+    "saved": 16,
+    "width": 256,
+    "height": 256
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/movi_5893/L4P/rgb.jpg",
+      "rgb_gif": "assets/movi_5893/L4P/rgb.gif",
+      "depth": "assets/movi_5893/L4P/depth.jpg",
+      "depth_gif": "assets/movi_5893/L4P/depth.gif",
+      "dyn": "assets/movi_5893/L4P/dyn.jpg",
+      "dyn_gif": "assets/movi_5893/L4P/dyn.gif",
+      "flow2d": "assets/movi_5893/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/movi_5893/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/movi_5893/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "3.71 – 6.39",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.313",
+      "動態像素比例（分數>0.5）": "3.2%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0010658210376277566,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.00642799234754222,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.010185918770730495
+      },
+      "dyn": {
+       "value": 0.7203652456391373,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.014911982255581971,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.2824378441076418
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/movi_5893/OmniX/rgb.jpg",
+      "rgb_gif": "assets/movi_5893/OmniX/rgb.gif",
+      "depth": "assets/movi_5893/OmniX/depth.jpg",
+      "depth_gif": "assets/movi_5893/OmniX/depth.gif",
+      "dyn": "assets/movi_5893/OmniX/dyn.jpg",
+      "dyn_gif": "assets/movi_5893/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5893/OmniX/motion.jpg",
+      "motion_gif": "assets/movi_5893/OmniX/motion.gif",
+      "motionxyz": "assets/movi_5893/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5893/OmniX/motionxyz.gif",
+      "scene": "assets/movi_5893/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8388667106628418,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.763 – 1.16",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0524",
+      "動態像素比例（分數>0.5）": "4.2%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.00787"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8388667106628418,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.001275745795424543,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.41259218318243285,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9434899799381365,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.44215388643990255,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 52
+      },
+      "camera": {
+       "value": 0.013306884332777857,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.32380088962333964
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/movi_5893/4RC/rgb.jpg",
+      "rgb_gif": "assets/movi_5893/4RC/rgb.gif",
+      "depth": "assets/movi_5893/4RC/depth.jpg",
+      "depth_gif": "assets/movi_5893/4RC/depth.gif",
+      "dyn": "assets/movi_5893/4RC/dyn.jpg",
+      "dyn_gif": "assets/movi_5893/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5893/4RC/motion.jpg",
+      "motion_gif": "assets/movi_5893/4RC/motion.gif",
+      "motionxyz": "assets/movi_5893/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5893/4RC/motionxyz.gif",
+      "scene": "assets/movi_5893/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x504",
+      "seconds": 5.745073080062866,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.703 – 1.3",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0539",
+      "動態像素比例（分數>0.5）": "0.3%",
+      "|3D 運動| 中位數 / 99%": "0.000823 / 0.00678"
+     },
+     "metrics": {
+      "speed": {
+       "value": 5.745073080062866,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0006500313756987453,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.04412946561916522,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9306071917394209,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.721862773220755,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 54
+      },
+      "camera": {
+       "value": 0.00528710237549139,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.29085091416421627
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/movi_5893/Any4D/rgb.jpg",
+      "rgb_gif": "assets/movi_5893/Any4D/rgb.gif",
+      "depth": "assets/movi_5893/Any4D/depth.jpg",
+      "depth_gif": "assets/movi_5893/Any4D/depth.gif",
+      "dyn": "assets/movi_5893/Any4D/dyn.jpg",
+      "dyn_gif": "assets/movi_5893/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5893/Any4D/motion.jpg",
+      "motion_gif": "assets/movi_5893/Any4D/motion.gif",
+      "motionxyz": "assets/movi_5893/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5893/Any4D/motionxyz.gif",
+      "scene": "assets/movi_5893/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x518",
+      "seconds": 0.2751963138580322,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "2.45 – 4.18",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.22",
+      "動態像素比例（分數>0.5）": "1.6%",
+      "|3D 運動| 中位數 / 99%": "0.000909 / 0.074"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.2751963138580322,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0013506282471688782,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.2307145381436283,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9375113829776451,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.513056780568924,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 70
+      },
+      "camera": {
+       "value": 0.0588266861916534,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.35180858397154124
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/movi_5893/Track4World/rgb.jpg",
+      "rgb_gif": "assets/movi_5893/Track4World/rgb.gif",
+      "depth": "assets/movi_5893/Track4World/depth.jpg",
+      "depth_gif": "assets/movi_5893/Track4World/depth.gif",
+      "dyn": "assets/movi_5893/Track4World/dyn.jpg",
+      "dyn_gif": "assets/movi_5893/Track4World/dyn.gif",
+      "flow2d": "assets/movi_5893/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/movi_5893/Track4World/flow2d.gif",
+      "motion": "assets/movi_5893/Track4World/motion.jpg",
+      "motion_gif": "assets/movi_5893/Track4World/motion.gif",
+      "motionxyz": "assets/movi_5893/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_5893/Track4World/motionxyz.gif",
+      "scene": "assets/movi_5893/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x640",
+      "seconds": 3.254890203475952,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.724 – 1.31",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0465",
+      "動態像素比例（分數>0.5）": "0.3%",
+      "|3D 運動| 中位數 / 99%": "0.003 / 0.0108"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.254890203475952,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0019162932876497507,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.006913563035020964,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.010443148203194141
+      },
+      "dyn": {
+       "value": 0.04760235035599903,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.6902307466146392,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.5289005232490515,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 54
+      },
+      "camera": {
+       "value": 0.034136598411399106,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.30674568898496885
+      }
+     }
+    }
+   },
+   "group": "movi",
+   "qa": {
+    "source": "MOVi-QA test（開放式答案，沒有選項）",
+    "items": [
+     {
+      "id": "12f402cb",
+      "task": "mov_count",
+      "kind": "動態",
+      "question": "How many of the objects in this video are moving?",
+      "options": [],
+      "answer": "1"
+     },
+     {
+      "id": "a2279e95",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "7504b5d0",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "237d0d09",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "0da19ebc",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "2f663489",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "3da09223",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "35dfebf4",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "f5300328",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "da35f6a1",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 3",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "a6db3a36",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 3",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "3a434243",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 2",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "9a54cfae",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. The distance between them stays about the same",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "304e2cf7",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. The distance between them stays about the same",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "19b8dec4",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. They move farther apart",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "d7117825",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "25958f04",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "e90d8fec",
+      "task": "out_of_view",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "86feaae1",
+      "task": "out_of_view",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     }
+    ]
+   },
+   "cameras": "assets/movi_5893/cameras.png",
+   "ranks": {
+    "depth": {
+     "4RC": 1,
+     "L4P": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "dyn": {
+     "L4P": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "Track4World": 4,
+     "4RC": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "motion": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "Track4World": 4
+    },
+    "motionxyz": {
+     "4RC": 1,
+     "Track4World": 2,
+     "Any4D": 3,
+     "OmniX": 4
+    },
+    "camera": {
+     "4RC": 1,
+     "OmniX": 2,
+     "L4P": 3,
+     "Track4World": 4,
+     "Any4D": 5
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/movi_5893/compare3d.png"
+  },
+  {
+   "name": "movi_646",
+   "meta": {
+    "name": "movi_646",
+    "source": "MOVi-QA test (Kubric MOVi-E)",
+    "video": "/work/a314581027/4d-rgpt-data-fullscale/MOVi/decoded/videos/movi_e__646.mp4",
+    "frame_count": 24,
+    "fps": 12.0,
+    "indices": [
+     0,
+     1,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     15,
+     16,
+     18,
+     19,
+     21,
+     23
+    ],
+    "saved": 16,
+    "width": 256,
+    "height": 256
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/movi_646/L4P/rgb.jpg",
+      "rgb_gif": "assets/movi_646/L4P/rgb.gif",
+      "depth": "assets/movi_646/L4P/depth.jpg",
+      "depth_gif": "assets/movi_646/L4P/depth.gif",
+      "dyn": "assets/movi_646/L4P/dyn.jpg",
+      "dyn_gif": "assets/movi_646/L4P/dyn.gif",
+      "flow2d": "assets/movi_646/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/movi_646/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/movi_646/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "2.33 – 20.2",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.718",
+      "動態像素比例（分數>0.5）": "9.4%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0021279684733599424,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.014737541845700057,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.0286711473017931
+      },
+      "dyn": {
+       "value": 0.908987806806817,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.011926029213484807,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.4650725771172115
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/movi_646/OmniX/rgb.jpg",
+      "rgb_gif": "assets/movi_646/OmniX/rgb.gif",
+      "depth": "assets/movi_646/OmniX/depth.jpg",
+      "depth_gif": "assets/movi_646/OmniX/depth.gif",
+      "dyn": "assets/movi_646/OmniX/dyn.jpg",
+      "dyn_gif": "assets/movi_646/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_646/OmniX/motion.jpg",
+      "motion_gif": "assets/movi_646/OmniX/motion.gif",
+      "motionxyz": "assets/movi_646/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_646/OmniX/motionxyz.gif",
+      "scene": "assets/movi_646/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8421990871429443,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.596 – 1.92",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.142",
+      "動態像素比例（分數>0.5）": "18.6%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.066"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8421990871429443,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0021945591697311003,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.6660766805870351,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9778676509601538,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.7425297905352618,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 61
+      },
+      "camera": {
+       "value": 0.003489583437676035,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.11423348919210088
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/movi_646/4RC/rgb.jpg",
+      "rgb_gif": "assets/movi_646/4RC/rgb.gif",
+      "depth": "assets/movi_646/4RC/depth.jpg",
+      "depth_gif": "assets/movi_646/4RC/depth.gif",
+      "dyn": "assets/movi_646/4RC/dyn.jpg",
+      "dyn_gif": "assets/movi_646/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_646/4RC/motion.jpg",
+      "motion_gif": "assets/movi_646/4RC/motion.gif",
+      "motionxyz": "assets/movi_646/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_646/4RC/motionxyz.gif",
+      "scene": "assets/movi_646/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x504",
+      "seconds": 5.752056360244751,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.349 – 3.04",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.106",
+      "動態像素比例（分數>0.5）": "5.9%",
+      "|3D 運動| 中位數 / 99%": "0.000805 / 0.0523"
+     },
+     "metrics": {
+      "speed": {
+       "value": 5.752056360244751,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.001408026204444468,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.573744555491787,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.976325298857054,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.7964212047011557,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 65
+      },
+      "camera": {
+       "value": 0.004090564495970921,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.03400681819126637
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/movi_646/Any4D/rgb.jpg",
+      "rgb_gif": "assets/movi_646/Any4D/rgb.gif",
+      "depth": "assets/movi_646/Any4D/depth.jpg",
+      "depth_gif": "assets/movi_646/Any4D/depth.gif",
+      "dyn": "assets/movi_646/Any4D/dyn.jpg",
+      "dyn_gif": "assets/movi_646/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_646/Any4D/motion.jpg",
+      "motion_gif": "assets/movi_646/Any4D/motion.gif",
+      "motionxyz": "assets/movi_646/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_646/Any4D/motionxyz.gif",
+      "scene": "assets/movi_646/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x518",
+      "seconds": 0.27485179901123047,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.59 – 14.9",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.486",
+      "動態像素比例（分數>0.5）": "10.1%",
+      "|3D 運動| 中位數 / 99%": "0.000853 / 1.33"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.27485179901123047,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.00458933267020758,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.44508490664627154,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9520038601461394,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.6249044045990766,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 47
+      },
+      "camera": {
+       "value": 0.014397390007056095,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.4318708531943149
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/movi_646/Track4World/rgb.jpg",
+      "rgb_gif": "assets/movi_646/Track4World/rgb.gif",
+      "depth": "assets/movi_646/Track4World/depth.jpg",
+      "depth_gif": "assets/movi_646/Track4World/depth.gif",
+      "dyn": "assets/movi_646/Track4World/dyn.jpg",
+      "dyn_gif": "assets/movi_646/Track4World/dyn.gif",
+      "flow2d": "assets/movi_646/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/movi_646/Track4World/flow2d.gif",
+      "motion": "assets/movi_646/Track4World/motion.jpg",
+      "motion_gif": "assets/movi_646/Track4World/motion.gif",
+      "motionxyz": "assets/movi_646/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/movi_646/Track4World/motionxyz.gif",
+      "scene": "assets/movi_646/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x640",
+      "seconds": 3.242863893508911,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.32 – 3.19",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0743",
+      "動態像素比例（分數>0.5）": "20.9%",
+      "|3D 運動| 中位數 / 99%": "0.00313 / 0.039"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.242863893508911,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.009820281527936459,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.012940848744779281,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.02928304113447666
+      },
+      "dyn": {
+       "value": 0.18665285797950043,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.8040643469841646,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.7642011472507726,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 65
+      },
+      "camera": {
+       "value": 0.007803391733693334,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.053032981075128126
+      }
+     }
+    }
+   },
+   "group": "movi",
+   "qa": {
+    "source": "MOVi-QA test（開放式答案，沒有選項）",
+    "items": [
+     {
+      "id": "bd88e596",
+      "task": "mov_count",
+      "kind": "動態",
+      "question": "How many of the objects in this video are moving?",
+      "options": [],
+      "answer": "3"
+     },
+     {
+      "id": "8de694ca",
+      "task": "motion_dir",
+      "kind": "動態",
+      "question": "B. to the right",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "beac03ee",
+      "task": "motion_dir",
+      "kind": "動態",
+      "question": "B. to the left",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "16bf6676",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "850b153c",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "853a95d2",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "87bf95d8",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "3b489c77",
+      "task": "static_fp",
+      "kind": "動態",
+      "question": "B. It stays in place; only the camera moves",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "9f883aa8",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "450bc4d7",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "223cffc2",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "44082faf",
+      "task": "rotation",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "A"
+     },
+     {
+      "id": "c2d83d05",
+      "task": "approach",
+      "kind": "動態",
+      "question": "B. It moves farther away from the camera",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "c1a86189",
+      "task": "approach",
+      "kind": "動態",
+      "question": "B. It moves farther away from the camera",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "ae53b01d",
+      "task": "dimension",
+      "kind": "動態",
+      "question": "C. Object 2",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "e231e045",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. They move farther apart",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "105201ac",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. They move farther apart",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "2f85662f",
+      "task": "rel_motion",
+      "kind": "動態",
+      "question": "C. They move closer together",
+      "options": [],
+      "answer": "C"
+     },
+     {
+      "id": "e02ea2b3",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "35618d88",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "fec2cb4c",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. No",
+      "options": [],
+      "answer": "B"
+     },
+     {
+      "id": "cd1becb6",
+      "task": "collision",
+      "kind": "動態",
+      "question": "B. Yes",
+      "options": [],
+      "answer": "A"
+     }
+    ]
+   },
+   "cameras": "assets/movi_646/cameras.png",
+   "ranks": {
+    "depth": {
+     "4RC": 1,
+     "L4P": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "dyn": {
+     "L4P": 1,
+     "OmniX": 2,
+     "4RC": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "Track4World": 1,
+     "L4P": 2
+    },
+    "motion": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "Track4World": 4
+    },
+    "motionxyz": {
+     "4RC": 1,
+     "Track4World": 2,
+     "OmniX": 3,
+     "Any4D": 4
+    },
+    "camera": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/movi_646/compare3d.png"
+  },
+  {
+   "name": "r4d_davis_camel",
+   "meta": {
+    "name": "r4d_davis_camel",
+    "source": "R4D-Bench (VLM4D / DAVIS)",
+    "video": "/work/a314581027/4d-rgpt-data/R4D-Bench/videos/vlm4d/videos_real/davis/camel.mp4",
+    "frame_count": 90,
+    "fps": 24.0,
+    "indices": [
+     0,
+     5,
+     11,
+     17,
+     23,
+     29,
+     35,
+     41,
+     47,
+     53,
+     59,
+     65,
+     71,
+     77,
+     83,
+     89
+    ],
+    "saved": 16,
+    "width": 854,
+    "height": 480
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/L4P/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_camel/L4P/rgb.gif",
+      "depth": "assets/r4d_davis_camel/L4P/depth.jpg",
+      "depth_gif": "assets/r4d_davis_camel/L4P/depth.gif",
+      "dyn": "assets/r4d_davis_camel/L4P/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_camel/L4P/dyn.gif",
+      "flow2d": "assets/r4d_davis_camel/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_davis_camel/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/r4d_davis_camel/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "3.9 – 10.6",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.201",
+      "動態像素比例（分數>0.5）": "13.4%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.007428660523146391,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.03852757138430861,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.09954553097486496
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/OmniX/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_camel/OmniX/rgb.gif",
+      "depth": "assets/r4d_davis_camel/OmniX/depth.jpg",
+      "depth_gif": "assets/r4d_davis_camel/OmniX/depth.gif",
+      "dyn": "assets/r4d_davis_camel/OmniX/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_camel/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_camel/OmniX/motion.jpg",
+      "motion_gif": "assets/r4d_davis_camel/OmniX/motion.gif",
+      "motionxyz": "assets/r4d_davis_camel/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_camel/OmniX/motionxyz.gif",
+      "scene": "assets/r4d_davis_camel/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 1.2525787353515625,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.643 – 1.99",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.00949",
+      "動態像素比例（分數>0.5）": "13.4%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.0188"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.2525787353515625,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.010849526393578833,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/4RC/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_camel/4RC/rgb.gif",
+      "depth": "assets/r4d_davis_camel/4RC/depth.jpg",
+      "depth_gif": "assets/r4d_davis_camel/4RC/depth.gif",
+      "dyn": "assets/r4d_davis_camel/4RC/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_camel/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_camel/4RC/motion.jpg",
+      "motion_gif": "assets/r4d_davis_camel/4RC/motion.gif",
+      "motionxyz": "assets/r4d_davis_camel/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_camel/4RC/motionxyz.gif",
+      "scene": "assets/r4d_davis_camel/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x280",
+      "seconds": 3.217944860458374,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.633 – 2.29",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0192",
+      "動態像素比例（分數>0.5）": "9.6%",
+      "|3D 運動| 中位數 / 99%": "0.0012 / 0.0295"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.217944860458374,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.009779548272490501,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/Any4D/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_camel/Any4D/rgb.gif",
+      "depth": "assets/r4d_davis_camel/Any4D/depth.jpg",
+      "depth_gif": "assets/r4d_davis_camel/Any4D/depth.gif",
+      "dyn": "assets/r4d_davis_camel/Any4D/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_camel/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_camel/Any4D/motion.jpg",
+      "motion_gif": "assets/r4d_davis_camel/Any4D/motion.gif",
+      "motionxyz": "assets/r4d_davis_camel/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_camel/Any4D/motionxyz.gif",
+      "scene": "assets/r4d_davis_camel/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x294",
+      "seconds": 0.16215181350708008,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "6.59 – 26.7",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.45",
+      "動態像素比例（分數>0.5）": "76.2%",
+      "|3D 運動| 中位數 / 99%": "0.965 / 3.69"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.16215181350708008,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.009562205445015402,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/Track4World/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_camel/Track4World/rgb.gif",
+      "depth": "assets/r4d_davis_camel/Track4World/depth.jpg",
+      "depth_gif": "assets/r4d_davis_camel/Track4World/depth.gif",
+      "dyn": "assets/r4d_davis_camel/Track4World/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_camel/Track4World/dyn.gif",
+      "flow2d": "assets/r4d_davis_camel/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_davis_camel/Track4World/flow2d.gif",
+      "motion": "assets/r4d_davis_camel/Track4World/motion.jpg",
+      "motion_gif": "assets/r4d_davis_camel/Track4World/motion.gif",
+      "motionxyz": "assets/r4d_davis_camel/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_camel/Track4World/motionxyz.gif",
+      "scene": "assets/r4d_davis_camel/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x320",
+      "seconds": 1.4806561470031738,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.525 – 1.8",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0133",
+      "動態像素比例（分數>0.5）": "2.1%",
+      "|3D 運動| 中位數 / 99%": "0.00263 / 0.0132"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.4806561470031738,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.005756760016083717,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.044444460735427425,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.11659841239452362
+      }
+     }
+    }
+   },
+   "group": "r4d",
+   "qa": {
+    "source": "R4D-Bench",
+    "items": [
+     {
+      "id": "validation_90",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "From the camera perspective, what direction is the camel in the foreground moving towards?",
+      "options": [
+       "not moving",
+       "left",
+       "uphill",
+       "right"
+      ],
+      "answer": "right",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_90.png"
+     },
+     {
+      "id": "validation_91",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "From the camera perspective, what direction is the camel in the background moving towards?",
+      "options": [
+       "right",
+       "left",
+       "not moving",
+       "away from the camera"
+      ],
+      "answer": "not moving",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_91.png"
+     },
+     {
+      "id": "validation_92",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "Is the camel in the foreground moving forwards or backwards from its own perspective?",
+      "options": [
+       "forwards",
+       "there are no camels in the video",
+       "not moving",
+       "backwards"
+      ],
+      "answer": "forwards",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_92.png"
+     },
+     {
+      "id": "validation_93",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "Is the camel in the background moving forwards or backwards from its own perspective?",
+      "options": [
+       "there are no camels in the video",
+       "forwards",
+       "backwards",
+       "not moving"
+      ],
+      "answer": "not moving",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_93.png"
+     },
+     {
+      "id": "validation_94",
+      "task": "Rotational",
+      "kind": "動態",
+      "question": "Is the camel in the foreground turning to the left or right from its own perspective?",
+      "options": [
+       "not moving",
+       "right",
+       "moving straight and not turning",
+       "left"
+      ],
+      "answer": "left",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_94.png"
+     },
+     {
+      "id": "validation_95",
+      "task": "Rotational",
+      "kind": "動態",
+      "question": "Is the camel in the background turning to the left or right from its own perspective?",
+      "options": [
+       "not moving",
+       "moving straight and not turning",
+       "right",
+       "left"
+      ],
+      "answer": "not moving",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_95.png"
+     },
+     {
+      "id": "validation_96",
+      "task": "False Positives",
+      "kind": "動態",
+      "question": "How many camels are walking to the left?",
+      "options": [
+       "1",
+       "2",
+       "3",
+       "0"
+      ],
+      "answer": "0",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_96.png"
+     },
+     {
+      "id": "validation_97",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "How many camels are walking to the right?",
+      "options": [
+       "1",
+       "2",
+       "0",
+       "3"
+      ],
+      "answer": "1",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_97.png"
+     },
+     {
+      "id": "validation_98",
+      "task": "Counting",
+      "kind": "動態",
+      "question": "How many camels are standing in place?",
+      "options": [
+       "0",
+       "2",
+       "3",
+       "1"
+      ],
+      "answer": "1",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_camel/som/validation_98.png"
+     }
+    ]
+   },
+   "cameras": "assets/r4d_davis_camel/cameras.png",
+   "ranks": {
+    "depth": {
+     "Track4World": 1,
+     "L4P": 2,
+     "Any4D": 3,
+     "4RC": 4,
+     "OmniX": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/r4d_davis_camel/compare3d.png"
+  },
+  {
+   "name": "r4d_davis_dog-control",
+   "meta": {
+    "name": "r4d_davis_dog-control",
+    "source": "R4D-Bench (VLM4D / DAVIS)",
+    "video": "/work/a314581027/4d-rgpt-data/R4D-Bench/videos/vlm4d/videos_real/davis/dog-control.mp4",
+    "frame_count": 60,
+    "fps": 24.0,
+    "indices": [
+     0,
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35,
+     39,
+     43,
+     47,
+     51,
+     55,
+     59
+    ],
+    "saved": 16,
+    "width": 854,
+    "height": 480
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/L4P/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_dog-control/L4P/rgb.gif",
+      "depth": "assets/r4d_davis_dog-control/L4P/depth.jpg",
+      "depth_gif": "assets/r4d_davis_dog-control/L4P/depth.gif",
+      "dyn": "assets/r4d_davis_dog-control/L4P/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_dog-control/L4P/dyn.gif",
+      "flow2d": "assets/r4d_davis_dog-control/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_davis_dog-control/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/r4d_davis_dog-control/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "3.32 – 16.5",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.216",
+      "動態像素比例（分數>0.5）": "19.7%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.01212171372026205,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.04147158102136978,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.07436002045869827
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/OmniX/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_dog-control/OmniX/rgb.gif",
+      "depth": "assets/r4d_davis_dog-control/OmniX/depth.jpg",
+      "depth_gif": "assets/r4d_davis_dog-control/OmniX/depth.gif",
+      "dyn": "assets/r4d_davis_dog-control/OmniX/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_dog-control/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_dog-control/OmniX/motion.jpg",
+      "motion_gif": "assets/r4d_davis_dog-control/OmniX/motion.gif",
+      "motionxyz": "assets/r4d_davis_dog-control/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_dog-control/OmniX/motionxyz.gif",
+      "scene": "assets/r4d_davis_dog-control/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8491711616516113,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.337 – 2.87",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0162",
+      "動態像素比例（分數>0.5）": "20.3%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.0282"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8491711616516113,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.01221210084522639,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/4RC/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_dog-control/4RC/rgb.gif",
+      "depth": "assets/r4d_davis_dog-control/4RC/depth.jpg",
+      "depth_gif": "assets/r4d_davis_dog-control/4RC/depth.gif",
+      "dyn": "assets/r4d_davis_dog-control/4RC/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_dog-control/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_dog-control/4RC/motion.jpg",
+      "motion_gif": "assets/r4d_davis_dog-control/4RC/motion.gif",
+      "motionxyz": "assets/r4d_davis_dog-control/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_dog-control/4RC/motionxyz.gif",
+      "scene": "assets/r4d_davis_dog-control/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x280",
+      "seconds": 3.1620564460754395,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.317 – 2.46",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0321",
+      "動態像素比例（分數>0.5）": "9.7%",
+      "|3D 運動| 中位數 / 99%": "0.00239 / 0.0399"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.1620564460754395,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.007401740178465843,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/Any4D/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_dog-control/Any4D/rgb.gif",
+      "depth": "assets/r4d_davis_dog-control/Any4D/depth.jpg",
+      "depth_gif": "assets/r4d_davis_dog-control/Any4D/depth.gif",
+      "dyn": "assets/r4d_davis_dog-control/Any4D/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_dog-control/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_dog-control/Any4D/motion.jpg",
+      "motion_gif": "assets/r4d_davis_dog-control/Any4D/motion.gif",
+      "motionxyz": "assets/r4d_davis_dog-control/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_dog-control/Any4D/motionxyz.gif",
+      "scene": "assets/r4d_davis_dog-control/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x294",
+      "seconds": 0.15590834617614746,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.33 – 20.1",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.607",
+      "動態像素比例（分數>0.5）": "22.3%",
+      "|3D 運動| 中位數 / 99%": "0.00154 / 1.64"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.15590834617614746,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.012843901455557432,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/Track4World/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_dog-control/Track4World/rgb.gif",
+      "depth": "assets/r4d_davis_dog-control/Track4World/depth.jpg",
+      "depth_gif": "assets/r4d_davis_dog-control/Track4World/depth.gif",
+      "dyn": "assets/r4d_davis_dog-control/Track4World/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_dog-control/Track4World/dyn.gif",
+      "flow2d": "assets/r4d_davis_dog-control/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_davis_dog-control/Track4World/flow2d.gif",
+      "motion": "assets/r4d_davis_dog-control/Track4World/motion.jpg",
+      "motion_gif": "assets/r4d_davis_dog-control/Track4World/motion.gif",
+      "motionxyz": "assets/r4d_davis_dog-control/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_dog-control/Track4World/motionxyz.gif",
+      "scene": "assets/r4d_davis_dog-control/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x320",
+      "seconds": 1.4531610012054443,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.276 – 2.22",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.024",
+      "動態像素比例（分數>0.5）": "6.7%",
+      "|3D 運動| 中位數 / 99%": "0.00327 / 0.0244"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.4531610012054443,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.004652183968573809,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.043087529202600255,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.08355582505464554
+      }
+     }
+    }
+   },
+   "group": "r4d",
+   "qa": {
+    "source": "R4D-Bench",
+    "items": [
+     {
+      "id": "validation_221",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "Is the woman with the microphone coming closer or moving further away?",
+      "options": [
+       "left",
+       "coming closer",
+       "not moving",
+       "right"
+      ],
+      "answer": "coming closer",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_dog-control/som/validation_221.png"
+     },
+     {
+      "id": "validation_222",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "Is the dog coming closer or moving further away?",
+      "options": [
+       "right",
+       "not moving",
+       "left",
+       "coming closer"
+      ],
+      "answer": "coming closer",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_dog-control/som/validation_222.png"
+     },
+     {
+      "id": "validation_223",
+      "task": "False Positives",
+      "kind": "動態",
+      "question": "Is the police officer coming closer or moving further away?",
+      "options": [
+       "backwards",
+       "towards",
+       "not sure",
+       "staying in place"
+      ],
+      "answer": "staying in place",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_dog-control/som/validation_223.png"
+     },
+     {
+      "id": "validation_224",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "What direction is the police officer moving towards?",
+      "options": [
+       "staying in place",
+       "not sure",
+       "backwards",
+       "towards"
+      ],
+      "answer": "staying in place",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_dog-control/som/validation_224.png"
+     },
+     {
+      "id": "validation_225",
+      "task": "Rotational",
+      "kind": "動態",
+      "question": "Is the woman with the microphone spinning clockwise or counter-clockwise?",
+      "options": [
+       "clockwise",
+       "not spinning",
+       "not moving",
+       "counter-clockwise"
+      ],
+      "answer": "not spinning",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_dog-control/som/validation_225.png"
+     },
+     {
+      "id": "validation_226",
+      "task": "False Positives",
+      "kind": "動態",
+      "question": "Is the police officer spinning clockwise or counter-clockwise?",
+      "options": [
+       "clockwise",
+       "not spinning",
+       "counter-clockwise",
+       "towards"
+      ],
+      "answer": "not spinning",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_dog-control/som/validation_226.png"
+     }
+    ]
+   },
+   "cameras": "assets/r4d_davis_dog-control/cameras.png",
+   "ranks": {
+    "depth": {
+     "Track4World": 1,
+     "4RC": 2,
+     "L4P": 3,
+     "OmniX": 4,
+     "Any4D": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/r4d_davis_dog-control/compare3d.png"
+  },
+  {
+   "name": "r4d_davis_skate-park",
+   "meta": {
+    "name": "r4d_davis_skate-park",
+    "source": "R4D-Bench (VLM4D / DAVIS)",
+    "video": "/work/a314581027/4d-rgpt-data/R4D-Bench/videos/vlm4d/videos_real/davis/skate-park.mp4",
+    "frame_count": 80,
+    "fps": 24.0,
+    "indices": [
+     0,
+     5,
+     10,
+     15,
+     21,
+     26,
+     31,
+     36,
+     42,
+     47,
+     52,
+     57,
+     63,
+     68,
+     73,
+     79
+    ],
+    "saved": 16,
+    "width": 854,
+    "height": 480
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/L4P/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_skate-park/L4P/rgb.gif",
+      "depth": "assets/r4d_davis_skate-park/L4P/depth.jpg",
+      "depth_gif": "assets/r4d_davis_skate-park/L4P/depth.gif",
+      "dyn": "assets/r4d_davis_skate-park/L4P/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_skate-park/L4P/dyn.gif",
+      "flow2d": "assets/r4d_davis_skate-park/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_davis_skate-park/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/r4d_davis_skate-park/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "2.85 – 22.6",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.182",
+      "動態像素比例（分數>0.5）": "0.2%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0044206008315086365,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.01656021317409895,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.05411862954497337
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/OmniX/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_skate-park/OmniX/rgb.gif",
+      "depth": "assets/r4d_davis_skate-park/OmniX/depth.jpg",
+      "depth_gif": "assets/r4d_davis_skate-park/OmniX/depth.gif",
+      "dyn": "assets/r4d_davis_skate-park/OmniX/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_skate-park/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_skate-park/OmniX/motion.jpg",
+      "motion_gif": "assets/r4d_davis_skate-park/OmniX/motion.gif",
+      "motionxyz": "assets/r4d_davis_skate-park/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_skate-park/OmniX/motionxyz.gif",
+      "scene": "assets/r4d_davis_skate-park/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8422574996948242,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.257 – 5.4",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0168",
+      "動態像素比例（分數>0.5）": "1.0%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.00168"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8422574996948242,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.011541479328806635,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/4RC/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_skate-park/4RC/rgb.gif",
+      "depth": "assets/r4d_davis_skate-park/4RC/depth.jpg",
+      "depth_gif": "assets/r4d_davis_skate-park/4RC/depth.gif",
+      "dyn": "assets/r4d_davis_skate-park/4RC/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_skate-park/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_skate-park/4RC/motion.jpg",
+      "motion_gif": "assets/r4d_davis_skate-park/4RC/motion.gif",
+      "motionxyz": "assets/r4d_davis_skate-park/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_skate-park/4RC/motionxyz.gif",
+      "scene": "assets/r4d_davis_skate-park/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x280",
+      "seconds": 3.1617560386657715,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.506 – 1.94",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0343",
+      "動態像素比例（分數>0.5）": "1.0%",
+      "|3D 運動| 中位數 / 99%": "0.00111 / 0.0155"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.1617560386657715,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.006403489038348198,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/Any4D/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_skate-park/Any4D/rgb.gif",
+      "depth": "assets/r4d_davis_skate-park/Any4D/depth.jpg",
+      "depth_gif": "assets/r4d_davis_skate-park/Any4D/depth.gif",
+      "dyn": "assets/r4d_davis_skate-park/Any4D/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_skate-park/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_skate-park/Any4D/motion.jpg",
+      "motion_gif": "assets/r4d_davis_skate-park/Any4D/motion.gif",
+      "motionxyz": "assets/r4d_davis_skate-park/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_skate-park/Any4D/motionxyz.gif",
+      "scene": "assets/r4d_davis_skate-park/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x294",
+      "seconds": 0.1560070514678955,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "2.92 – 66.4",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.89",
+      "動態像素比例（分數>0.5）": "1.3%",
+      "|3D 運動| 中位數 / 99%": "0.0036 / 0.266"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.1560070514678955,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.008674400848806036,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/Track4World/rgb.jpg",
+      "rgb_gif": "assets/r4d_davis_skate-park/Track4World/rgb.gif",
+      "depth": "assets/r4d_davis_skate-park/Track4World/depth.jpg",
+      "depth_gif": "assets/r4d_davis_skate-park/Track4World/depth.gif",
+      "dyn": "assets/r4d_davis_skate-park/Track4World/dyn.jpg",
+      "dyn_gif": "assets/r4d_davis_skate-park/Track4World/dyn.gif",
+      "flow2d": "assets/r4d_davis_skate-park/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_davis_skate-park/Track4World/flow2d.gif",
+      "motion": "assets/r4d_davis_skate-park/Track4World/motion.jpg",
+      "motion_gif": "assets/r4d_davis_skate-park/Track4World/motion.gif",
+      "motionxyz": "assets/r4d_davis_skate-park/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_davis_skate-park/Track4World/motionxyz.gif",
+      "scene": "assets/r4d_davis_skate-park/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x320",
+      "seconds": 1.4501135349273682,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.179 – 2.26",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0129",
+      "動態像素比例（分數>0.5）": "32.5%",
+      "|3D 運動| 中位數 / 99%": "0.00633 / 0.078"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.4501135349273682,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.011927870102226734,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.021804167873943063,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.05898628011345863
+      }
+     }
+    }
+   },
+   "group": "r4d",
+   "qa": {
+    "source": "R4D-Bench",
+    "items": [
+     {
+      "id": "validation_651",
+      "task": "False Positives",
+      "kind": "動態",
+      "question": "What direction is the person with the neon green t-shirt moving towards?",
+      "options": [
+       "left",
+       "right",
+       "uphill",
+       "not moving"
+      ],
+      "answer": "not moving",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_skate-park/som/validation_651.png"
+     },
+     {
+      "id": "validation_652",
+      "task": "Rotational",
+      "kind": "動態",
+      "question": "Is the skater in the bowl moving clockwise or counter-clockwise?",
+      "options": [
+       "counter-clockwise",
+       "not spinning",
+       "there are no skaters in the video",
+       "clockwise"
+      ],
+      "answer": "counter-clockwise",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_skate-park/som/validation_652.png"
+     },
+     {
+      "id": "validation_653",
+      "task": "Rotational",
+      "kind": "動態",
+      "question": "Which way is the skater in the bowl turning towards from their own perspective?",
+      "options": [
+       "left",
+       "not moving",
+       "moving straight and not turning",
+       "right"
+      ],
+      "answer": "left",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_skate-park/som/validation_653.png"
+     },
+     {
+      "id": "validation_654",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "At the start of the video, which way is the skater in the bowl facing?",
+      "options": [
+       "right",
+       "away from the camera",
+       "towards the camera",
+       "left"
+      ],
+      "answer": "right",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_skate-park/som/validation_654.png"
+     },
+     {
+      "id": "validation_655",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "At the start of the video, which direction is the skater in the bowl moving towards?",
+      "options": [
+       "not moving",
+       "towards the camera",
+       "right",
+       "left"
+      ],
+      "answer": "right",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_skate-park/som/validation_655.png"
+     },
+     {
+      "id": "validation_656",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "At the end of the video, which way is the skater in the bowl facing?",
+      "options": [
+       "left",
+       "right",
+       "away from the camera",
+       "towards the camera"
+      ],
+      "answer": "left",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_skate-park/som/validation_656.png"
+     },
+     {
+      "id": "validation_657",
+      "task": "Translational",
+      "kind": "動態",
+      "question": "At the end of the video, which direction is the skater in the bowl moving towards?",
+      "options": [
+       "away from the camera",
+       "not moving",
+       "left",
+       "right"
+      ],
+      "answer": "left",
+      "time_start": 0.0,
+      "som": "assets/r4d_davis_skate-park/som/validation_657.png"
+     }
+    ]
+   },
+   "cameras": "assets/r4d_davis_skate-park/cameras.png",
+   "ranks": {
+    "depth": {
+     "L4P": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "OmniX": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/r4d_davis_skate-park/compare3d.png"
+  },
+  {
+   "name": "r4d_waymo_10289507",
+   "meta": {
+    "name": "r4d_waymo_10289507",
+    "source": "R4D-Bench (STI-Bench / Waymo)",
+    "video": "/work/a314581027/4d-rgpt-data/R4D-Bench/videos/stibench/10289507859301986274_4200_000_4220_000_camera_1.mp4",
+    "frame_count": 198,
+    "fps": 10.0,
+    "indices": [
+     0,
+     13,
+     26,
+     39,
+     52,
+     65,
+     78,
+     91,
+     105,
+     118,
+     131,
+     144,
+     157,
+     170,
+     183,
+     197
+    ],
+    "saved": 16,
+    "width": 640,
+    "height": 360
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/L4P/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_10289507/L4P/rgb.gif",
+      "depth": "assets/r4d_waymo_10289507/L4P/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_10289507/L4P/depth.gif",
+      "dyn": "assets/r4d_waymo_10289507/L4P/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_10289507/L4P/dyn.gif",
+      "flow2d": "assets/r4d_waymo_10289507/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_waymo_10289507/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/r4d_waymo_10289507/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.3 – 31.5",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "8.06",
+      "動態像素比例（分數>0.5）": "11.9%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.05252697318792343,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.05847827465401537,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.0888483077287674
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/OmniX/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_10289507/OmniX/rgb.gif",
+      "depth": "assets/r4d_waymo_10289507/OmniX/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_10289507/OmniX/depth.gif",
+      "dyn": "assets/r4d_waymo_10289507/OmniX/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_10289507/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_10289507/OmniX/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_10289507/OmniX/motion.gif",
+      "motionxyz": "assets/r4d_waymo_10289507/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_10289507/OmniX/motionxyz.gif",
+      "scene": "assets/r4d_waymo_10289507/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8471279144287109,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.134 – 1.3",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.44",
+      "動態像素比例（分數>0.5）": "18.1%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.187"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8471279144287109,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.11169610371451937,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/4RC/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_10289507/4RC/rgb.gif",
+      "depth": "assets/r4d_waymo_10289507/4RC/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_10289507/4RC/depth.gif",
+      "dyn": "assets/r4d_waymo_10289507/4RC/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_10289507/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_10289507/4RC/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_10289507/4RC/motion.gif",
+      "motionxyz": "assets/r4d_waymo_10289507/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_10289507/4RC/motionxyz.gif",
+      "scene": "assets/r4d_waymo_10289507/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x280",
+      "seconds": 3.1609621047973633,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.128 – 1.57",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.41",
+      "動態像素比例（分數>0.5）": "14.1%",
+      "|3D 運動| 中位數 / 99%": "0.00106 / 0.211"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.1609621047973633,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0779108926653862,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/Any4D/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_10289507/Any4D/rgb.gif",
+      "depth": "assets/r4d_waymo_10289507/Any4D/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_10289507/Any4D/depth.gif",
+      "dyn": "assets/r4d_waymo_10289507/Any4D/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_10289507/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_10289507/Any4D/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_10289507/Any4D/motion.gif",
+      "motionxyz": "assets/r4d_waymo_10289507/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_10289507/Any4D/motionxyz.gif",
+      "scene": "assets/r4d_waymo_10289507/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x294",
+      "seconds": 0.1564953327178955,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "6.84 – 284",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "62.1",
+      "動態像素比例（分數>0.5）": "45.4%",
+      "|3D 運動| 中位數 / 99%": "0.308 / 18.2"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.1564953327178955,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0513485981822012,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/Track4World/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_10289507/Track4World/rgb.gif",
+      "depth": "assets/r4d_waymo_10289507/Track4World/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_10289507/Track4World/depth.gif",
+      "dyn": "assets/r4d_waymo_10289507/Track4World/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_10289507/Track4World/dyn.gif",
+      "flow2d": "assets/r4d_waymo_10289507/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_waymo_10289507/Track4World/flow2d.gif",
+      "motion": "assets/r4d_waymo_10289507/Track4World/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_10289507/Track4World/motion.gif",
+      "motionxyz": "assets/r4d_waymo_10289507/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_10289507/Track4World/motionxyz.gif",
+      "scene": "assets/r4d_waymo_10289507/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x320",
+      "seconds": 1.451556921005249,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.074 – 3.09",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.695",
+      "動態像素比例（分數>0.5）": "80.3%",
+      "|3D 運動| 中位數 / 99%": "0.0237 / 0.101"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.451556921005249,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.09344421327114105,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.05637065432410983,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.09612473100423813
+      }
+     }
+    }
+   },
+   "group": "r4d",
+   "qa": {
+    "source": "R4D-Bench",
+    "items": [
+     {
+      "id": "448",
+      "task": "Displacement & Path Length",
+      "kind": "動態",
+      "question": "From 0.00 sec to 12.80 sec, What is the most likely displacement (straight-line distance) of the catering truck with green and orange logo between two frames?",
+      "options": [
+       "36.72m",
+       "15.50m",
+       "27.50m",
+       "21.50m",
+       "30.50m"
+      ],
+      "answer": "27.50m",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_10289507/som/448.png"
+     },
+     {
+      "id": "435",
+      "task": "Dimensional Measurement",
+      "kind": "靜態",
+      "question": "From 0.10 sec to 3.90 sec, What is the most appropriate length of the blue tour bus with '#SightseeingEverywhere' slogan?",
+      "options": [
+       "11.84m",
+       "15.10m",
+       "15.27m",
+       "13.44m",
+       "14.30m"
+      ],
+      "answer": "14.30m",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_10289507/som/435.png"
+     },
+     {
+      "id": "436",
+      "task": "Speed & Acceleration",
+      "kind": "動態",
+      "question": "At 3.00 sec, What is the most appropriate instantaneous acceleration of the catering truck with green and orange logo over a specified time interval?",
+      "options": [
+       "0m/s²",
+       "0.10m/s²",
+       "0.10m/s²",
+       "0.10m/s²",
+       "0.20m/s²"
+      ],
+      "answer": "0.10m/s²",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_10289507/som/436.png"
+     },
+     {
+      "id": "445",
+      "task": "Spatial Relation",
+      "kind": "靜態",
+      "question": "At 1.50 sec, What is the positional relationship of the truck relative to the bus?",
+      "options": [
+       "Left",
+       "Right",
+       "Front",
+       "Back",
+       "Up"
+      ],
+      "answer": "Right",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_10289507/som/445.png"
+     },
+     {
+      "id": "446",
+      "task": "Spatial Relation",
+      "kind": "靜態",
+      "question": "At 1.50 sec, What is the positional relationship of the bus relative to the truck?",
+      "options": [
+       "Left",
+       "Right",
+       "Front",
+       "Back",
+       "Up"
+      ],
+      "answer": "Left",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_10289507/som/446.png"
+     }
+    ]
+   },
+   "cameras": "assets/r4d_waymo_10289507/cameras.png",
+   "ranks": {
+    "depth": {
+     "Any4D": 1,
+     "L4P": 2,
+     "4RC": 3,
+     "Track4World": 4,
+     "OmniX": 5
+    },
+    "flow2d": {
+     "Track4World": 1,
+     "L4P": 2
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/r4d_waymo_10289507/compare3d.png"
+  },
+  {
+   "name": "r4d_waymo_11053382",
+   "meta": {
+    "name": "r4d_waymo_11053382",
+    "source": "R4D-Bench (STI-Bench / Waymo)",
+    "video": "/work/a314581027/4d-rgpt-data/R4D-Bench/videos/stibench/1105338229944737854_1280_000_1300_000_camera_1.mp4",
+    "frame_count": 199,
+    "fps": 10.0,
+    "indices": [
+     0,
+     13,
+     26,
+     39,
+     52,
+     66,
+     79,
+     92,
+     105,
+     118,
+     132,
+     145,
+     158,
+     171,
+     184,
+     198
+    ],
+    "saved": 16,
+    "width": 640,
+    "height": 360
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/L4P/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11053382/L4P/rgb.gif",
+      "depth": "assets/r4d_waymo_11053382/L4P/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11053382/L4P/depth.gif",
+      "dyn": "assets/r4d_waymo_11053382/L4P/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11053382/L4P/dyn.gif",
+      "flow2d": "assets/r4d_waymo_11053382/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_waymo_11053382/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/r4d_waymo_11053382/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.78 – 26.3",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "5.24",
+      "動態像素比例（分數>0.5）": "2.9%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.02137826755642891,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.03215502341492547,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.04821990057826042
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/OmniX/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11053382/OmniX/rgb.gif",
+      "depth": "assets/r4d_waymo_11053382/OmniX/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11053382/OmniX/depth.gif",
+      "dyn": "assets/r4d_waymo_11053382/OmniX/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11053382/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11053382/OmniX/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11053382/OmniX/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11053382/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11053382/OmniX/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11053382/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8465390205383301,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.235 – 1.65",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.935",
+      "動態像素比例（分數>0.5）": "3.4%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.0888"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8465390205383301,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.025430287049095824,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/4RC/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11053382/4RC/rgb.gif",
+      "depth": "assets/r4d_waymo_11053382/4RC/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11053382/4RC/depth.gif",
+      "dyn": "assets/r4d_waymo_11053382/4RC/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11053382/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11053382/4RC/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11053382/4RC/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11053382/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11053382/4RC/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11053382/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x280",
+      "seconds": 3.1626081466674805,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.219 – 1.78",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.868",
+      "動態像素比例（分數>0.5）": "2.3%",
+      "|3D 運動| 中位數 / 99%": "0.00106 / 0.083"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.1626081466674805,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.015082851983606815,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/Any4D/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11053382/Any4D/rgb.gif",
+      "depth": "assets/r4d_waymo_11053382/Any4D/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11053382/Any4D/depth.gif",
+      "dyn": "assets/r4d_waymo_11053382/Any4D/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11053382/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11053382/Any4D/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11053382/Any4D/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11053382/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11053382/Any4D/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11053382/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x294",
+      "seconds": 0.15611958503723145,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "7.18 – 201",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "28.7",
+      "動態像素比例（分數>0.5）": "5.8%",
+      "|3D 運動| 中位數 / 99%": "0.0128 / 1.3"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.15611958503723145,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.026621239135009286,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/Track4World/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11053382/Track4World/rgb.gif",
+      "depth": "assets/r4d_waymo_11053382/Track4World/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11053382/Track4World/depth.gif",
+      "dyn": "assets/r4d_waymo_11053382/Track4World/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11053382/Track4World/dyn.gif",
+      "flow2d": "assets/r4d_waymo_11053382/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_waymo_11053382/Track4World/flow2d.gif",
+      "motion": "assets/r4d_waymo_11053382/Track4World/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11053382/Track4World/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11053382/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11053382/Track4World/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11053382/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x320",
+      "seconds": 1.452256202697754,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.129 – 2.02",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.444",
+      "動態像素比例（分數>0.5）": "52.6%",
+      "|3D 運動| 中位數 / 99%": "0.00893 / 0.0934"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.452256202697754,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0571109876036644,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.0337327023245672,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.051457591354846954
+      }
+     }
+    }
+   },
+   "group": "r4d",
+   "qa": {
+    "source": "R4D-Bench",
+    "items": [
+     {
+      "id": "552",
+      "task": "Displacement & Path Length",
+      "kind": "動態",
+      "question": "From 0.00 sec to 9.50 sec, What is the most likely displacement (straight-line distance) of the camera or object between two frames for a woman in a black outfit with a leg brace?",
+      "options": [
+       "7.53m",
+       "9.13m",
+       "10.06m",
+       "7.87m",
+       "8.50m"
+      ],
+      "answer": "8.50m",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11053382/som/552.png"
+     },
+     {
+      "id": "549",
+      "task": "Spatial Relation",
+      "kind": "靜態",
+      "question": "At 3.00 sec, What is the positional relationship of the white car in the center of the image relative to the black car in the center of the image?",
+      "options": [
+       "Left",
+       "Right",
+       "Front",
+       "Back",
+       "Up"
+      ],
+      "answer": "Left",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11053382/som/549.png"
+     },
+     {
+      "id": "550",
+      "task": "Spatial Relation",
+      "kind": "靜態",
+      "question": "At 3.00 sec, What is the positional relationship of the black car in the center of the image relative to the white car in the center of the image ?",
+      "options": [
+       "Left",
+       "Right",
+       "Front",
+       "Back",
+       "Up"
+      ],
+      "answer": "Right",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11053382/som/550.png"
+     },
+     {
+      "id": "543",
+      "task": "Speed & Acceleration",
+      "kind": "動態",
+      "question": "From 0.00 sec to 13.90 sec, What is the most appropriate average speed of a white sedan with tinted windows over the specified time interval?",
+      "options": [
+       "2.98m/s",
+       "2.29m/s",
+       "0.82m/s",
+       "1.70m/s",
+       "0.33m/s"
+      ],
+      "answer": "1.70m/s",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11053382/som/543.png"
+     },
+     {
+      "id": "551",
+      "task": "Displacement & Path Length",
+      "kind": "動態",
+      "question": "At 13.90 sec, What is the most appropriate trajectory length (total distance traveled) of the white sedan with tinted windows between two frames?",
+      "options": [
+       "27.00m",
+       "34.19m",
+       "8.61m",
+       "23.00m",
+       "19.00m"
+      ],
+      "answer": "23.00m",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11053382/som/551.png"
+     }
+    ]
+   },
+   "cameras": "assets/r4d_waymo_11053382/cameras.png",
+   "ranks": {
+    "depth": {
+     "4RC": 1,
+     "L4P": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/r4d_waymo_11053382/compare3d.png"
+  },
+  {
+   "name": "r4d_waymo_11356601",
+   "meta": {
+    "name": "r4d_waymo_11356601",
+    "source": "R4D-Bench (STI-Bench / Waymo)",
+    "video": "/work/a314581027/4d-rgpt-data/R4D-Bench/videos/stibench/11356601648124485814_409_000_429_000_camera_1.mp4",
+    "frame_count": 199,
+    "fps": 10.0,
+    "indices": [
+     0,
+     13,
+     26,
+     39,
+     52,
+     66,
+     79,
+     92,
+     105,
+     118,
+     132,
+     145,
+     158,
+     171,
+     184,
+     198
+    ],
+    "saved": 16,
+    "width": 640,
+    "height": 360
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/L4P/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11356601/L4P/rgb.gif",
+      "depth": "assets/r4d_waymo_11356601/L4P/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11356601/L4P/depth.gif",
+      "dyn": "assets/r4d_waymo_11356601/L4P/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11356601/L4P/dyn.gif",
+      "flow2d": "assets/r4d_waymo_11356601/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_waymo_11356601/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/r4d_waymo_11356601/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.84 – 19.5",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "2.7",
+      "動態像素比例（分數>0.5）": "2.1%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.01144049596041441,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.018483320685481284,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.0205091405659914
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/OmniX/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11356601/OmniX/rgb.gif",
+      "depth": "assets/r4d_waymo_11356601/OmniX/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11356601/OmniX/depth.gif",
+      "dyn": "assets/r4d_waymo_11356601/OmniX/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11356601/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11356601/OmniX/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11356601/OmniX/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11356601/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11356601/OmniX/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11356601/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8429052829742432,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.317 – 2.46",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.31",
+      "動態像素比例（分數>0.5）": "10.0%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.247"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8429052829742432,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.04076895448972005,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/4RC/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11356601/4RC/rgb.gif",
+      "depth": "assets/r4d_waymo_11356601/4RC/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11356601/4RC/depth.gif",
+      "dyn": "assets/r4d_waymo_11356601/4RC/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11356601/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11356601/4RC/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11356601/4RC/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11356601/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11356601/4RC/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11356601/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x280",
+      "seconds": 3.157233476638794,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.294 – 2.44",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.22",
+      "動態像素比例（分數>0.5）": "5.1%",
+      "|3D 運動| 中位數 / 99%": "0.00134 / 0.288"
+     },
+     "metrics": {
+      "speed": {
+       "value": 3.157233476638794,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.03486717492341995,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/Any4D/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11356601/Any4D/rgb.gif",
+      "depth": "assets/r4d_waymo_11356601/Any4D/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11356601/Any4D/depth.gif",
+      "dyn": "assets/r4d_waymo_11356601/Any4D/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11356601/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11356601/Any4D/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11356601/Any4D/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11356601/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11356601/Any4D/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11356601/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x294",
+      "seconds": 0.15617680549621582,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "7.86 – 213",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "30.1",
+      "動態像素比例（分數>0.5）": "3.3%",
+      "|3D 運動| 中位數 / 99%": "0.0168 / 2.76"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.15617680549621582,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.042422973577386815,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/Track4World/rgb.jpg",
+      "rgb_gif": "assets/r4d_waymo_11356601/Track4World/rgb.gif",
+      "depth": "assets/r4d_waymo_11356601/Track4World/depth.jpg",
+      "depth_gif": "assets/r4d_waymo_11356601/Track4World/depth.gif",
+      "dyn": "assets/r4d_waymo_11356601/Track4World/dyn.jpg",
+      "dyn_gif": "assets/r4d_waymo_11356601/Track4World/dyn.gif",
+      "flow2d": "assets/r4d_waymo_11356601/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/r4d_waymo_11356601/Track4World/flow2d.gif",
+      "motion": "assets/r4d_waymo_11356601/Track4World/motion.jpg",
+      "motion_gif": "assets/r4d_waymo_11356601/Track4World/motion.gif",
+      "motionxyz": "assets/r4d_waymo_11356601/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/r4d_waymo_11356601/Track4World/motionxyz.gif",
+      "scene": "assets/r4d_waymo_11356601/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x320",
+      "seconds": 1.4515845775604248,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.0746 – 1.69",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.276",
+      "動態像素比例（分數>0.5）": "57.1%",
+      "|3D 運動| 中位數 / 99%": "0.021 / 0.114"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.4515845775604248,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.1489654928445816,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.0194797334581844,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.021330691874027252
+      }
+     }
+    }
+   },
+   "group": "r4d",
+   "qa": {
+    "source": "R4D-Bench",
+    "items": [
+     {
+      "id": "553",
+      "task": "Dimensional Measurement",
+      "kind": "靜態",
+      "question": "From 0.10 sec to 2.90 sec, What is the most appropriate length of the white truck with crown logo?",
+      "options": [
+       "4.32m",
+       "3.90m",
+       "2.64m",
+       "5.16m",
+       "6.00m"
+      ],
+      "answer": "6.00m",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11356601/som/553.png"
+     },
+     {
+      "id": "561",
+      "task": "Displacement & Path Length",
+      "kind": "動態",
+      "question": "At 2.80 sec, What is the most appropriate trajectory length of the white truck with crown logo between two frames?",
+      "options": [
+       "16.20m",
+       "3.69m",
+       "18.75m",
+       "26.24m",
+       "9.95m"
+      ],
+      "answer": "16.20m",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11356601/som/561.png"
+     },
+     {
+      "id": "554",
+      "task": "Speed & Acceleration",
+      "kind": "動態",
+      "question": "From 0.00 sec to 2.80 sec, What is the most appropriate average speed of the white truck with crown logo over the specified time interval?",
+      "options": [
+       "4.19 m/s",
+       "4.98 m/s",
+       "6.62 m/s",
+       "7.94 m/s",
+       "5.70 m/s"
+      ],
+      "answer": "5.70 m/s",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11356601/som/554.png"
+     },
+     {
+      "id": "555",
+      "task": "Speed & Acceleration",
+      "kind": "動態",
+      "question": "At 2.00 sec, What is the most appropriate instantaneous acceleration of the white truck with crown logo over the specified time interval?",
+      "options": [
+       "-0.10m/s²",
+       "-0.40m/s²",
+       "-0.70m/s²",
+       "-1.30m/s²",
+       "-0.60m/s²"
+      ],
+      "answer": "-0.70m/s²",
+      "time_start": 0.0,
+      "som": "assets/r4d_waymo_11356601/som/555.png"
+     }
+    ]
+   },
+   "cameras": "assets/r4d_waymo_11356601/cameras.png",
+   "ranks": {
+    "depth": {
+     "L4P": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/r4d_waymo_11356601/compare3d.png"
+  },
+  {
+   "name": "vsti_scene0207_02",
+   "meta": {
+    "name": "vsti_scene0207_02",
+    "source": "VSTI-Bench (ScanNet val)",
+    "video": "/work/a314581027/hf_cache/vstibench/ScanNet/videos/val/scene0207_02.mp4",
+    "frame_count": 2593,
+    "fps": 24.0,
+    "indices": [
+     0,
+     172,
+     345,
+     518,
+     691,
+     864,
+     1036,
+     1209,
+     1382,
+     1555,
+     1728,
+     1900,
+     2073,
+     2246,
+     2419,
+     2592
+    ],
+    "saved": 16,
+    "width": 640,
+    "height": 480
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/L4P/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0207_02/L4P/rgb.gif",
+      "depth": "assets/vsti_scene0207_02/L4P/depth.jpg",
+      "depth_gif": "assets/vsti_scene0207_02/L4P/depth.gif",
+      "dyn": "assets/vsti_scene0207_02/L4P/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0207_02/L4P/dyn.gif",
+      "flow2d": "assets/vsti_scene0207_02/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0207_02/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/vsti_scene0207_02/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.98 – 5.13",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.2",
+      "動態像素比例（分數>0.5）": "40.7%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.1876164823770523,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.24267761827705972,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.23830243945121765
+      },
+      "dyn": {
+       "value": 0.4074893873565051,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/OmniX/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0207_02/OmniX/rgb.gif",
+      "depth": "assets/vsti_scene0207_02/OmniX/depth.jpg",
+      "depth_gif": "assets/vsti_scene0207_02/OmniX/depth.gif",
+      "dyn": "assets/vsti_scene0207_02/OmniX/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0207_02/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0207_02/OmniX/motion.jpg",
+      "motion_gif": "assets/vsti_scene0207_02/OmniX/motion.gif",
+      "motionxyz": "assets/vsti_scene0207_02/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0207_02/OmniX/motionxyz.gif",
+      "scene": "assets/vsti_scene0207_02/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8416037559509277,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.286 – 1.34",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "4.63",
+      "動態像素比例（分數>0.5）": "3.3%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.0181"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8416037559509277,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.1437950500260842,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.0334546839569161,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/4RC/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0207_02/4RC/rgb.gif",
+      "depth": "assets/vsti_scene0207_02/4RC/depth.jpg",
+      "depth_gif": "assets/vsti_scene0207_02/4RC/depth.gif",
+      "dyn": "assets/vsti_scene0207_02/4RC/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0207_02/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0207_02/4RC/motion.jpg",
+      "motion_gif": "assets/vsti_scene0207_02/4RC/motion.gif",
+      "motionxyz": "assets/vsti_scene0207_02/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0207_02/4RC/motionxyz.gif",
+      "scene": "assets/vsti_scene0207_02/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x378",
+      "seconds": 4.297434568405151,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.314 – 1.34",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "4.93",
+      "動態像素比例（分數>0.5）": "0.0%",
+      "|3D 運動| 中位數 / 99%": "0.000708 / 0.0013"
+     },
+     "metrics": {
+      "speed": {
+       "value": 4.297434568405151,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.13387499749660492,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 3.2150205761316875e-05,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.001031666761264205,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/Any4D/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0207_02/Any4D/rgb.gif",
+      "depth": "assets/vsti_scene0207_02/Any4D/depth.jpg",
+      "depth_gif": "assets/vsti_scene0207_02/Any4D/depth.gif",
+      "dyn": "assets/vsti_scene0207_02/Any4D/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0207_02/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0207_02/Any4D/motion.jpg",
+      "motion_gif": "assets/vsti_scene0207_02/Any4D/motion.gif",
+      "motionxyz": "assets/vsti_scene0207_02/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0207_02/Any4D/motionxyz.gif",
+      "scene": "assets/vsti_scene0207_02/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x392",
+      "seconds": 0.21460938453674316,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.17 – 5.34",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "24.2",
+      "動態像素比例（分數>0.5）": "0.9%",
+      "|3D 運動| 中位數 / 99%": "0.00132 / 0.0392"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.21460938453674316,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.17971245641053013,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.009397038255456623,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0004898867337033153,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/Track4World/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0207_02/Track4World/rgb.gif",
+      "depth": "assets/vsti_scene0207_02/Track4World/depth.jpg",
+      "depth_gif": "assets/vsti_scene0207_02/Track4World/depth.gif",
+      "dyn": "assets/vsti_scene0207_02/Track4World/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0207_02/Track4World/dyn.gif",
+      "flow2d": "assets/vsti_scene0207_02/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0207_02/Track4World/flow2d.gif",
+      "motion": "assets/vsti_scene0207_02/Track4World/motion.jpg",
+      "motion_gif": "assets/vsti_scene0207_02/Track4World/motion.gif",
+      "motionxyz": "assets/vsti_scene0207_02/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0207_02/Track4World/motionxyz.gif",
+      "scene": "assets/vsti_scene0207_02/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x448",
+      "seconds": 2.1817569732666016,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.403 – 1.73",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "5.53",
+      "動態像素比例（分數>0.5）": "93.4%",
+      "|3D 運動| 中位數 / 99%": "0.406 / 1.78"
+     },
+     "metrics": {
+      "speed": {
+       "value": 2.1817569732666016,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.2186913788318634,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.19325274053342195,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.239580899477005
+      },
+      "dyn": {
+       "value": 0.9335641043526786,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.5228068232536316,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    }
+   },
+   "group": "vsti",
+   "qa": {
+    "source": null,
+    "items": []
+   },
+   "cameras": "assets/vsti_scene0207_02/cameras.png",
+   "ranks": {
+    "depth": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "L4P": 4,
+     "Track4World": 5
+    },
+    "dyn": {
+     "4RC": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "Track4World": 1,
+     "L4P": 2
+    },
+    "motion": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "Track4World": 4
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/vsti_scene0207_02/compare3d.png"
+  },
+  {
+   "name": "vsti_scene0307_01",
+   "meta": {
+    "name": "vsti_scene0307_01",
+    "source": "VSTI-Bench (ScanNet val)",
+    "video": "/work/a314581027/hf_cache/vstibench/ScanNet/videos/val/scene0307_01.mp4",
+    "frame_count": 3269,
+    "fps": 24.0,
+    "indices": [
+     0,
+     217,
+     435,
+     653,
+     871,
+     1089,
+     1307,
+     1525,
+     1742,
+     1960,
+     2178,
+     2396,
+     2614,
+     2832,
+     3050,
+     3268
+    ],
+    "saved": 16,
+    "width": 640,
+    "height": 480
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/L4P/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0307_01/L4P/rgb.gif",
+      "depth": "assets/vsti_scene0307_01/L4P/depth.jpg",
+      "depth_gif": "assets/vsti_scene0307_01/L4P/depth.gif",
+      "dyn": "assets/vsti_scene0307_01/L4P/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0307_01/L4P/dyn.gif",
+      "flow2d": "assets/vsti_scene0307_01/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0307_01/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/vsti_scene0307_01/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.31 – 4.41",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "2.19",
+      "動態像素比例（分數>0.5）": "74.6%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.24507206678390503,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.1786596980111379,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.18618245422840118
+      },
+      "dyn": {
+       "value": 0.7463366450095663,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/OmniX/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0307_01/OmniX/rgb.gif",
+      "depth": "assets/vsti_scene0307_01/OmniX/depth.jpg",
+      "depth_gif": "assets/vsti_scene0307_01/OmniX/depth.gif",
+      "dyn": "assets/vsti_scene0307_01/OmniX/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0307_01/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0307_01/OmniX/motion.jpg",
+      "motion_gif": "assets/vsti_scene0307_01/OmniX/motion.gif",
+      "motionxyz": "assets/vsti_scene0307_01/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0307_01/OmniX/motionxyz.gif",
+      "scene": "assets/vsti_scene0307_01/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8430299758911133,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.356 – 1.62",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "7.55",
+      "動態像素比例（分數>0.5）": "0.3%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.00914"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8430299758911133,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.12373786943367453,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.0027706916099773243,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/4RC/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0307_01/4RC/rgb.gif",
+      "depth": "assets/vsti_scene0307_01/4RC/depth.jpg",
+      "depth_gif": "assets/vsti_scene0307_01/4RC/depth.gif",
+      "dyn": "assets/vsti_scene0307_01/4RC/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0307_01/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0307_01/4RC/motion.jpg",
+      "motion_gif": "assets/vsti_scene0307_01/4RC/motion.gif",
+      "motionxyz": "assets/vsti_scene0307_01/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0307_01/4RC/motionxyz.gif",
+      "scene": "assets/vsti_scene0307_01/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x378",
+      "seconds": 4.309892416000366,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.357 – 1.7",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "7.73",
+      "動態像素比例（分數>0.5）": "0.0%",
+      "|3D 運動| 中位數 / 99%": "0.000718 / 0.00137"
+     },
+     "metrics": {
+      "speed": {
+       "value": 4.309892416000366,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.05997665971517563,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 2.7885382548080962e-05,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0010001088958233595,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/Any4D/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0307_01/Any4D/rgb.gif",
+      "depth": "assets/vsti_scene0307_01/Any4D/depth.jpg",
+      "depth_gif": "assets/vsti_scene0307_01/Any4D/depth.gif",
+      "dyn": "assets/vsti_scene0307_01/Any4D/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0307_01/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0307_01/Any4D/motion.jpg",
+      "motion_gif": "assets/vsti_scene0307_01/Any4D/motion.gif",
+      "motionxyz": "assets/vsti_scene0307_01/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0307_01/Any4D/motionxyz.gif",
+      "scene": "assets/vsti_scene0307_01/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x392",
+      "seconds": 0.21043777465820312,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.4 – 6.22",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "28.6",
+      "動態像素比例（分數>0.5）": "0.0%",
+      "|3D 運動| 中位數 / 99%": "0.00156 / 0.00202"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.21043777465820312,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.0629168211320015,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 4.309156094870381e-06,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0005495219375006855,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/Track4World/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0307_01/Track4World/rgb.gif",
+      "depth": "assets/vsti_scene0307_01/Track4World/depth.jpg",
+      "depth_gif": "assets/vsti_scene0307_01/Track4World/depth.gif",
+      "dyn": "assets/vsti_scene0307_01/Track4World/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0307_01/Track4World/dyn.gif",
+      "flow2d": "assets/vsti_scene0307_01/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0307_01/Track4World/flow2d.gif",
+      "motion": "assets/vsti_scene0307_01/Track4World/motion.jpg",
+      "motion_gif": "assets/vsti_scene0307_01/Track4World/motion.gif",
+      "motionxyz": "assets/vsti_scene0307_01/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0307_01/Track4World/motionxyz.gif",
+      "scene": "assets/vsti_scene0307_01/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x448",
+      "seconds": 2.2005538940429688,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.446 – 1.97",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "8.36",
+      "動態像素比例（分數>0.5）": "93.6%",
+      "|3D 運動| 中位數 / 99%": "0.901 / 2.69"
+     },
+     "metrics": {
+      "speed": {
+       "value": 2.2005538940429688,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.05672408640384674,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.18295810089264497,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.1882585734128952
+      },
+      "dyn": {
+       "value": 0.935634286063058,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 1.087939977645874,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    }
+   },
+   "group": "vsti",
+   "qa": {
+    "source": null,
+    "items": []
+   },
+   "cameras": "assets/vsti_scene0307_01/cameras.png",
+   "ranks": {
+    "depth": {
+     "Track4World": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "OmniX": 4,
+     "L4P": 5
+    },
+    "dyn": {
+     "Any4D": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "L4P": 1,
+     "Track4World": 2
+    },
+    "motion": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "Track4World": 4
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/vsti_scene0307_01/compare3d.png"
+  },
+  {
+   "name": "vsti_scene0329_00",
+   "meta": {
+    "name": "vsti_scene0329_00",
+    "source": "VSTI-Bench (ScanNet val)",
+    "video": "/work/a314581027/hf_cache/vstibench/ScanNet/videos/val/scene0329_00.mp4",
+    "frame_count": 1559,
+    "fps": 24.0,
+    "indices": [
+     0,
+     103,
+     207,
+     311,
+     415,
+     519,
+     623,
+     727,
+     830,
+     934,
+     1038,
+     1142,
+     1246,
+     1350,
+     1454,
+     1558
+    ],
+    "saved": 16,
+    "width": 640,
+    "height": 480
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/L4P/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0329_00/L4P/rgb.gif",
+      "depth": "assets/vsti_scene0329_00/L4P/depth.jpg",
+      "depth_gif": "assets/vsti_scene0329_00/L4P/depth.gif",
+      "dyn": "assets/vsti_scene0329_00/L4P/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0329_00/L4P/dyn.gif",
+      "flow2d": "assets/vsti_scene0329_00/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0329_00/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/vsti_scene0329_00/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.5 – 3.7",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.23",
+      "動態像素比例（分數>0.5）": "40.5%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.2076951116323471,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.26328206950743505,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.310361385345459
+      },
+      "dyn": {
+       "value": 0.40455347177933676,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/OmniX/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0329_00/OmniX/rgb.gif",
+      "depth": "assets/vsti_scene0329_00/OmniX/depth.jpg",
+      "depth_gif": "assets/vsti_scene0329_00/OmniX/depth.gif",
+      "dyn": "assets/vsti_scene0329_00/OmniX/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0329_00/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0329_00/OmniX/motion.jpg",
+      "motion_gif": "assets/vsti_scene0329_00/OmniX/motion.gif",
+      "motionxyz": "assets/vsti_scene0329_00/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0329_00/OmniX/motionxyz.gif",
+      "scene": "assets/vsti_scene0329_00/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 1.342956304550171,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.25 – 1.37",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "4.02",
+      "動態像素比例（分數>0.5）": "0.7%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.00656"
+     },
+     "metrics": {
+      "speed": {
+       "value": 1.342956304550171,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.22190025547666328,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.007083067602040817,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/4RC/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0329_00/4RC/rgb.gif",
+      "depth": "assets/vsti_scene0329_00/4RC/depth.jpg",
+      "depth_gif": "assets/vsti_scene0329_00/4RC/depth.gif",
+      "dyn": "assets/vsti_scene0329_00/4RC/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0329_00/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0329_00/4RC/motion.jpg",
+      "motion_gif": "assets/vsti_scene0329_00/4RC/motion.gif",
+      "motionxyz": "assets/vsti_scene0329_00/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0329_00/4RC/motionxyz.gif",
+      "scene": "assets/vsti_scene0329_00/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x378",
+      "seconds": 4.257463216781616,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.279 – 1.6",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "4.86",
+      "動態像素比例（分數>0.5）": "0.0%",
+      "|3D 運動| 中位數 / 99%": "0.000723 / 0.0013"
+     },
+     "metrics": {
+      "speed": {
+       "value": 4.257463216781616,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.17878006398677826,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 3.6086965650457715e-05,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0012771327747032046,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/Any4D/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0329_00/Any4D/rgb.gif",
+      "depth": "assets/vsti_scene0329_00/Any4D/depth.jpg",
+      "depth_gif": "assets/vsti_scene0329_00/Any4D/depth.gif",
+      "dyn": "assets/vsti_scene0329_00/Any4D/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0329_00/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0329_00/Any4D/motion.jpg",
+      "motion_gif": "assets/vsti_scene0329_00/Any4D/motion.gif",
+      "motionxyz": "assets/vsti_scene0329_00/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0329_00/Any4D/motionxyz.gif",
+      "scene": "assets/vsti_scene0329_00/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x392",
+      "seconds": 0.20857501029968262,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.42 – 7.46",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "23.4",
+      "動態像素比例（分數>0.5）": "0.0%",
+      "|3D 運動| 中位數 / 99%": "0.00191 / 0.00191"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.20857501029968262,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.13141360835235716,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 2.1545780474351905e-06,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0006879895809106529,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/Track4World/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0329_00/Track4World/rgb.gif",
+      "depth": "assets/vsti_scene0329_00/Track4World/depth.jpg",
+      "depth_gif": "assets/vsti_scene0329_00/Track4World/depth.gif",
+      "dyn": "assets/vsti_scene0329_00/Track4World/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0329_00/Track4World/dyn.gif",
+      "flow2d": "assets/vsti_scene0329_00/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0329_00/Track4World/flow2d.gif",
+      "motion": "assets/vsti_scene0329_00/Track4World/motion.jpg",
+      "motion_gif": "assets/vsti_scene0329_00/Track4World/motion.gif",
+      "motionxyz": "assets/vsti_scene0329_00/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0329_00/Track4World/motionxyz.gif",
+      "scene": "assets/vsti_scene0329_00/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x448",
+      "seconds": 2.154961109161377,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.412 – 2.16",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "6.15",
+      "動態像素比例（分數>0.5）": "93.7%",
+      "|3D 運動| 中位數 / 99%": "0.687 / 3.36"
+     },
+     "metrics": {
+      "speed": {
+       "value": 2.154961109161377,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.07934273779392242,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.2344369464771138,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.3114458918571472
+      },
+      "dyn": {
+       "value": 0.9366402762276785,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.8845265507698059,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    }
+   },
+   "group": "vsti",
+   "qa": {
+    "source": null,
+    "items": []
+   },
+   "cameras": "assets/vsti_scene0329_00/cameras.png",
+   "ranks": {
+    "depth": {
+     "Track4World": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "L4P": 4,
+     "OmniX": 5
+    },
+    "dyn": {
+     "Any4D": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "Track4World": 1,
+     "L4P": 2
+    },
+    "motion": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "Track4World": 4
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/vsti_scene0329_00/compare3d.png"
+  },
+  {
+   "name": "vsti_scene0559_02",
+   "meta": {
+    "name": "vsti_scene0559_02",
+    "source": "VSTI-Bench (ScanNet val)",
+    "video": "/work/a314581027/hf_cache/vstibench/ScanNet/videos/val/scene0559_02.mp4",
+    "frame_count": 713,
+    "fps": 24.0,
+    "indices": [
+     0,
+     47,
+     94,
+     142,
+     189,
+     237,
+     284,
+     332,
+     379,
+     427,
+     474,
+     522,
+     569,
+     617,
+     664,
+     712
+    ],
+    "saved": 16,
+    "width": 640,
+    "height": 480
+   },
+   "teachers": {
+    "L4P": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/L4P/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0559_02/L4P/rgb.gif",
+      "depth": "assets/vsti_scene0559_02/L4P/depth.jpg",
+      "depth_gif": "assets/vsti_scene0559_02/L4P/depth.gif",
+      "dyn": "assets/vsti_scene0559_02/L4P/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0559_02/L4P/dyn.gif",
+      "flow2d": "assets/vsti_scene0559_02/L4P/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0559_02/L4P/flow2d.gif",
+      "motion": "此老師沒有 3D 運動輸出",
+      "motionxyz": "此老師沒有 3D 運動輸出",
+      "scene": "assets/vsti_scene0559_02/L4P/scene.json"
+     },
+     "meta": {
+      "teacher": "L4P",
+      "res": "224x224",
+      "seconds": 0.11,
+      "motion_def": "沒有 3D 運動輸出（限制 3：只有 2D flow + motion mask）",
+      "dyn_def": "dyn_mask head（sigmoid）",
+      "notes": "輸入縮成 224×224（VSTI 的 4:3 畫面被壓扁）；一次 16 幀；相機由 camray head 解出；2D flow 是 backward（t→t−1）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.28 – 7.89",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "5.11",
+      "動態像素比例（分數>0.5）": "31.8%"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.11,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.21186666190624237,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.11278038727319357,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.16454310715198517
+      },
+      "dyn": {
+       "value": 0.31801807637117346,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "OmniX": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/OmniX/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0559_02/OmniX/rgb.gif",
+      "depth": "assets/vsti_scene0559_02/OmniX/depth.jpg",
+      "depth_gif": "assets/vsti_scene0559_02/OmniX/depth.gif",
+      "dyn": "assets/vsti_scene0559_02/OmniX/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0559_02/OmniX/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0559_02/OmniX/motion.jpg",
+      "motion_gif": "assets/vsti_scene0559_02/OmniX/motion.gif",
+      "motionxyz": "assets/vsti_scene0559_02/OmniX/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0559_02/OmniX/motionxyz.gif",
+      "scene": "assets/vsti_scene0559_02/OmniX/scene.json"
+     },
+     "meta": {
+      "teacher": "OmniX",
+      "res": "504x280",
+      "seconds": 0.8423624038696289,
+      "motion_def": "trajectory field：第 t 幀像素在第 t+1 時刻的 3D 位置減去第 t 時刻位置（世界座標）；模型一次輸出任一幀到任一時刻的 16×16 組",
+      "dyn_def": "pts3d_dynamic_score（模型直接輸出的逐像素動態分數）",
+      "notes": "官方裁切 504×280；FlashAttention-3 以 torch SDPA 代替（同一個 attention 計算）；第 1 支影片的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.2 – 1.41",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "2.94",
+      "動態像素比例（分數>0.5）": "0.6%",
+      "|3D 運動| 中位數 / 99%": "0 / 0.00304"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.8423624038696289,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.17402393391434515,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.005881962159863946,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "4RC": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/4RC/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0559_02/4RC/rgb.gif",
+      "depth": "assets/vsti_scene0559_02/4RC/depth.jpg",
+      "depth_gif": "assets/vsti_scene0559_02/4RC/depth.gif",
+      "dyn": "assets/vsti_scene0559_02/4RC/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0559_02/4RC/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0559_02/4RC/motion.jpg",
+      "motion_gif": "assets/vsti_scene0559_02/4RC/motion.gif",
+      "motionxyz": "assets/vsti_scene0559_02/4RC/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0559_02/4RC/motionxyz.gif",
+      "scene": "assets/vsti_scene0559_02/4RC/scene.json"
+     },
+     "meta": {
+      "teacher": "4RC",
+      "res": "504x378",
+      "seconds": 4.316183805465698,
+      "motion_def": "4RC track: 第 t 幀像素在第 t+1 幀的 3D 位置減去第 t 幀位置（世界座標）",
+      "dyn_def": "無 mask head；以 |3D 位移| / (3% 場景中位深度) 截到 [0,1]"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.197 – 1.41",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "3.2",
+      "動態像素比例（分數>0.5）": "0.0%",
+      "|3D 運動| 中位數 / 99%": "0.000714 / 0.00121"
+     },
+     "metrics": {
+      "speed": {
+       "value": 4.316183805465698,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.03049788810312748,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 3.4118585705887295e-05,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0011926834704354405,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Any4D": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/Any4D/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0559_02/Any4D/rgb.gif",
+      "depth": "assets/vsti_scene0559_02/Any4D/depth.jpg",
+      "depth_gif": "assets/vsti_scene0559_02/Any4D/depth.gif",
+      "dyn": "assets/vsti_scene0559_02/Any4D/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0559_02/Any4D/dyn.gif",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0559_02/Any4D/motion.jpg",
+      "motion_gif": "assets/vsti_scene0559_02/Any4D/motion.gif",
+      "motionxyz": "assets/vsti_scene0559_02/Any4D/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0559_02/Any4D/motionxyz.gif",
+      "scene": "assets/vsti_scene0559_02/Any4D/scene.json"
+     },
+     "meta": {
+      "teacher": "Any4D",
+      "res": "518x392",
+      "seconds": 0.2103404998779297,
+      "motion_def": "allocentric scene flow：第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（世界座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "checkpoint 沒有 motion_mask 輸出；以 |scene flow| / (3% 場景中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "參考視角 = 第 0 幀（官方 demo 以中間幀為參考）；相機由 pts3d_cam→pts3d 的剛體對齊求得；解析度 518 寬"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.766 – 5.6",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "19.9",
+      "動態像素比例（分數>0.5）": "0.0%",
+      "|3D 運動| 中位數 / 99%": "0.00171 / 0.00171"
+     },
+     "metrics": {
+      "speed": {
+       "value": 0.2103404998779297,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.19919134467831986,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 1.2619671420691828e-05,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0007695010281167924,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "Track4World": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/Track4World/rgb.jpg",
+      "rgb_gif": "assets/vsti_scene0559_02/Track4World/rgb.gif",
+      "depth": "assets/vsti_scene0559_02/Track4World/depth.jpg",
+      "depth_gif": "assets/vsti_scene0559_02/Track4World/depth.gif",
+      "dyn": "assets/vsti_scene0559_02/Track4World/dyn.jpg",
+      "dyn_gif": "assets/vsti_scene0559_02/Track4World/dyn.gif",
+      "flow2d": "assets/vsti_scene0559_02/Track4World/flow2d.jpg",
+      "flow2d_gif": "assets/vsti_scene0559_02/Track4World/flow2d.gif",
+      "motion": "assets/vsti_scene0559_02/Track4World/motion.jpg",
+      "motion_gif": "assets/vsti_scene0559_02/Track4World/motion.gif",
+      "motionxyz": "assets/vsti_scene0559_02/Track4World/motionxyz.jpg",
+      "motionxyz_gif": "assets/vsti_scene0559_02/Track4World/motionxyz.gif",
+      "scene": "assets/vsti_scene0559_02/Track4World/scene.json"
+     },
+     "meta": {
+      "teacher": "Track4World",
+      "res": "640x448",
+      "seconds": 2.2005062103271484,
+      "motion_def": "3d_efep 的 pairwise 3D flow（模型輸出在第 t+1 幀相機座標，轉到世界座標）減去第 t 幀世界座標點；3D 軌跡取自 3d_ff（第 0 幀像素到每一幀）",
+      "dyn_def": "沒有 mask head（輸出的 mask 是有效像素遮罩）；以 |3D flow| / (3% 場景中位深度) 截到 [0,1]",
+      "notes": "DA3 backbone、world 座標模式；縮放到長邊 640 且為 64 的倍數；2D flow 是 forward（t→t+1）；秒數 = efep + ff 兩次前向；attention 依 batch 分塊（同一計算）"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.281 – 2.02",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "4.14",
+      "動態像素比例（分數>0.5）": "93.3%",
+      "|3D 運動| 中位數 / 99%": "0.084 / 1.19"
+     },
+     "metrics": {
+      "speed": {
+       "value": 2.2005062103271484,
+       "metric": "推論秒數",
+       "better": "low"
+      },
+      "depth": {
+       "value": 0.07704295217990875,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "flow2d": {
+       "value": 0.07405171717422304,
+       "metric": "光度重建誤差",
+       "better": "low",
+       "baseline": 0.16633109748363495
+      },
+      "dyn": {
+       "value": 0.9334237234933036,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.10297620296478271,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    }
+   },
+   "group": "vsti",
+   "qa": {
+    "source": null,
+    "items": []
+   },
+   "cameras": "assets/vsti_scene0559_02/cameras.png",
+   "ranks": {
+    "depth": {
+     "4RC": 1,
+     "Track4World": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "dyn": {
+     "Any4D": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Track4World": 5
+    },
+    "flow2d": {
+     "Track4World": 1,
+     "L4P": 2
+    },
+    "motion": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "Track4World": 4
+    },
+    "speed": {
+     "L4P": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "4RC": 5
+    }
+   },
+   "compare3d": "assets/vsti_scene0559_02/compare3d.png"
+  }
+ ],
+ "rankings": {
+  "depth": {
+   "groups": {
+    "vsti": {
+     "metric": "跨幀一致性誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.2130625806748867,
+      "OmniX": 0.16586427721269179,
+      "4RC": 0.10078240232542157,
+      "Any4D": 0.14330855764330216,
+      "Track4World": 0.10795028880238533
+     },
+     "ranks": {
+      "4RC": 1,
+      "Track4World": 2,
+      "Any4D": 3,
+      "OmniX": 4,
+      "L4P": 5
+     }
+    },
+    "movi": {
+     "metric": "跨幀一致性誤差（只算真值靜止像素）",
+     "better": "low",
+     "values": {
+      "L4P": 0.0026718238659668714,
+      "OmniX": 0.0036203058822643396,
+      "4RC": 0.0014998770493548363,
+      "Any4D": 0.00493427075672931,
+      "Track4World": 0.008556434826459736
+     },
+     "ranks": {
+      "4RC": 1,
+      "L4P": 2,
+      "OmniX": 3,
+      "Any4D": 4,
+      "Track4World": 5
+     }
+    },
+    "r4d": {
+     "metric": "跨幀一致性誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.018219451963280637,
+      "OmniX": 0.03541640863682452,
+      "4RC": 0.025240949510286253,
+      "Any4D": 0.02524555310732936,
+      "Track4World": 0.05364291796771189
+     },
+     "ranks": {
+      "L4P": 1,
+      "4RC": 2,
+      "Any4D": 3,
+      "OmniX": 4,
+      "Track4World": 5
+     }
+    }
+   },
+   "help": "把第 t 幀的 3D 點用老師自己的相機投影到第 t+1 幀，和老師在第 t+1 幀預測的深度比較，取相對誤差的中位數。深度和相機都對才會低；不需要真值。",
+   "mean_rank": {
+    "L4P": 2.6666666666666665,
+    "OmniX": 3.6666666666666665,
+    "4RC": 1.3333333333333333,
+    "Any4D": 3.3333333333333335,
+    "Track4World": 4.0
+   },
+   "overall": {
+    "4RC": 1,
+    "L4P": 2,
+    "Any4D": 3,
+    "OmniX": 4,
+    "Track4World": 5
+   }
+  },
+  "dyn": {
+   "groups": {
+    "vsti": {
+     "metric": "靜態場景誤判率",
+     "better": "low",
+     "values": {
+      "L4P": 0.4690993951291454,
+      "OmniX": 0.012297601332199547,
+      "4RC": 3.2560284916435713e-05,
+      "Any4D": 0.002354030415254905,
+      "Track4World": 0.9348155975341796
+     },
+     "ranks": {
+      "4RC": 1,
+      "Any4D": 2,
+      "OmniX": 3,
+      "L4P": 4,
+      "Track4World": 5
+     }
+    },
+    "movi": {
+     "metric": "與真值移動物體的 IoU",
+     "better": "high",
+     "values": {
+      "L4P": 0.7978366935513258,
+      "OmniX": 0.6244122160618095,
+      "4RC": 0.41998714158182504,
+      "Any4D": 0.35757427457950997,
+      "Track4World": 0.15014880792224405
+     },
+     "ranks": {
+      "L4P": 1,
+      "OmniX": 2,
+      "4RC": 3,
+      "Any4D": 4,
+      "Track4World": 5
+     }
+    }
+   },
+   "help": "VSTI 是靜態場景，算分數 > 0.5 的像素比例（理想 0）。MOVi 用真值：位置在相鄰取樣幀間移動超過 1 cm 的物體就算在動，和老師分數 > 0.5 的區域算 IoU。",
+   "mean_rank": {
+    "L4P": 2.5,
+    "OmniX": 2.5,
+    "4RC": 2.0,
+    "Any4D": 3.0,
+    "Track4World": 5.0
+   },
+   "overall": {
+    "4RC": 1,
+    "L4P": 2,
+    "OmniX": 2,
+    "Any4D": 4,
+    "Track4World": 5
+   }
+  },
+  "flow2d": {
+   "groups": {
+    "vsti": {
+     "metric": "光度重建誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.19934994326720656,
+      "Track4World": 0.17117487626935096
+     },
+     "ranks": {
+      "Track4World": 1,
+      "L4P": 2
+     }
+    },
+    "movi": {
+     "metric": "光度重建誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.013538272912590917,
+      "Track4World": 0.01231181946408982
+     },
+     "ranks": {
+      "Track4World": 1,
+      "L4P": 2
+     }
+    },
+    "r4d": {
+     "metric": "光度重建誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.03427933072236657,
+      "Track4World": 0.03648654131980537
+     },
+     "ranks": {
+      "L4P": 1,
+      "Track4World": 2
+     }
+    }
+   },
+   "help": "用老師的 2D flow 把相鄰幀的像素搬過來重建本幀，算 RGB 平均絕對誤差（0–1）。「不動基準」= 直接拿相鄰幀當答案的誤差。",
+   "mean_rank": {
+    "L4P": 1.6666666666666667,
+    "Track4World": 1.3333333333333333
+   },
+   "overall": {
+    "Track4World": 1,
+    "L4P": 2
+   }
+  },
+  "motion": {
+   "groups": {
+    "vsti": {
+     "metric": "靜態場景假運動量",
+     "better": "low",
+     "values": {
+      "OmniX": 0.0,
+      "4RC": 0.0011253979755565524,
+      "Any4D": 0.0006242248200578615,
+      "Track4World": 0.6495623886585236
+     },
+     "ranks": {
+      "OmniX": 1,
+      "Any4D": 2,
+      "4RC": 3,
+      "Track4World": 4
+     }
+    },
+    "movi": {
+     "metric": "分辨動／靜像素的 AUROC",
+     "better": "high",
+     "values": {
+      "OmniX": 0.9541206802237088,
+      "4RC": 0.9394937466137643,
+      "Any4D": 0.9073733068668144,
+      "Track4World": 0.7006811493977725
+     },
+     "ranks": {
+      "OmniX": 1,
+      "4RC": 2,
+      "Any4D": 3,
+      "Track4World": 4
+     }
+    }
+   },
+   "help": "VSTI：靜態場景每個像素的 |3D 運動| 中位數除以中位深度（理想 0）。MOVi：用 |3D 運動| 區分真值在動／不動的像素，算 AUROC（0.5 = 亂猜、1 = 完全分開）。",
+   "mean_rank": {
+    "OmniX": 1.0,
+    "4RC": 2.5,
+    "Any4D": 2.5,
+    "Track4World": 4.0
+   },
+   "overall": {
+    "OmniX": 1,
+    "4RC": 2,
+    "Any4D": 2,
+    "Track4World": 4
+   }
+  },
+  "motionxyz": {
+   "groups": {
+    "movi": {
+     "metric": "與真值位移方向的 cos",
+     "better": "high",
+     "values": {
+      "OmniX": 0.49676922480678853,
+      "4RC": 0.6164448789030669,
+      "Any4D": 0.5631185135309618,
+      "Track4World": 0.524924035697186
+     },
+     "ranks": {
+      "4RC": 1,
+      "Any4D": 2,
+      "Track4World": 3,
+      "OmniX": 4
+     }
+    }
+   },
+   "help": "MOVi 每個在動的物體：老師在該物體像素上的平均 3D 運動向量，和真值物體位移，都換到該幀相機座標後算 cos（1 = 方向完全一致）。",
+   "mean_rank": {
+    "OmniX": 4.0,
+    "4RC": 1.0,
+    "Any4D": 2.0,
+    "Track4World": 3.0
+   },
+   "overall": {
+    "4RC": 1,
+    "Any4D": 2,
+    "Track4World": 3,
+    "OmniX": 4
+   }
+  },
+  "camera": {
+   "groups": {
+    "movi": {
+     "metric": "對齊後軌跡誤差 ATE／路徑長",
+     "better": "low",
+     "values": {
+      "L4P": 0.013281663924865742,
+      "OmniX": 0.006607867185261076,
+      "4RC": 0.004010928076943014,
+      "Any4D": 0.02911426881711112,
+      "Track4World": 0.016111929076585145
+     },
+     "ranks": {
+      "4RC": 1,
+      "OmniX": 2,
+      "L4P": 3,
+      "Track4World": 4,
+      "Any4D": 5
+     }
+    }
+   },
+   "help": "MOVi 真值相機：兩條軌跡都以第 0 幀為原點，做相似變換對齊後算位置誤差 RMSE，再除以真值路徑長；另列旋轉誤差（度）。",
+   "mean_rank": {
+    "L4P": 3.0,
+    "OmniX": 2.0,
+    "4RC": 1.0,
+    "Any4D": 5.0,
+    "Track4World": 4.0
+   },
+   "overall": {
+    "4RC": 1,
+    "OmniX": 2,
+    "L4P": 3,
+    "Track4World": 4,
+    "Any4D": 5
+   }
+  },
+  "speed": {
+   "groups": {
+    "vsti": {
+     "metric": "推論秒數",
+     "better": "low",
+     "values": {
+      "L4P": 0.11,
+      "OmniX": 0.9674881100654602,
+      "4RC": 4.295243501663208,
+      "Any4D": 0.21099066734313965,
+      "Track4World": 2.184444546699524
+     },
+     "ranks": {
+      "L4P": 1,
+      "Any4D": 2,
+      "OmniX": 3,
+      "Track4World": 4,
+      "4RC": 5
+     }
+    },
+    "movi": {
+     "metric": "推論秒數",
+     "better": "low",
+     "values": {
+      "L4P": 0.2175,
+      "OmniX": 0.9522451758384705,
+      "4RC": 5.96556031703949,
+      "Any4D": 0.3106650114059448,
+      "Track4World": 3.4195727705955505
+     },
+     "ranks": {
+      "L4P": 1,
+      "Any4D": 2,
+      "OmniX": 3,
+      "Track4World": 4,
+      "4RC": 5
+     }
+    },
+    "r4d": {
+     "metric": "推論秒數",
+     "better": "low",
+     "values": {
+      "L4P": 0.11,
+      "OmniX": 0.9134299357732137,
+      "4RC": 3.170426845550537,
+      "Any4D": 0.1571431557337443,
+      "Track4World": 1.4565547307332356
+     },
+     "ranks": {
+      "L4P": 1,
+      "Any4D": 2,
+      "OmniX": 3,
+      "Track4World": 4,
+      "4RC": 5
+     }
+    }
+   },
+   "help": "單支影片（16 幀）一次推論的秒數，H100。",
+   "mean_rank": {
+    "L4P": 1.0,
+    "OmniX": 3.0,
+    "4RC": 5.0,
+    "Any4D": 2.0,
+    "Track4World": 4.0
+   },
+   "overall": {
+    "L4P": 1,
+    "Any4D": 2,
+    "OmniX": 3,
+    "Track4World": 4,
+    "4RC": 5
+   }
+  }
+ }
+}

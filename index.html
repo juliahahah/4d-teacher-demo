@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4D 老師推論比對</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--bg:#fafafa;--fg:#1d1d1f;--mut:#6b6b70;--line:#e2e2e6;--card:#fff;--acc:#2f5bd3;--warn:#b54708}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141416;--fg:#ececf0;--mut:#9a9aa3;--line:#2c2c31;--card:#1c1c20;--acc:#7ea2ff;--warn:#f5a35c}}
+:root[data-theme="dark"]{--bg:#141416;--fg:#ececf0;--mut:#9a9aa3;--line:#2c2c31;--card:#1c1c20;--acc:#7ea2ff;--warn:#f5a35c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{padding:18px 20px 10px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13px}
+main{padding:14px 20px 60px;max-width:1500px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.bar .lab{color:var(--mut);font-size:12px;margin-right:4px;min-width:64px}
+button.t{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:5px 10px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}
+button.t.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.card h2{font-size:15px;margin:0 0 8px}
+.meta{color:var(--mut);font-size:12.5px}
+.strip{margin:10px 0 14px}
+.strip .name{font-weight:600;font-size:13px;margin-bottom:4px;display:flex;gap:8px;align-items:baseline}
+.strip .name small{color:var(--mut);font-weight:400}
+.strip img{width:100%;max-width:1200px;display:block;border-radius:4px;cursor:zoom-in;background:#000}
+.miss{color:var(--warn);font-size:12.5px;padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+#viewer{width:100%;height:520px;border-radius:8px;background:#0e0e12;position:relative}
+#vctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
+#vctl input[type=range]{width:240px}
+.cam img{width:100%;max-width:900px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:96vw;max-height:94vh}
+code{font-size:12px}
+#overview,#stats,#defs,details.rank{overflow-x:auto}
+.badge{margin-left:auto;font-weight:500;font-size:12px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1px 9px}
+details.rank{margin:4px 0 12px}details.rank summary{cursor:pointer;color:var(--acc);font-size:13px}
+button.t.answer{border-color:#2e7d32;color:#2e7d32}button.t.answer.on{background:#2e7d32;color:#fff}
+#answer .q{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}
+.qhead{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.tag{font-size:11.5px;border:1px solid var(--line);border-radius:10px;padding:0 8px}.tag.dyn{border-color:var(--warn);color:var(--warn)}
+.qbody{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:700px){.qbody{grid-template-columns:1fr}}
+.qbody img{width:100%;border-radius:4px}
+.qtext{font-weight:600;margin-bottom:6px}
+.opts{margin:0;padding-left:0;list-style:none;font-size:12.5px;word-break:break-word}.opts li{padding:3px 6px;border-radius:4px}
+.opts li.ok{background:rgba(46,125,50,.14);color:#2e7d32}
+.okans{color:#2e7d32}
+a.itemlink{color:var(--acc)}
+#overview th,#overview td,details.rank td{white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>4D 老師推論比對：學生實際取樣的 16 幀</h1>
+  <div class="sub" id="sub"></div>
+</header>
+<main>
+  <div class="card"><h2>排名總表</h2>
+    <div class="meta">每一格是該項目的綜合名次（1 = 最好）：先在每個資料集（VSTI／MOVi／R4D）內依指標平均值排名，再把各資料集名次平均。「—」= 這位老師沒有這項輸出，或這項在所有資料集都沒有可算的指標。點項目名稱看指標定義與各資料集數值。</div>
+    <div id="overview"></div></div>
+  <div class="bar" id="vbar"><span class="lab">影片</span></div>
+  <div class="card" id="vinfo"></div>
+  <div class="bar" id="rbar"><span class="lab">比對項目</span></div>
+  <div class="card" id="strips"></div>
+  <div class="grid2">
+    <div class="card cam" id="cams"><h2>相機軌跡（所有老師疊在一起）</h2></div>
+    <div class="card"><h2>數值摘要</h2><div id="stats"></div></div>
+  </div>
+  <div class="card">
+    <h2>3D 比較：同一個視角，五位老師並排</h2>
+    <div class="meta" style="margin-bottom:8px">
+      怎麼看：把老師預測的 16 幀深度全部放進同一個 3D 空間，<b>顏色 = 第幾幀</b>（藍 = 第 0 幀 → 紅 = 第 15 幀），白線是老師預測的相機路徑。上排是從上往下看，下排是從相機後面往前看。<br>
+      判斷規則只有一條：<b>同一面牆、同一張桌子，不同顏色的點應該疊在同一條線、同一個面上。</b>
+      疊得越整齊 = 深度和相機越可信；顏色分成好幾層、或散成一團霧 = 老師在這組幀上崩了。
+      標題的「consistency err」就是排名用的跨幀一致性誤差（越低越好，# 是本片名次）。
+      MOVi 和 R4D 的物體本來就在動，所以只看地面、牆、背景；物體本身散開是正常的。</div>
+    <div id="cmp3d"></div>
+  </div>
+  <div class="card"><h2>✔ 題目與正確答案</h2><div id="qa2"></div></div>
+  <details class="card" id="adv3d">
+    <summary style="cursor:pointer;font-weight:600">進階：自己轉動的 3D 點雲與正確答案</summary>
+    <div class="meta">座標以第 0 幀相機為原點，尺度以第 0 幀的中位深度為 1。黃色相機 = 目前這一幀。拖曳旋轉、滾輪縮放、右鍵平移。</div>
+    <div class="bar" id="tbar"><span class="lab">老師</span></div>
+    <div id="viewer"></div>
+    <div id="answer" style="display:none"></div>
+    <div id="vctl">
+      <label>幀 <input type="range" id="tslider" min="0" max="15" value="0"> <span id="tval">0</span></label>
+      <label><input type="checkbox" id="cdyn"> 以動態分數上色</label>
+      <label><input type="checkbox" id="call"> 疊加全部幀</label>
+      <label><input type="checkbox" id="ctrk" checked> 顯示 3D 軌跡</label>
+      <label><input type="checkbox" id="ccam" checked> 顯示相機</label>
+      <button class="t" id="play">播放</button>
+    </div>
+  </details>
+  <div class="card"><h2>各老師輸出定義</h2><div id="defs"></div></div>
+</main>
+<div id="zoom"><img alt=""></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const COLORS = {"L4P":"#7f7f7f","OmniX":"#d62728","4RC":"#1f77b4","Any4D":"#2ca02c","Track4World":"#9467bd"};
+const ROWS = [["rgb","輸入"],["depth","Depth"],["dyn","動態分數 / mask"],["flow2d","2D flow"],["motion","3D 運動大小"],["motionxyz","3D 運動方向"]];
+const ROWHELP = {rgb:"老師前處理後實際吃進去的 16 幀（第幾格 = 學生的第幾幀）",depth:"逆深度，每位老師整段 16 幀用同一個色階；顏色越暖越近",dyn:"紅色越深 = 動態分數越高；沒有 mask head 的老師由 3D 位移大小換算（見下方定義）",flow2d:"HSV：色相 = 方向、飽和度 = 大小（整段同一尺度）",motion:"每個像素的 3D 位移大小，整段同一色階；靜態場景理想上應全黑",motionxyz:"位移向量 (x,y,z) 映射到 (R,G,B)，灰色 = 不動"};
+const D = await (await fetch("data.json")).json();
+let vi = 0, row = "depth", teacher = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+$("#sub").textContent = `${D.videos.length} 支影片 × ${D.teachers.length} 位老師（${D.teachers.join("、")}）。每支影片用 NVILA 學生的取樣方式 np.linspace(0, N−1, 16) 取 16 幀，直接餵給各老師。產生時間 ${D.built}。`;
+
+const ITEMS = [["depth", "Depth＋相機一致性"], ["dyn", "動態分數"], ["flow2d", "2D flow"], ["motion", "3D 運動大小"], ["motionxyz", "3D 運動方向"], ["camera", "相機（對真值）"], ["speed", "速度"]];
+const GROUPS = {vsti: "VSTI", movi: "MOVi", r4d: "R4D"};
+const fmt = v => Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toFixed(3);
+const medal = r => r === 1 ? "🥇" : r === 2 ? "🥈" : r === 3 ? "🥉" : "";
+function rankTable(item) {
+  const R = D.rankings?.[item]; if (!R) return "";
+  const gs = Object.keys(R.groups);
+  if (!gs.length) return `<div class="miss">這一項目前沒有可排名的指標。</div>`;
+  let h = `<div class="meta" style="margin:4px 0 6px">${esc(R.help)}</div><table><tr><th>老師</th>${gs.map(g => `<th>${GROUPS[g]}：${esc(R.groups[g].metric)}（${R.groups[g].better === "low" ? "越低越好" : "越高越好"}）</th>`).join("")}<th>綜合名次</th></tr>`;
+  const order = [...D.teachers].sort((a, b) => (R.overall[a] ?? 99) - (R.overall[b] ?? 99));
+  for (const t of order) {
+    h += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td>` + gs.map(g => { const gr = R.groups[g]; return t in gr.values ? `<td>${fmt(gr.values[t])}　<b>#${gr.ranks[t]}</b></td>` : `<td class="meta">無此輸出</td>`; }).join("") + `<td><b>${t in R.overall ? medal(R.overall[t]) + " 第 " + R.overall[t] + " 名" : "—"}</b></td></tr>`;
+  }
+  return h + "</table>";
+}
+(function overview() {
+  let h = `<table><tr><th>老師</th>${ITEMS.map(([k, l]) => `<th><a href="#" data-item="${k}" class="itemlink">${l}</a></th>`).join("")}</tr>`;
+  for (const t of D.teachers) {
+    h += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td>` + ITEMS.map(([k]) => { const r = D.rankings?.[k]?.overall?.[t]; return `<td>${r ? medal(r) + " " + r : "—"}</td>`; }).join("") + "</tr>";
+  }
+  $("#overview").innerHTML = h + `</table><div id="itemdetail" style="margin-top:10px"></div>`;
+  document.querySelectorAll(".itemlink").forEach(a => a.onclick = e => { e.preventDefault(); const k = a.dataset.item; $("#itemdetail").innerHTML = `<h2 style="margin-top:8px">${ITEMS.find(i => i[0] === k)[1]}</h2>` + rankTable(k); });
+})();
+
+for (const g of ["r4d", "vsti", "movi"]) {
+  const lab = document.createElement("span"); lab.className = "lab"; lab.style.marginLeft = "10px"; lab.textContent = {r4d: "R4D-Bench", vsti: "VSTI", movi: "MOVi"}[g]; $("#vbar").appendChild(lab);
+  D.videos.forEach((v, i) => {
+    if (v.group !== g) return;
+    const b = document.createElement("button"); b.className = "t"; b.dataset.i = i; b.textContent = v.name.replace(/^(r4d|vsti|movi)_/, "") + (v.qa?.items?.length ? ` · ${v.qa.items.length} 題` : "");
+    b.onclick = () => { vi = i; draw(); }; $("#vbar").appendChild(b);
+  });
+}
+if (D.videos[0]) vi = D.videos.findIndex(v => v.group === "r4d") >= 0 ? D.videos.findIndex(v => v.group === "r4d") : 0;
+ROWS.forEach(([k, l]) => {
+  const b = document.createElement("button"); b.className = "t"; b.dataset.k = k; b.textContent = l;
+  b.onclick = () => { row = k; draw(); }; $("#rbar").appendChild(b);
+});
+const ab = document.createElement("button"); ab.className = "t"; ab.dataset.k = "__all"; ab.textContent = "全部項目（逐位老師）";
+ab.onclick = () => { row = "__all"; draw(); }; $("#rbar").appendChild(ab);
+
+function stripHTML(t, k, info) {
+  if (!info || info.error) return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t}</div><div class="miss">${esc(info ? info.error : "沒有資料")}</div></div>`;
+  const src = info.imgs[k];
+  const lab = ROWS.find(r => r[0] === k)[1];
+  if (!src || !src.endsWith(".jpg")) return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t} <small>${lab}</small></div><div class="miss">${esc(src || "沒有輸出")}</div></div>`;
+  const v = D.videos[vi], mk = info.metrics?.[k], rk = v.ranks?.[k]?.[t], n = v.ranks?.[k] ? Object.keys(v.ranks[k]).length : 0;
+  const badge = mk ? `<span class="badge">本片 ${medal(rk)} 第 ${rk}／${n} 名 · ${esc(mk.metric)} ${fmt(mk.value)}</span>` : "";
+  return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t} <small>${lab} · ${esc(info.meta.res)} · ${info.meta.seconds?.toFixed?.(2) ?? "?"} 秒</small>${badge}</div><img loading="lazy" src="${src}" data-gif="${info.imgs[k + "_gif"]}" alt="${t} ${lab}"></div>`;
+}
+
+function draw() {
+  const v = D.videos[vi];
+  document.querySelectorAll("#vbar .t").forEach(b => b.classList.toggle("on", +b.dataset.i === vi));
+  document.querySelectorAll("#rbar .t").forEach(b => b.classList.toggle("on", b.dataset.k === row));
+  const m = v.meta;
+  $("#vinfo").innerHTML = `<h2>${esc(v.name)}</h2><div class="meta">${esc(m.source)} · 原影片 ${m.frame_count} 幀、${(+m.fps).toFixed(1)} fps、${m.width}×${m.height} · 學生取樣的原始幀號：${m.indices.join(", ")}</div>`;
+  let h = "";
+  if (row === "__all") {
+    for (const t of D.teachers) { h += `<h2 style="margin-top:14px">${t}</h2>`; for (const [k] of ROWS) h += stripHTML(t, k, v.teachers[t]); }
+  } else {
+    h += `<div class="meta" style="margin-bottom:6px">${ROWHELP[row]}。點圖放大；放大後再點一次看動畫。</div>`;
+    if (row !== "rgb") h += `<details class="rank" open><summary>這一項的排名（全部影片）</summary>${rankTable(row)}</details>`;
+    for (const t of D.teachers) h += stripHTML(t, row, v.teachers[t]);
+  }
+  $("#strips").innerHTML = h;
+  $("#cmp3d").innerHTML = v.compare3d ? `<img src="${v.compare3d}" alt="3D comparison" style="width:100%;cursor:zoom-in" class="cmpimg">` : `<div class="miss">這支影片還沒有對照圖</div>`;
+  $("#cams").innerHTML = `<h2>相機軌跡（所有老師疊在一起）</h2>` + (v.cameras ? `<img src="${v.cameras}" alt="camera trajectories">` : `<div class="miss">沒有相機輸出</div>`)
+    + `<details class="rank"><summary>相機排名（只有 MOVi 有真值）</summary>${rankTable("camera")}</details>`;
+  let st = `<table><tr><th>老師</th><th>解析度</th><th>推論秒數</th><th>摘要</th></tr>`;
+  for (const t of D.teachers) {
+    const i = v.teachers[t];
+    if (!i || i.error) { st += `<tr><td>${t}</td><td colspan=3 class="miss">${esc(i ? i.error : "")}</td></tr>`; continue; }
+    st += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td><td>${esc(i.meta.res)}</td><td>${i.meta.seconds?.toFixed?.(2) ?? ""}</td><td>${Object.entries(i.stats).map(([a, b]) => `${esc(a)}：${esc(b)}`).join("<br>")}</td></tr>`;
+  }
+  $("#stats").innerHTML = st + "</table>";
+  let df = `<table><tr><th>老師</th><th>3D 運動的定義</th><th>動態分數的定義</th><th>備註</th></tr>`;
+  for (const t of D.teachers) {
+    const i = v.teachers[t]; if (!i || i.error) continue;
+    df += `<tr><td>${t}</td><td>${esc(i.meta.motion_def || "—")}</td><td>${esc(i.meta.dyn_def || "—")}</td><td>${esc(i.meta.notes || "")}</td></tr>`;
+  }
+  $("#defs").innerHTML = df + "</table>";
+  const avail = D.teachers.filter(t => v.teachers[t]?.imgs?.scene);
+  $("#tbar").innerHTML = `<span class="lab">老師</span>`;
+  if (teacher !== "__answer" && !avail.includes(teacher)) teacher = avail[0] || null;
+  avail.forEach(t => { const b = document.createElement("button"); b.className = "t" + (t === teacher ? " on" : ""); b.textContent = t; b.onclick = () => { teacher = t; draw(); }; $("#tbar").appendChild(b); });
+  const ab = document.createElement("button"); ab.className = "t answer" + (teacher === "__answer" ? " on" : ""); ab.textContent = "✔ 正確答案";
+  ab.onclick = () => { teacher = "__answer"; draw(); }; $("#tbar").appendChild(ab);
+  const showAns = teacher === "__answer";
+  $("#viewer").style.display = $("#vctl").style.display = showAns ? "none" : "";
+  $("#answer").style.display = showAns ? "" : "none";
+  $("#answer").innerHTML = answerHTML(v);
+  $("#qa2").innerHTML = answerHTML(v);
+  if (!showAns) loadScene(teacher ? v.teachers[teacher].imgs.scene : null); else clear();
+}
+
+function answerHTML(v) {
+  const qa = v.qa || {items: []};
+  if (!qa.items.length) return `<div class="miss">這支影片沒有題目。VSTI 的題目不在這次的資料裡，只有 R4D-Bench 和 MOVi-QA 的影片有正確答案。</div>`;
+  let h = `<div class="meta">題目來源：${esc(qa.source)}。綠色 = 正確答案。對照上面各老師的 depth、動態分數、3D 運動，看哪位老師的輸出支持這個答案。</div>`;
+  for (const q of qa.items) {
+    const opts = (q.options || []).map((o, i) => { const ok = o === q.answer; return `<li class="${ok ? "ok" : ""}">${String.fromCharCode(65 + i)}. ${esc(o)}${ok ? " <b>← 正確答案</b>" : ""}</li>`; }).join("");
+    h += `<div class="q"><div class="qhead"><span class="tag ${q.kind === "動態" ? "dyn" : ""}">${esc(q.kind)}</span><span class="tag">${esc(q.task)}</span>${q.time_start ? `<span class="meta">從 ${q.time_start} 秒開始</span>` : ""}</div>
+      <div class="qbody">${q.som ? `<img src="${q.som}" alt="SoM 標記" loading="lazy">` : ""}<div><div class="qtext">${esc(q.question)}</div>${opts ? `<ol class="opts">${opts}</ol>` : `<div class="okans">正確答案：<b>${esc(q.answer)}</b></div>`}</div></div></div>`;
+  }
+  return h;
+}
+
+document.addEventListener("click", e => {
+  const z = $("#zoom");
+  if (e.target.matches(".cmpimg")) { const z = $("#zoom"); z.querySelector("img").src = e.target.src; z.dataset.gif = "undefined"; z.style.display = "flex"; return; }
+  if (e.target.matches(".strip img")) { z.querySelector("img").src = e.target.src; z.dataset.gif = e.target.dataset.gif; z.dataset.jpg = e.target.src; z.style.display = "flex"; return; }
+  if (e.target.closest("#zoom")) {
+    const im = z.querySelector("img");
+    if (im.src.endsWith(".jpg") && z.dataset.gif && z.dataset.gif !== "undefined") { im.src = z.dataset.gif; } else { z.style.display = "none"; }
+  }
+});
+
+// ---------------- three.js viewer
+const el = $("#viewer");
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(devicePixelRatio);
+el.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0e0e12);
+const cam = new THREE.PerspectiveCamera(55, 1, 0.001, 100); cam.up.set(0, -1, 0);
+const ctl = new OrbitControls(cam, renderer.domElement);
+let S = null, groups = {};
+function homeView() {
+  // look at the median of frame-0 points from behind and above the first camera
+  let m = [0, 0, 1];
+  if (S && S.frames.length) {
+    const p = S.frames[0].p, med = k => { const a = []; for (let i = k; i < p.length; i += 3) a.push(p[i]); a.sort((x, y) => x - y); return a[a.length >> 1] || 0; };
+    m = [med(0), med(1), med(2)];
+  }
+  const r = Math.max(0.6, Math.hypot(...m));
+  ctl.target.set(...m); cam.position.set(m[0] * 0.3, m[1] - 0.6 * r, -0.9 * r); ctl.update();
+}
+homeView();
+function resize() { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+$("#adv3d").addEventListener("toggle", () => { resize(); homeView(); });
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+
+function clear() { for (const g of Object.values(groups)) scene.remove(g); groups = {}; }
+function frameCloud(f, useDyn) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(f.p, 3));
+  const col = useDyn && f.d ? f.d.flatMap(d => [0.25 + 0.75 * d, 0.3 * (1 - d) + 0.1, 0.35 * (1 - d) + 0.1]) : f.c.map(c => c / 255);
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ size: 0.012, vertexColors: true }));
+}
+function camObj(P, color) {
+  const o = new THREE.Vector3(P[0][3], P[1][3], P[2][3]);
+  const s = 0.05, pts = [];
+  const corner = (x, y) => new THREE.Vector3(P[0][0] * x + P[0][1] * y + P[0][2] * 1.2, P[1][0] * x + P[1][1] * y + P[1][2] * 1.2, P[2][0] * x + P[2][1] * y + P[2][2] * 1.2).multiplyScalar(s).add(o);
+  const c = [corner(-1, -0.75), corner(1, -0.75), corner(1, 0.75), corner(-1, 0.75)];
+  for (const k of c) pts.push(o, k);
+  for (let i = 0; i < 4; i++) pts.push(c[i], c[(i + 1) % 4]);
+  return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color }));
+}
+function rebuild() {
+  if (!S) return; clear();
+  const t = +$("#tslider").value; $("#tval").textContent = t;
+  const useDyn = $("#cdyn").checked;
+  const g = new THREE.Group();
+  if ($("#call").checked) S.frames.forEach(f => g.add(frameCloud(f, useDyn))); else g.add(frameCloud(S.frames[t], useDyn));
+  scene.add(g); groups.pts = g;
+  if ($("#ccam").checked && S.cams.length) {
+    const cg = new THREE.Group(); const col = new THREE.Color(COLORS[S.teacher] || "#ffffff");
+    S.cams.forEach((P, i) => cg.add(camObj(P, i === t ? 0xffff00 : col)));
+    cg.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(S.cams.map(P => new THREE.Vector3(P[0][3], P[1][3], P[2][3]))), new THREE.LineBasicMaterial({ color: col })));
+    scene.add(cg); groups.cam = cg;
+  }
+  if ($("#ctrk").checked && S.tracks.length) {
+    const tg = new THREE.Group();
+    S.tracks.forEach(tr => {
+      const pts = tr.slice(0, t + 1).map(p => new THREE.Vector3(...p));
+      if (pts.length > 1) tg.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x00e5ff })));
+    });
+    scene.add(tg); groups.trk = tg;
+  }
+}
+async function loadScene(url) {
+  clear(); S = null; if (!url) return;
+  S = await (await fetch(url)).json();
+  $("#tslider").max = S.frames.length - 1; homeView(); rebuild();
+}
+["#tslider", "#cdyn", "#call", "#ctrk", "#ccam"].forEach(s => $(s).addEventListener("input", rebuild));
+let timer = null;
+$("#play").onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "播放"; return; }
+  $("#play").textContent = "暫停";
+  timer = setInterval(() => { const s = $("#tslider"); s.value = (+s.value + 1) % (+s.max + 1); rebuild(); }, 400);
+};
+draw();
+</script>
+</body>
+</html>
