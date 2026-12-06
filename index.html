@@ -306,8 +306,8 @@ const MODS = [
   {k: "dyn", name: "動態 mask", prod: "GeoMotion、OmniX 動態分數、SAM3", vlm: "DynTrace", row: "dyn", help: "哪些像素屬於自己在動的物體。只有 L4P、OmniX 有直接輸出；其他三位由 3D 位移大小換算。"},
   {k: "flow", name: "scene flow / 3D 位移", prod: "Any4D、Track4World、Flow4R", vlm: "—（沒有論文拿來教 VLM）", row: "motion", row2: "motionxyz", help: "每個像素在相鄰兩幀之間的 3D 位移。上排是大小、下排是方向（xyz→rgb）。L4P 只有 2D flow。"},
   {k: "tracks", name: "dense 3D tracks", prod: "DePT3R、TrackCraft3R、OmniX", vlm: "DynTrace（物體級）", cv: "trk2d", help: "同一個 3D 點在 16 幀裡的完整軌跡。這裡把每位老師的 200 條軌跡用它自己的相機投影回畫面，線是走過的路、點是現在位置；靜止的點應該跟著畫面平順移動、不亂飄。"},
-  {k: "se3", name: "每像素 SE(3)（含旋轉）", prod: "MoSE3", vlm: "—（沒有論文拿來教 VLM）", none: "我們跑的五位老師都沒有每像素旋轉的輸出；能產生的 MoSE3（arXiv 2610.03716）程式還沒公開，所以這格沒有可畫的結果。"},
-  {k: "gs", name: "4D Gaussians / 特徵場", prod: "C4G", vlm: "—（沒有論文拿來教 VLM）", none: "我們跑的五位老師都不輸出 4D Gaussians；能產生的 C4G（arXiv 2605.31595）程式還沒公開，所以這格沒有可畫的結果。"},
+  {k: "se3", name: "每像素 SE(3)（含旋轉）", prod: "MoSE3", vlm: "—（沒有論文拿來教 VLM）", fig: "assets/diagrams/se3.svg", none: "我們跑的五位老師都沒有每像素旋轉的輸出；能產生的 MoSE3（arXiv 2610.03716）程式還沒公開，所以這格沒有可畫的結果。"},
+  {k: "gs", name: "4D Gaussians / 特徵場", prod: "C4G", vlm: "—（沒有論文拿來教 VLM）", fig: "assets/diagrams/gs4d.svg", none: "我們跑的五位老師都不輸出 4D Gaussians；能產生的 C4G（arXiv 2605.31595）程式還沒公開，所以這格沒有可畫的結果。"},
   {k: "feat", name: "encoder 中間特徵", prod: "VGGT、π³、V-DPM", vlm: "3DRS、GeoThinker、GeoSR、DynThinker", feat: true, help: "老師 encoder 最後幾層的 token 特徵（AdaPD 目前蒸餾的就是這一種）。高維特徵用 PCA 降到 3 維當 RGB：顏色相近 = 特徵相近。好的特徵會讓同一個物體同色、和背景分開，而且同一個物體在 16 幀裡顏色穩定。取的層：OmniX、4RC、Track4World 是 DA3 backbone 第 40 層；Any4D 是多視角 transformer 最後一層（它的 DINOv2 encoder 是單幀各算各的）；L4P 是 VideoMAE encoder 第 40 層，每 2 幀合成 1 個時間 token，所以相鄰兩格會一樣。L4P 的圖若主要是左下到右上的漸層，代表 PCA 前三軸被位置編碼佔掉，物體資訊比較弱；這是肉眼觀察，還沒量化。"},
 ];
 MODS.forEach(m => { const b = document.createElement("button"); b.className = "t"; b.dataset.k = m.k; b.textContent = m.name; b.onclick = () => { mk = m.k; drawModal(); }; $("#mbar").appendChild(b); });
@@ -318,7 +318,7 @@ function drawModal() {
   document.querySelectorAll("#mbar .t").forEach(b => b.classList.toggle("on", b.dataset.k === mk));
   const m = MODS.find(x => x.k === mk), v = D.videos[vi];
   let h = `<table style="margin-bottom:8px"><tr><th>模態</th><th>誰產生（teacher，補充 3）</th><th>誰拿來教 VLM</th></tr><tr><td><b>${esc(m.name)}</b></td><td>${esc(m.prod)}</td><td>${esc(m.vlm)}</td></tr></table>`;
-  if (m.none) { $("#mbody").innerHTML = h + `<div class="miss">${esc(m.none)}</div>`; return; }
+  if (m.none) { $("#mbody").innerHTML = h + `<div class="miss">${esc(m.none)}</div>` + (m.fig ? `<div class="meta" style="margin:10px 0 4px">示意圖（自己畫的概念圖，不是模型輸出）：</div><img src="${m.fig}" class="cmpimg" style="width:100%;max-width:960px;cursor:zoom-in;border:1px solid #ddd;border-radius:8px" alt="${esc(m.name)} 示意圖">` : ""); return; }
   h += `<div class="meta" style="margin-bottom:6px">${esc(m.help)} 點圖放大；放大後再點一次看動畫。</div>`;
   if (m.k === "camera") {
     h += v.cameras ? `<img src="${v.cameras}" class="cmpimg" style="width:100%;max-width:900px;cursor:zoom-in" alt="cameras">` : `<div class="miss">沒有相機輸出</div>`;
