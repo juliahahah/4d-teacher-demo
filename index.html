@@ -71,6 +71,14 @@ a.itemlink{color:var(--acc)}
   <div class="card" id="vinfo"></div>
   <div class="bar" id="rbar"><span class="lab">比對項目</span></div>
   <div class="card" id="strips"></div>
+  <div class="card" id="classic"><h2>古典 CV 檢查：不需要真值的獨立驗證</h2>
+    <div class="meta">VSTI 和 R4D 沒有真值，上面的排名只能用「老師和自己比」的自我一致性；一個一致地錯的老師也會拿高分。這裡用五個和老師無關的古典方法再檢查一次（週報補充 4）。每個方法都在學生的 16 幀上、對每位老師的輸出跑。最後一顆按鈕是在 MOVi（有真值）上檢查這些方法本身可不可信（補充 5）。</div>
+    <div class="bar" id="cbar"><span class="lab">方法</span></div>
+    <div id="cbody"></div></div>
+  <div class="card" id="modal"><h2>依 4D 模態瀏覽：同一種訊號，五位老師並排</h2>
+    <div class="meta">對應週報補充 3：模態（knowledge）是訊號的形式，老師（teacher）是產生它的模型。選一種模態，看這支影片上每位老師給出的版本；我們跑的五位老師沒有的模態會直接註明。</div>
+    <div class="bar" id="mbar"><span class="lab">模態</span></div>
+    <div id="mbody"></div></div>
   <div class="grid2">
     <div class="card cam" id="cams"><h2>相機軌跡（所有老師疊在一起）</h2></div>
     <div class="card"><h2>數值摘要</h2><div id="stats"></div></div>
@@ -114,6 +122,9 @@ const COLORS = {"L4P":"#7f7f7f","OmniX":"#d62728","4RC":"#1f77b4","Any4D":"#2ca0
 const ROWS = [["rgb","輸入"],["depth","Depth"],["dyn","動態分數 / mask"],["flow2d","2D flow"],["motion","3D 運動大小"],["motionxyz","3D 運動方向"]];
 const ROWHELP = {rgb:"老師前處理後實際吃進去的 16 幀（第幾格 = 學生的第幾幀）",depth:"逆深度，每位老師整段 16 幀用同一個色階；顏色越暖越近",dyn:"紅色越深 = 動態分數越高；沒有 mask head 的老師由 3D 位移大小換算（見下方定義）",flow2d:"HSV：色相 = 方向、飽和度 = 大小（整段同一尺度）",motion:"每個像素的 3D 位移大小，整段同一色階；靜態場景理想上應全黑",motionxyz:"位移向量 (x,y,z) 映射到 (R,G,B)，灰色 = 不動"};
 const D = await (await fetch("data.json")).json();
+const C = await fetch("classic.json").then(r => r.ok ? r.json() : null).catch(() => null);
+const F = await fetch("features.json").then(r => r.ok ? r.json() : null).catch(() => null);
+let ck = "epi", mk = "depth";
 let vi = 0, row = "depth", teacher = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -124,11 +135,12 @@ const ITEMS = [["depth", "Depth＋相機一致性"], ["dyn", "動態分數"], ["
 const GROUPS = {vsti: "VSTI", movi: "MOVi", r4d: "R4D"};
 const fmt = v => Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toFixed(3);
 const medal = r => r === 1 ? "🥇" : r === 2 ? "🥈" : r === 3 ? "🥉" : "";
-function rankTable(item) {
-  const R = D.rankings?.[item]; if (!R) return "";
+function rankTable(item) { return rankTableFrom(D.rankings?.[item], D.rankings?.[item]?.help); }
+function rankTableFrom(R, help) {
+  if (!R) return "";
   const gs = Object.keys(R.groups);
   if (!gs.length) return `<div class="miss">這一項目前沒有可排名的指標。</div>`;
-  let h = `<div class="meta" style="margin:4px 0 6px">${esc(R.help)}</div><table><tr><th>老師</th>${gs.map(g => `<th>${GROUPS[g]}：${esc(R.groups[g].metric)}（${R.groups[g].better === "low" ? "越低越好" : "越高越好"}）</th>`).join("")}<th>綜合名次</th></tr>`;
+  let h = `${help ? `<div class="meta" style="margin:4px 0 6px">${esc(help)}</div>` : ""}<table><tr><th>老師</th>${gs.map(g => `<th>${GROUPS[g]}：${esc(R.groups[g].metric)}（${R.groups[g].better === "low" ? "越低越好" : "越高越好"}）</th>`).join("")}<th>綜合名次</th></tr>`;
   const order = [...D.teachers].sort((a, b) => (R.overall[a] ?? 99) - (R.overall[b] ?? 99));
   for (const t of order) {
     h += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td>` + gs.map(g => { const gr = R.groups[g]; return t in gr.values ? `<td>${fmt(gr.values[t])}　<b>#${gr.ranks[t]}</b></td>` : `<td class="meta">無此輸出</td>`; }).join("") + `<td><b>${t in R.overall ? medal(R.overall[t]) + " 第 " + R.overall[t] + " 名" : "—"}</b></td></tr>`;
@@ -185,6 +197,7 @@ function draw() {
     for (const t of D.teachers) h += stripHTML(t, row, v.teachers[t]);
   }
   $("#strips").innerHTML = h;
+  drawClassic(); drawModal();
   $("#cmp3d").innerHTML = v.compare3d ? `<img src="${v.compare3d}" alt="3D comparison" style="width:100%;cursor:zoom-in" class="cmpimg">` : `<div class="miss">這支影片還沒有對照圖</div>`;
   $("#cams").innerHTML = `<h2>相機軌跡（所有老師疊在一起）</h2>` + (v.cameras ? `<img src="${v.cameras}" alt="camera trajectories">` : `<div class="miss">沒有相機輸出</div>`)
     + `<details class="rank"><summary>相機排名（只有 MOVi 有真值）</summary>${rankTable("camera")}</details>`;
@@ -225,6 +238,107 @@ function answerHTML(v) {
       <div class="qbody">${q.som ? `<img src="${q.som}" alt="SoM 標記" loading="lazy">` : ""}<div><div class="qtext">${esc(q.question)}</div>${opts ? `<ol class="opts">${opts}</ol>` : `<div class="okans">正確答案：<b>${esc(q.answer)}</b></div>`}</div></div></div>`;
   }
   return h;
+}
+
+// ---------------- classic CV panel
+const CMETH = [["epi", "對極殘差"], ["reproj", "重投影一致性"], ["colmap", "COLMAP 對照"], ["lowrank", "軌跡低秩"], ["rigid", "剛體流分解"], ["__val", "這些方法可信嗎？（MOVi 驗證）"]];
+const CHOW = {
+  epi: "16 幀裡任兩幀都試著比對（不只相鄰幀，因為 VSTI 這種長影片抽 16 幀後，相鄰幀常常拍的是不同角落），只有對應點夠多的幀對才計分，圖上列出最近的 15 對。每格標題是 i → j 幀：<b>綠點</b> = 對應點落在老師相機推出的對極線上（< 1 px），<b>黃→紅</b> = 偏離越多（≥ 6 px 全紅），<b>灰點</b> = MAGSAC 判定不符合主要剛體運動的點（多半是會動的物體或錯配，不計分）。綠點越多，老師的相機越可信。",
+  reproj: "每格是第 t 幀的重投影誤差圖：<b>黑</b> = 搬過來完全對得上，<b>亮</b> = 對不上（色階 0–0.5 固定）。靜態場景整張應該接近黑；物體、遮擋邊緣亮是正常的，整片背景亮代表深度或相機錯了。",
+  colmap: "黑色粗線是 COLMAP 用同樣 16 幀算出的相機路徑，彩色線是各老師的路徑（以相似變換對齊到 COLMAP）。越貼近黑線越好；圖例的數字就是排名用的誤差。",
+  lowrank: "左圖：第 0 幀上 600 條軌跡的起點，<b>紅</b> = 低秩擬合判定「自己在動」，<b>藍</b> = 跟著整體運動走（靜止）。右圖：老師自己的動態分數（紅色疊色）。兩邊紅的地方應該一致；靜態場景（VSTI）兩邊都應該沒有紅。",
+  rigid: "三列分別是：<b>總運動</b>（老師說的每個像素會跑到哪）、<b>相機造成的</b>（只用深度＋相機算）、<b>物體自己動的</b>（前兩列相減）。顏色 = 方向、深淺 = 大小，三列同一色階。靜態場景第三列應該全黑；動態影片第三列應該只亮在物體上。",
+};
+const pct = x => (x * 100).toFixed(1) + "%";
+function cvBadge(m, te) {
+  if (m === "epi") return `相機對極誤差 ${fmt(te.value)} px（${te.n_total} 個幀對中 ${te.n_pairs} 對可比，其中相鄰 ${te.n_adjacent} 對）` +(te.dyn_on_static != null ? ` · 靜態點被判動態 ${pct(te.dyn_on_static)}` : "");
+  if (m === "reproj") return `重投影誤差 ${fmt(te.value)}（不搬動直接比 ${fmt(te.baseline)}）`;
+  if (m === "colmap") return `對 COLMAP 的 ATE／路徑長 ${fmt(te.value)} · 旋轉誤差 ${te.rot_deg.toFixed(1)}°（${te.n} 幀）`;
+  if (m === "lowrank") return `判為在動的軌跡 ${pct(te.frac_moving)}` + (te.agree_teacher != null ? ` · 和老師 mask 一致 ${pct(te.agree_teacher)}` : "") + (te.auroc != null ? ` · 真值 AUROC ${fmt(te.auroc)}` : "");
+  if (m === "rigid") return `殘差流中位數 ${fmt(te.res_px)} px／總運動 ${fmt(te.total_px)} px` + (te.auroc != null ? ` · 真值 AUROC ${fmt(te.auroc)}` : "");
+  return "";
+}
+function validationHTML() {
+  const V_ = C.validation, M_ = C.methods;
+  const rho = r => r == null ? "—" : (r >= 0 ? "+" : "") + r.toFixed(2);
+  let h = `<div class="meta" style="margin-bottom:8px">MOVi 有真值相機，可以檢查「不需要真值的分數」是否真的反映老師的錯誤。每一點是一個（老師, 影片），共 5 位老師 × 4 支 MOVi 影片。<b>Spearman 相關係數</b>：+1 = 分數排序和真值相機誤差完全一致（方法可信），0 = 無關（方法不能拿來排老師）。樣本只有 20 點，|ρ| < 0.45 左右就不顯著。</div>
+    <table><tr><th>方法</th><th>拿來比的真值</th><th>Spearman ρ</th><th>點數</th></tr>`;
+  for (const m of ["epi", "reproj", "colmap"]) h += `<tr><td>${esc(M_[m].name)}</td><td>MOVi 真值相機的 ATE／路徑長</td><td><b>${rho(V_[m].spearman)}</b></td><td>${V_[m].n}</td></tr>`;
+  h += `</table>`;
+  if (V_.colmap_vs_gt?.mean != null) h += `<div class="meta" style="margin:6px 0">COLMAP 自己對 MOVi 真值相機的誤差（ATE／路徑長）平均 ${fmt(V_.colmap_vs_gt.mean)}（${V_.colmap_vs_gt.n} 支影片註冊成功）。這個數要比老師的小，COLMAP 才適合當參考。</div>`;
+  h += `<h2 style="margin-top:12px">軌跡低秩、剛體流：直接用真值算 AUROC（越接近 1 越好，0.5 = 亂猜）</h2><table><tr><th>老師</th><th>軌跡低秩</th><th>剛體流殘差</th></tr>`;
+  for (const t of D.teachers) { const a = V_.lowrank.auroc_mean[t], b = V_.rigid.auroc_mean[t]; h += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td><td>${a == null ? "無 3D 軌跡" : fmt(a)}</td><td>${b == null ? "—" : fmt(b)}</td></tr>`; }
+  h += `</table><details class="rank"><summary>每一點的數值</summary><table><tr><th>方法</th><th>影片</th><th>老師</th><th>分數</th><th>真值相機誤差</th></tr>`;
+  for (const m of ["epi", "reproj", "colmap"]) for (const [vid, t, x, y] of V_[m].points) h += `<tr><td>${esc(M_[m].name)}</td><td>${vid}</td><td>${t}</td><td>${fmt(x)}</td><td>${fmt(y)}</td></tr>`;
+  return h + `</table></details>`;
+}
+CMETH.forEach(([k, l]) => { const b = document.createElement("button"); b.className = "t"; b.dataset.k = k; b.textContent = l; b.onclick = () => { ck = k; drawClassic(); }; $("#cbar").appendChild(b); });
+function drawClassic() {
+  document.querySelectorAll("#cbar .t").forEach(b => b.classList.toggle("on", b.dataset.k === ck));
+  if (!C) { $("#cbody").innerHTML = `<div class="miss">古典 CV 結果還沒產生。</div>`; return; }
+  if (ck === "__val") { $("#cbody").innerHTML = validationHTML(); return; }
+  const v = D.videos[vi], e = C.videos[v.name], M_ = C.methods[ck];
+  let h = `<div class="meta" style="margin-bottom:4px"><b>${esc(M_.name)}</b>（${esc(M_.cite)}）：${esc(M_.help)}</div><div class="meta" style="margin-bottom:6px">怎麼看圖：${CHOW[ck]} 點圖放大；放大後再點一次看動畫。</div>`;
+  h += `<details class="rank"><summary>這個方法的排名（全部影片）</summary>${rankTableFrom(C.rankings[ck], "")}</details>`;
+  if (!e) { $("#cbody").innerHTML = h + `<div class="miss">這支影片還沒有結果。</div>`; return; }
+  if (ck === "colmap") {
+    const c = e.colmap || {};
+    h += `<div class="meta">COLMAP 註冊了 ${c.n_registered ?? 0}／${c.n_images ?? 16} 幀${(c.n_registered ?? 0) < 8 ? "（少於 8 幀，不計分）" : ""}。${e.group === "vsti" ? "" : "這支影片有會動的物體，COLMAP 只用靜止的背景求相機，可信度看「MOVi 驗證」。"}${c.vs_gt ? ` COLMAP 自己對真值相機的 ATE／路徑長 = ${fmt(c.vs_gt.value)}。` : ""}</div>`;
+    h += c.img ? `<img src="${c.img}" class="cmpimg" style="width:100%;max-width:1100px;cursor:zoom-in" alt="COLMAP comparison">` : `<div class="miss">COLMAP 在這組幀上沒有重建成功（${esc(c.error || "註冊的幀太少")}），無法比較。</div>`;
+  }
+  for (const t of D.teachers) {
+    const te = e.teachers?.[t]?.[ck];
+    const head = `<div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t}`;
+    if (!te) { h += ck === "colmap" ? "" : `<div class="strip">${head}</div><div class="miss">${ck === "lowrank" ? "此老師沒有 3D 軌跡輸出" : "此老師沒有這個方法需要的輸出"}</div></div>`; continue; }
+    if (te.error) { h += `<div class="strip">${head}</div><div class="miss">計算失敗：${esc(te.error)}</div></div>`; continue; }
+    if (te.value === null && te.note) { h += `<div class="strip">${head}</div><div class="miss">${esc(te.note)}</div></div>`; continue; }
+    const rk = e.ranks?.[ck]?.[t], n = e.ranks?.[ck] ? Object.keys(e.ranks[ck]).length : 0;
+    const badge = `<span class="badge">${rk ? `本片 ${medal(rk)} 第 ${rk}／${n} 名 · ` : ""}${cvBadge(ck, te)}</span>`;
+    h += ck === "colmap" ? `<div class="strip">${head}${badge}</div></div>` : `<div class="strip">${head}${badge}</div><img loading="lazy" src="${te.img}" data-gif="${ck === "epi" || ck === "reproj" ? "undefined" : te.gif}" alt="${t} ${esc(M_.name)}"></div>`;
+  }
+  $("#cbody").innerHTML = h;
+}
+
+// ---------------- browse by modality
+const MODS = [
+  {k: "depth", name: "depth / point map", prod: "4RC、OmniX、DA3", vlm: "3DRS、DynTrace", row: "depth", help: "每個像素離相機多遠；配上相機就變成 3D 點（point map）。"},
+  {k: "camera", name: "相機位姿", prod: "OmniX、4RC、Any4D、DA3", vlm: "DynTrace", help: "每一幀相機在 3D 空間的位置與朝向。下圖是五位老師的路徑疊在一起（以第 0 幀為原點、各自尺度正規化）。"},
+  {k: "dyn", name: "動態 mask", prod: "GeoMotion、OmniX 動態分數、SAM3", vlm: "DynTrace", row: "dyn", help: "哪些像素屬於自己在動的物體。只有 L4P、OmniX 有直接輸出；其他三位由 3D 位移大小換算。"},
+  {k: "flow", name: "scene flow / 3D 位移", prod: "Any4D、Track4World、Flow4R", vlm: "—（沒有論文拿來教 VLM）", row: "motion", row2: "motionxyz", help: "每個像素在相鄰兩幀之間的 3D 位移。上排是大小、下排是方向（xyz→rgb）。L4P 只有 2D flow。"},
+  {k: "tracks", name: "dense 3D tracks", prod: "DePT3R、TrackCraft3R、OmniX", vlm: "DynTrace（物體級）", cv: "trk2d", help: "同一個 3D 點在 16 幀裡的完整軌跡。這裡把每位老師的 200 條軌跡用它自己的相機投影回畫面，線是走過的路、點是現在位置；靜止的點應該跟著畫面平順移動、不亂飄。"},
+  {k: "se3", name: "每像素 SE(3)（含旋轉）", prod: "MoSE3", vlm: "—（沒有論文拿來教 VLM）", none: "我們跑的五位老師都沒有每像素旋轉的輸出；能產生的 MoSE3（arXiv 2610.03716）程式還沒公開，所以這格沒有可畫的結果。"},
+  {k: "gs", name: "4D Gaussians / 特徵場", prod: "C4G", vlm: "—（沒有論文拿來教 VLM）", none: "我們跑的五位老師都不輸出 4D Gaussians；能產生的 C4G（arXiv 2605.31595）程式還沒公開，所以這格沒有可畫的結果。"},
+  {k: "feat", name: "encoder 中間特徵", prod: "VGGT、π³、V-DPM", vlm: "3DRS、GeoThinker、GeoSR、DynThinker", feat: true, help: "老師 encoder 最後幾層的 token 特徵（AdaPD 目前蒸餾的就是這一種）。高維特徵用 PCA 降到 3 維當 RGB：顏色相近 = 特徵相近。好的特徵會讓同一個物體同色、和背景分開，而且同一個物體在 16 幀裡顏色穩定。取的層：OmniX、4RC、Track4World 是 DA3 backbone 第 40 層；Any4D 是多視角 transformer 最後一層（它的 DINOv2 encoder 是單幀各算各的）；L4P 是 VideoMAE encoder 第 40 層，每 2 幀合成 1 個時間 token，所以相鄰兩格會一樣。L4P 的圖若主要是左下到右上的漸層，代表 PCA 前三軸被位置編碼佔掉，物體資訊比較弱；這是肉眼觀察，還沒量化。"},
+];
+MODS.forEach(m => { const b = document.createElement("button"); b.className = "t"; b.dataset.k = m.k; b.textContent = m.name; b.onclick = () => { mk = m.k; drawModal(); }; $("#mbar").appendChild(b); });
+function imgStrip(t, src, gif, sub) {
+  return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t} <small>${esc(sub)}</small></div>${src && src.endsWith(".jpg") ? `<img loading="lazy" src="${src}" data-gif="${gif}" alt="${t}">` : `<div class="miss">${esc(src || "此老師沒有這種輸出")}</div>`}</div>`;
+}
+function drawModal() {
+  document.querySelectorAll("#mbar .t").forEach(b => b.classList.toggle("on", b.dataset.k === mk));
+  const m = MODS.find(x => x.k === mk), v = D.videos[vi];
+  let h = `<table style="margin-bottom:8px"><tr><th>模態</th><th>誰產生（teacher，補充 3）</th><th>誰拿來教 VLM</th></tr><tr><td><b>${esc(m.name)}</b></td><td>${esc(m.prod)}</td><td>${esc(m.vlm)}</td></tr></table>`;
+  if (m.none) { $("#mbody").innerHTML = h + `<div class="miss">${esc(m.none)}</div>`; return; }
+  h += `<div class="meta" style="margin-bottom:6px">${esc(m.help)} 點圖放大；放大後再點一次看動畫。</div>`;
+  if (m.k === "camera") {
+    h += v.cameras ? `<img src="${v.cameras}" class="cmpimg" style="width:100%;max-width:900px;cursor:zoom-in" alt="cameras">` : `<div class="miss">沒有相機輸出</div>`;
+    h += `<details class="rank"><summary>相機排名（MOVi 對真值）</summary>${rankTable("camera")}</details>`;
+    if (C?.videos?.[v.name]?.colmap?.img) h += `<div class="meta" style="margin-top:8px">對照：同一組幀的 COLMAP 相機（古典 CV 檢查 → COLMAP 對照）</div><img src="${C.videos[v.name].colmap.img}" class="cmpimg" style="width:100%;max-width:1100px;cursor:zoom-in" alt="colmap">`;
+  } else if (m.row) {
+    for (const t of D.teachers) {
+      const i = v.teachers[t];
+      if (!i || i.error) { h += imgStrip(t, i?.error, null, ""); continue; }
+      h += imgStrip(t, i.imgs[m.row], i.imgs[m.row + "_gif"], m.row2 ? "大小" : "");
+      if (m.row2 && i.imgs[m.row2]?.endsWith?.(".jpg")) h += imgStrip(t, i.imgs[m.row2], i.imgs[m.row2 + "_gif"], "方向");
+    }
+  } else if (m.cv) {
+    for (const t of D.teachers) { const x = C?.videos?.[v.name]?.teachers?.[t]?.[m.cv]; h += imgStrip(t, x?.img || (C ? "此老師沒有 3D 軌跡輸出" : "結果還沒產生"), x?.gif, ""); }
+  } else if (m.feat) {
+    const fv = F?.videos?.[v.name];
+    if (!fv) h += `<div class="miss">encoder 特徵還沒產生。</div>`;
+    else for (const t of D.teachers) { const x = fv[t]; h += imgStrip(t, x?.img || x?.error || "此老師的 encoder 特徵沒有抽出來", x?.gif, x ? `${x.layer} · ${x.dim} 維 → PCA 3 維` : ""); }
+  }
+  $("#mbody").innerHTML = h;
 }
 
 document.addEventListener("click", e => {

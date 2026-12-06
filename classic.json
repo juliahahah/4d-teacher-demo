@@ -1,0 +1,3536 @@
+{
+ "built": "2026-12-06 22:52",
+ "methods": {
+  "epi": {
+   "name": "對極殘差",
+   "cite": "Torr 1998",
+   "metric": {
+    "vsti": "相機對極誤差（px）",
+    "movi": "相機對極誤差（px）",
+    "r4d": "相機對極誤差（px）"
+   },
+   "better": "low",
+   "help": "相鄰兩幀用 SIFT 找對應點，MAGSAC 挑出符合同一個剛體運動的點（大多是靜態背景）。再用老師自己的相機算出基礎矩陣 F，量這些點到對極線的 Sampson 距離，取中位數，換算成 640 px 寬的畫面。老師的相機對，這個數就小；不需要真值。盲點：沿對極線方向的運動抓不到。"
+  },
+  "reproj": {
+   "name": "重投影一致性",
+   "cite": "SfMLearner 2017；monodepth2",
+   "metric": {
+    "vsti": "重投影誤差",
+    "movi": "重投影誤差",
+    "r4d": "重投影誤差"
+   },
+   "better": "low",
+   "help": "用老師在第 t 幀的深度和相機，把第 t−1、t+1 幀搬到第 t 幀的視角，算 0.85×(1−SSIM)/2 + 0.15×L1，兩個來源取較小的那個（monodepth2 處理遮擋的作法）。深度和相機都對才會低；會動的物體本來就對不起來，所以 MOVi、R4D 的誤差一定比 VSTI 高。"
+  },
+  "colmap": {
+   "name": "COLMAP 對照",
+   "cite": "Schönberger 2016",
+   "metric": {
+    "vsti": "對 COLMAP 的軌跡誤差 ATE／路徑長",
+    "movi": "對 COLMAP 的軌跡誤差 ATE／路徑長",
+    "r4d": "對 COLMAP 的軌跡誤差 ATE／路徑長"
+   },
+   "better": "low",
+   "help": "用同一組 16 幀跑 COLMAP，得到一份和老師無關的相機。老師的相機中心以相似變換對齊後算位置誤差 RMSE，再除以 COLMAP 路徑長。只有 COLMAP 註冊到 ≥ 8 幀的影片才計分；VSTI 的 16 幀彼此幾乎不重疊，COLMAP 常常重建不起來。COLMAP 假設場景靜止，有大量移動物體的影片要對照 MOVi 驗證看它可不可信。"
+  },
+  "lowrank": {
+   "name": "軌跡低秩",
+   "cite": "Tomasi–Kanade 1992",
+   "metric": {
+    "vsti": "被判為在動的軌跡比例",
+    "movi": "分辨真值動／靜的 AUROC"
+   },
+   "better": {
+    "vsti": "low",
+    "movi": "high"
+   },
+   "help": "把老師的 600 條 3D 軌跡排成 3T×N 矩陣。所有點共有的運動（相機、或老師整個世界座標在漂）最多是秩 4，用 SVD 擬合後，每條軌跡剩下的殘差就是物體自己的運動。殘差超過中位深度 3% 算「在動」。VSTI 是靜態場景，理想是 0；MOVi 用真值算 AUROC。L4P 沒有 3D 軌跡。"
+  },
+  "rigid": {
+   "name": "剛體流分解",
+   "cite": "Irani & Anandan 1998；GeoNet 2018",
+   "metric": {
+    "vsti": "靜態場景殘差流（px）",
+    "movi": "殘差流分辨真值動／靜的 AUROC"
+   },
+   "better": {
+    "vsti": "low",
+    "movi": "high"
+   },
+   "help": "畫面上的總運動 = 相機造成的剛體流（只用深度＋相機算出）＋ 物體自己動的殘差流。總運動來自老師的 3D 運動（L4P 用它的 2D flow），三者用同一個色階。VSTI 是靜態場景，殘差應該全黑；MOVi 用殘差大小分辨真值在動／不動的像素。"
+  }
+ },
+ "videos": {
+  "movi_1453": {
+   "group": "movi",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 1.02906057877386,
+      "img": "assets/movi_1453/L4P/cv_epi.jpg",
+      "gif": "assets/movi_1453/L4P/cv_epi.gif",
+      "n_pairs": 78,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.09370258147020276
+     },
+     "reproj": {
+      "value": 0.039835774223320186,
+      "img": "assets/movi_1453/L4P/cv_reproj.jpg",
+      "gif": "assets/movi_1453/L4P/cv_reproj.gif",
+      "baseline": 0.06632497254759073
+     },
+     "rigid": {
+      "img": "assets/movi_1453/L4P/cv_rigid.jpg",
+      "gif": "assets/movi_1453/L4P/cv_rigid.gif",
+      "res_px": 1.72215728940797,
+      "total_px": 8.00917648463778,
+      "auroc": 0.7630255347851852
+     },
+     "colmap": {
+      "value": 0.01333158455315788,
+      "rot_deg": 1.7000028846878228,
+      "n": 16
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.5628312426785778,
+      "img": "assets/movi_1453/OmniX/cv_epi.jpg",
+      "gif": "assets/movi_1453/OmniX/cv_epi.gif",
+      "n_pairs": 85,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.18458548165207503
+     },
+     "reproj": {
+      "value": 0.030269749695435166,
+      "img": "assets/movi_1453/OmniX/cv_reproj.jpg",
+      "gif": "assets/movi_1453/OmniX/cv_reproj.gif",
+      "baseline": 0.058742956491187215
+     },
+     "lowrank": {
+      "img": "assets/movi_1453/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.04,
+      "agree_teacher": 0.92,
+      "auroc": 0.8575497648073699
+     },
+     "rigid": {
+      "img": "assets/movi_1453/OmniX/cv_rigid.jpg",
+      "gif": "assets/movi_1453/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 5.997885044528882,
+      "auroc": 0.9201443094615054
+     },
+     "trk2d": {
+      "img": "assets/movi_1453/OmniX/trk2d.jpg",
+      "gif": "assets/movi_1453/OmniX/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.006781358728631562,
+      "rot_deg": 1.46801976458177,
+      "n": 16
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.5151310656590015,
+      "img": "assets/movi_1453/4RC/cv_epi.jpg",
+      "gif": "assets/movi_1453/4RC/cv_epi.gif",
+      "n_pairs": 96,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.00525625209311691
+     },
+     "reproj": {
+      "value": 0.02523783582728356,
+      "img": "assets/movi_1453/4RC/cv_reproj.jpg",
+      "gif": "assets/movi_1453/4RC/cv_reproj.gif",
+      "baseline": 0.05087873828597367
+     },
+     "lowrank": {
+      "img": "assets/movi_1453/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.06666666666666667,
+      "agree_teacher": 0.98,
+      "auroc": 0.9691541472812609
+     },
+     "rigid": {
+      "img": "assets/movi_1453/4RC/cv_rigid.jpg",
+      "gif": "assets/movi_1453/4RC/cv_rigid.gif",
+      "res_px": 0.617275277572848,
+      "total_px": 9.356307543742657,
+      "auroc": 0.9045619571165481
+     },
+     "trk2d": {
+      "img": "assets/movi_1453/4RC/trk2d.jpg",
+      "gif": "assets/movi_1453/4RC/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.0074462476665475025,
+      "rot_deg": 1.4221330107772685,
+      "n": 16
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 1.220825418597538,
+      "img": "assets/movi_1453/Any4D/cv_epi.jpg",
+      "gif": "assets/movi_1453/Any4D/cv_epi.gif",
+      "n_pairs": 102,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.03179450647439808,
+      "img": "assets/movi_1453/Any4D/cv_reproj.jpg",
+      "gif": "assets/movi_1453/Any4D/cv_reproj.gif",
+      "baseline": 0.05042108241468668
+     },
+     "lowrank": {
+      "img": "assets/movi_1453/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.2733333333333333,
+      "agree_teacher": 0.9233333333333333,
+      "auroc": 0.7500573215216259
+     },
+     "rigid": {
+      "img": "assets/movi_1453/Any4D/cv_rigid.jpg",
+      "gif": "assets/movi_1453/Any4D/cv_rigid.gif",
+      "res_px": 0.9350013240502286,
+      "total_px": 63.25612782373151,
+      "auroc": 0.851968757169647
+     },
+     "trk2d": {
+      "img": "assets/movi_1453/Any4D/trk2d.jpg",
+      "gif": "assets/movi_1453/Any4D/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.012031898474917079,
+      "rot_deg": 1.557497262648063,
+      "n": 16
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 0.9081233415003642,
+      "img": "assets/movi_1453/Track4World/cv_epi.jpg",
+      "gif": "assets/movi_1453/Track4World/cv_epi.gif",
+      "n_pairs": 88,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.20327348231328715
+     },
+     "reproj": {
+      "value": 0.027986941393464804,
+      "img": "assets/movi_1453/Track4World/cv_reproj.jpg",
+      "gif": "assets/movi_1453/Track4World/cv_reproj.gif",
+      "baseline": 0.038775504333898425
+     },
+     "lowrank": {
+      "img": "assets/movi_1453/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.09333333333333334,
+      "agree_teacher": 0.7433333333333333,
+      "auroc": 0.6982680224867724
+     },
+     "rigid": {
+      "img": "assets/movi_1453/Track4World/cv_rigid.jpg",
+      "gif": "assets/movi_1453/Track4World/cv_rigid.gif",
+      "res_px": 3.5234558602621275,
+      "total_px": 6.161589261595804,
+      "auroc": 0.7430591470610678
+     },
+     "trk2d": {
+      "img": "assets/movi_1453/Track4World/trk2d.jpg",
+      "gif": "assets/movi_1453/Track4World/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.008905551854673571,
+      "rot_deg": 1.5266563115269853,
+      "n": 16
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 16,
+    "n_images": 16,
+    "vs_gt": {
+     "value": 0.007426903719486453,
+     "rot_deg": 1.1673165406816237
+    },
+    "img": "assets/movi_1453/cv_colmap.png"
+   },
+   "ranks": {
+    "epi": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Track4World": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "reproj": {
+     "4RC": 1,
+     "Track4World": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "colmap": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "lowrank": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "Track4World": 4
+    },
+    "rigid": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "L4P": 4,
+     "Track4World": 5
+    }
+   }
+  },
+  "movi_5674": {
+   "group": "movi",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 0.7803513188732396,
+      "img": "assets/movi_5674/L4P/cv_epi.jpg",
+      "gif": "assets/movi_5674/L4P/cv_epi.gif",
+      "n_pairs": 118,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.04066771254809625
+     },
+     "reproj": {
+      "value": 0.027594601502642035,
+      "img": "assets/movi_5674/L4P/cv_reproj.jpg",
+      "gif": "assets/movi_5674/L4P/cv_reproj.gif",
+      "baseline": 0.036479157861322165
+     },
+     "rigid": {
+      "img": "assets/movi_5674/L4P/cv_rigid.jpg",
+      "gif": "assets/movi_5674/L4P/cv_rigid.gif",
+      "res_px": 0.9964871560023514,
+      "total_px": 3.5723491572141475,
+      "auroc": 0.9738516115534059
+     },
+     "colmap": {
+      "value": 0.03835607964800953,
+      "rot_deg": 12.629406510354748,
+      "n": 16
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.4329169501981407,
+      "img": "assets/movi_5674/OmniX/cv_epi.jpg",
+      "gif": "assets/movi_5674/OmniX/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.07084210533169903
+     },
+     "reproj": {
+      "value": 0.028780545806512237,
+      "img": "assets/movi_5674/OmniX/cv_reproj.jpg",
+      "gif": "assets/movi_5674/OmniX/cv_reproj.gif",
+      "baseline": 0.035503778024576604
+     },
+     "lowrank": {
+      "img": "assets/movi_5674/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.17,
+      "agree_teacher": 0.9733333333333334,
+      "auroc": 0.9432967032967033
+     },
+     "rigid": {
+      "img": "assets/movi_5674/OmniX/cv_rigid.jpg",
+      "gif": "assets/movi_5674/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 2.884455732280884,
+      "auroc": 0.9776578894865917
+     },
+     "trk2d": {
+      "img": "assets/movi_5674/OmniX/trk2d.jpg",
+      "gif": "assets/movi_5674/OmniX/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.03454141371812413,
+      "rot_deg": 13.0002094819607,
+      "n": 16
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.6480889224400616,
+      "img": "assets/movi_5674/4RC/cv_epi.jpg",
+      "gif": "assets/movi_5674/4RC/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.027110044985216224
+     },
+     "reproj": {
+      "value": 0.02057624573353678,
+      "img": "assets/movi_5674/4RC/cv_reproj.jpg",
+      "gif": "assets/movi_5674/4RC/cv_reproj.gif",
+      "baseline": 0.029287092736922204
+     },
+     "lowrank": {
+      "img": "assets/movi_5674/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.15333333333333332,
+      "agree_teacher": 0.88,
+      "auroc": 0.9950128241664292
+     },
+     "rigid": {
+      "img": "assets/movi_5674/4RC/cv_rigid.jpg",
+      "gif": "assets/movi_5674/4RC/cv_rigid.gif",
+      "res_px": 0.5973498479960837,
+      "total_px": 4.034963652376115,
+      "auroc": 0.9851923940969902
+     },
+     "trk2d": {
+      "img": "assets/movi_5674/4RC/trk2d.jpg",
+      "gif": "assets/movi_5674/4RC/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.03205587040527585,
+      "rot_deg": 12.883498206749044,
+      "n": 16
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 0.7318785672475804,
+      "img": "assets/movi_5674/Any4D/cv_epi.jpg",
+      "gif": "assets/movi_5674/Any4D/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.026107323355972767,
+      "img": "assets/movi_5674/Any4D/cv_reproj.jpg",
+      "gif": "assets/movi_5674/Any4D/cv_reproj.gif",
+      "baseline": 0.028941033291630447
+     },
+     "lowrank": {
+      "img": "assets/movi_5674/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.23333333333333334,
+      "agree_teacher": 0.8316666666666667,
+      "auroc": 0.8972998005129666
+     },
+     "rigid": {
+      "img": "assets/movi_5674/Any4D/cv_rigid.jpg",
+      "gif": "assets/movi_5674/Any4D/cv_rigid.gif",
+      "res_px": 0.22141447574404735,
+      "total_px": 24.8449332081828,
+      "auroc": 0.9581653503270954
+     },
+     "trk2d": {
+      "img": "assets/movi_5674/Any4D/trk2d.jpg",
+      "gif": "assets/movi_5674/Any4D/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.04000296909537935,
+      "rot_deg": 12.379598631189387,
+      "n": 16
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 0.7255193420203794,
+      "img": "assets/movi_5674/Track4World/cv_epi.jpg",
+      "gif": "assets/movi_5674/Track4World/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.16737626403508887
+     },
+     "reproj": {
+      "value": 0.019172127940692008,
+      "img": "assets/movi_5674/Track4World/cv_reproj.jpg",
+      "gif": "assets/movi_5674/Track4World/cv_reproj.gif",
+      "baseline": 0.022059669834561646
+     },
+     "lowrank": {
+      "img": "assets/movi_5674/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.04833333333333333,
+      "agree_teacher": 0.825,
+      "auroc": 0.7660480193787403
+     },
+     "rigid": {
+      "img": "assets/movi_5674/Track4World/cv_rigid.jpg",
+      "gif": "assets/movi_5674/Track4World/cv_rigid.gif",
+      "res_px": 9.816377817444504,
+      "total_px": 12.270559625871137,
+      "auroc": 0.7714918060462626
+     },
+     "trk2d": {
+      "img": "assets/movi_5674/Track4World/trk2d.jpg",
+      "gif": "assets/movi_5674/Track4World/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.028722575239392183,
+      "rot_deg": 12.857012625196653,
+      "n": 16
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 16,
+    "n_images": 16,
+    "vs_gt": {
+     "value": 0.032816365471437216,
+     "rot_deg": 12.875081525444266
+    },
+    "img": "assets/movi_5674/cv_colmap.png"
+   },
+   "ranks": {
+    "epi": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "reproj": {
+     "Track4World": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "L4P": 4,
+     "OmniX": 5
+    },
+    "colmap": {
+     "Track4World": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "lowrank": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "Track4World": 4
+    },
+    "rigid": {
+     "4RC": 1,
+     "OmniX": 2,
+     "L4P": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    }
+   }
+  },
+  "movi_5893": {
+   "group": "movi",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 0.5490649276558157,
+      "img": "assets/movi_5893/L4P/cv_epi.jpg",
+      "gif": "assets/movi_5893/L4P/cv_epi.gif",
+      "n_pairs": 117,
+      "n_adjacent": 14,
+      "n_total": 120,
+      "dyn_on_static": 0.052075789891317954
+     },
+     "reproj": {
+      "value": 0.009097998758079484,
+      "img": "assets/movi_5893/L4P/cv_reproj.jpg",
+      "gif": "assets/movi_5893/L4P/cv_reproj.gif",
+      "baseline": 0.012892520986497402
+     },
+     "rigid": {
+      "img": "assets/movi_5893/L4P/cv_rigid.jpg",
+      "gif": "assets/movi_5893/L4P/cv_rigid.gif",
+      "res_px": 0.46523294602287824,
+      "total_px": 1.2822090611466117,
+      "auroc": 0.886245348694842
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.36403888135956447,
+      "img": "assets/movi_5893/OmniX/cv_epi.jpg",
+      "gif": "assets/movi_5893/OmniX/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.148228228589088
+     },
+     "reproj": {
+      "value": 0.008493615809129551,
+      "img": "assets/movi_5893/OmniX/cv_reproj.jpg",
+      "gif": "assets/movi_5893/OmniX/cv_reproj.gif",
+      "baseline": 0.0095490503590554
+     },
+     "lowrank": {
+      "img": "assets/movi_5893/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.0016666666666666668,
+      "agree_teacher": 0.965,
+      "auroc": 0.9329427083333334
+     },
+     "rigid": {
+      "img": "assets/movi_5893/OmniX/cv_rigid.jpg",
+      "gif": "assets/movi_5893/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 0.9216799284225494,
+      "auroc": 0.9433383058015792
+     },
+     "trk2d": {
+      "img": "assets/movi_5893/OmniX/trk2d.jpg",
+      "gif": "assets/movi_5893/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.340095264179363,
+      "img": "assets/movi_5893/4RC/cv_epi.jpg",
+      "gif": "assets/movi_5893/4RC/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.003260404013553443
+     },
+     "reproj": {
+      "value": 0.008262451039627194,
+      "img": "assets/movi_5893/4RC/cv_reproj.jpg",
+      "gif": "assets/movi_5893/4RC/cv_reproj.gif",
+      "baseline": 0.012207563559059054
+     },
+     "lowrank": {
+      "img": "assets/movi_5893/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.008333333333333333,
+      "agree_teacher": 0.9933333333333333,
+      "auroc": 0.9942781690140845
+     },
+     "rigid": {
+      "img": "assets/movi_5893/4RC/cv_rigid.jpg",
+      "gif": "assets/movi_5893/4RC/cv_rigid.gif",
+      "res_px": 0.4804723752150467,
+      "total_px": 1.3663077753650439,
+      "auroc": 0.9223602359941778
+     },
+     "trk2d": {
+      "img": "assets/movi_5893/4RC/trk2d.jpg",
+      "gif": "assets/movi_5893/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 0.6158850344475529,
+      "img": "assets/movi_5893/Any4D/cv_epi.jpg",
+      "gif": "assets/movi_5893/Any4D/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.009504527173703536,
+      "img": "assets/movi_5893/Any4D/cv_reproj.jpg",
+      "gif": "assets/movi_5893/Any4D/cv_reproj.gif",
+      "baseline": 0.012419479666277766
+     },
+     "lowrank": {
+      "img": "assets/movi_5893/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 0.9716666666666667,
+      "auroc": 0.9521514825103464
+     },
+     "rigid": {
+      "img": "assets/movi_5893/Any4D/cv_rigid.jpg",
+      "gif": "assets/movi_5893/Any4D/cv_rigid.gif",
+      "res_px": 0.11604404033406442,
+      "total_px": 8.431962101765341,
+      "auroc": 0.9181982885188524
+     },
+     "trk2d": {
+      "img": "assets/movi_5893/Any4D/trk2d.jpg",
+      "gif": "assets/movi_5893/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 0.6831407604871644,
+      "img": "assets/movi_5893/Track4World/cv_epi.jpg",
+      "gif": "assets/movi_5893/Track4World/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.0026355840301797995
+     },
+     "reproj": {
+      "value": 0.008296375075588003,
+      "img": "assets/movi_5893/Track4World/cv_reproj.jpg",
+      "gif": "assets/movi_5893/Track4World/cv_reproj.gif",
+      "baseline": 0.00880061273346655
+     },
+     "lowrank": {
+      "img": "assets/movi_5893/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.011666666666666667,
+      "agree_teacher": 0.9966666666666667,
+      "auroc": 0.9828345070422535
+     },
+     "rigid": {
+      "img": "assets/movi_5893/Track4World/cv_rigid.jpg",
+      "gif": "assets/movi_5893/Track4World/cv_rigid.gif",
+      "res_px": 2.5806997065799706,
+      "total_px": 3.0140607363128993,
+      "auroc": 0.6358509914157445
+     },
+     "trk2d": {
+      "img": "assets/movi_5893/Track4World/trk2d.jpg",
+      "gif": "assets/movi_5893/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 0,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {
+     "4RC": 1,
+     "OmniX": 2,
+     "L4P": 3,
+     "Any4D": 4,
+     "Track4World": 5
+    },
+    "reproj": {
+     "4RC": 1,
+     "Track4World": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "colmap": {},
+    "lowrank": {
+     "4RC": 1,
+     "Track4World": 2,
+     "Any4D": 3,
+     "OmniX": 4
+    },
+    "rigid": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "L4P": 4,
+     "Track4World": 5
+    }
+   }
+  },
+  "movi_646": {
+   "group": "movi",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 0.5427417920587243,
+      "img": "assets/movi_646/L4P/cv_epi.jpg",
+      "gif": "assets/movi_646/L4P/cv_epi.gif",
+      "n_pairs": 119,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.029369587739323095
+     },
+     "reproj": {
+      "value": 0.03274455142673105,
+      "img": "assets/movi_646/L4P/cv_reproj.jpg",
+      "gif": "assets/movi_646/L4P/cv_reproj.gif",
+      "baseline": 0.055034598568454385
+     },
+     "rigid": {
+      "img": "assets/movi_646/L4P/cv_rigid.jpg",
+      "gif": "assets/movi_646/L4P/cv_rigid.gif",
+      "res_px": 0.8789840347064037,
+      "total_px": 3.963550125720127,
+      "auroc": 0.9179563275328668
+     },
+     "colmap": {
+      "value": 0.012071428590064609,
+      "rot_deg": 0.4588181294447984,
+      "n": 16
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.4454420146344099,
+      "img": "assets/movi_646/OmniX/cv_epi.jpg",
+      "gif": "assets/movi_646/OmniX/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.2116636333410544
+     },
+     "reproj": {
+      "value": 0.03230523213278502,
+      "img": "assets/movi_646/OmniX/cv_reproj.jpg",
+      "gif": "assets/movi_646/OmniX/cv_reproj.gif",
+      "baseline": 0.044033639947883785
+     },
+     "lowrank": {
+      "img": "assets/movi_646/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.01,
+      "agree_teacher": 0.8783333333333333,
+      "auroc": 0.8816894466455613
+     },
+     "rigid": {
+      "img": "assets/movi_646/OmniX/cv_rigid.jpg",
+      "gif": "assets/movi_646/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 2.366807351772243,
+      "auroc": 0.9757189804940266
+     },
+     "trk2d": {
+      "img": "assets/movi_646/OmniX/trk2d.jpg",
+      "gif": "assets/movi_646/OmniX/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.003970416661949771,
+      "rot_deg": 0.172470322270522,
+      "n": 16
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.31798723728237877,
+      "img": "assets/movi_646/4RC/cv_epi.jpg",
+      "gif": "assets/movi_646/4RC/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.010456954749798146
+     },
+     "reproj": {
+      "value": 0.025354312267154455,
+      "img": "assets/movi_646/4RC/cv_reproj.jpg",
+      "gif": "assets/movi_646/4RC/cv_reproj.gif",
+      "baseline": 0.04371749120764434
+     },
+     "lowrank": {
+      "img": "assets/movi_646/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.04833333333333333,
+      "agree_teacher": 1.0,
+      "auroc": 0.9890997269046049
+     },
+     "rigid": {
+      "img": "assets/movi_646/4RC/cv_rigid.jpg",
+      "gif": "assets/movi_646/4RC/cv_rigid.gif",
+      "res_px": 0.5291469702274308,
+      "total_px": 3.7776187237477394,
+      "auroc": 0.9791534275082221
+     },
+     "trk2d": {
+      "img": "assets/movi_646/4RC/trk2d.jpg",
+      "gif": "assets/movi_646/4RC/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.004466862019174797,
+      "rot_deg": 0.07971622173540298,
+      "n": 16
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 0.6028054032690942,
+      "img": "assets/movi_646/Any4D/cv_epi.jpg",
+      "gif": "assets/movi_646/Any4D/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.027469796361401677,
+      "img": "assets/movi_646/Any4D/cv_reproj.jpg",
+      "gif": "assets/movi_646/Any4D/cv_reproj.gif",
+      "baseline": 0.0431013903580606
+     },
+     "lowrank": {
+      "img": "assets/movi_646/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.10166666666666667,
+      "agree_teacher": 0.915,
+      "auroc": 0.9166117336849045
+     },
+     "rigid": {
+      "img": "assets/movi_646/Any4D/cv_rigid.jpg",
+      "gif": "assets/movi_646/Any4D/cv_rigid.gif",
+      "res_px": 0.14483024237694972,
+      "total_px": 22.779133306459766,
+      "auroc": 0.9616389112565241
+     },
+     "trk2d": {
+      "img": "assets/movi_646/Any4D/trk2d.jpg",
+      "gif": "assets/movi_646/Any4D/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.01400855216093698,
+      "rot_deg": 0.4390357420184039,
+      "n": 16
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 0.5341908226046646,
+      "img": "assets/movi_646/Track4World/cv_epi.jpg",
+      "gif": "assets/movi_646/Track4World/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.234892538593073
+     },
+     "reproj": {
+      "value": 0.023937812424264848,
+      "img": "assets/movi_646/Track4World/cv_reproj.jpg",
+      "gif": "assets/movi_646/Track4World/cv_reproj.gif",
+      "baseline": 0.03117974183987826
+     },
+     "lowrank": {
+      "img": "assets/movi_646/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.07166666666666667,
+      "agree_teacher": 0.875,
+      "auroc": 0.8607007778491401
+     },
+     "rigid": {
+      "img": "assets/movi_646/Track4World/cv_rigid.jpg",
+      "gif": "assets/movi_646/Track4World/cv_rigid.gif",
+      "res_px": 3.7115281446363477,
+      "total_px": 4.513594241340163,
+      "auroc": 0.8084441347289066
+     },
+     "trk2d": {
+      "img": "assets/movi_646/Track4World/trk2d.jpg",
+      "gif": "assets/movi_646/Track4World/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.00785567632880371,
+      "rot_deg": 0.1768313145639649,
+      "n": 16
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 16,
+    "n_images": 16,
+    "vs_gt": {
+     "value": 0.002595677471453056,
+     "rot_deg": 0.03726472530985031
+    },
+    "img": "assets/movi_646/cv_colmap.png"
+   },
+   "ranks": {
+    "epi": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Track4World": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "reproj": {
+     "Track4World": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "OmniX": 4,
+     "L4P": 5
+    },
+    "colmap": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "lowrank": {
+     "4RC": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4
+    },
+    "rigid": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "L4P": 4,
+     "Track4World": 5
+    }
+   }
+  },
+  "r4d_davis_camel": {
+   "group": "r4d",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 2.9996214284186853,
+      "img": "assets/r4d_davis_camel/L4P/cv_epi.jpg",
+      "gif": "assets/r4d_davis_camel/L4P/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.015178626320895016
+     },
+     "reproj": {
+      "value": 0.12056148611009121,
+      "img": "assets/r4d_davis_camel/L4P/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_camel/L4P/cv_reproj.gif",
+      "baseline": 0.23435571044683456
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_camel/L4P/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_camel/L4P/cv_rigid.gif",
+      "res_px": 3.4582466575313373,
+      "total_px": 17.223279411454392
+     },
+     "colmap": {
+      "value": 0.09097487363206118,
+      "rot_deg": 6.5471851326865265,
+      "n": 9
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.7010994535738655,
+      "img": "assets/r4d_davis_camel/OmniX/cv_epi.jpg",
+      "gif": "assets/r4d_davis_camel/OmniX/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.016895639564706355
+     },
+     "reproj": {
+      "value": 0.1273422061931342,
+      "img": "assets/r4d_davis_camel/OmniX/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_camel/OmniX/cv_reproj.gif",
+      "baseline": 0.2528315056115389
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_camel/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.19166666666666668,
+      "agree_teacher": 0.9983333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_camel/OmniX/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_camel/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 14.749310104678115
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_camel/OmniX/trk2d.jpg",
+      "gif": "assets/r4d_davis_camel/OmniX/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.0879791629023693,
+      "rot_deg": 4.435064304604875,
+      "n": 9
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 1.552215029744549,
+      "img": "assets/r4d_davis_camel/4RC/cv_epi.jpg",
+      "gif": "assets/r4d_davis_camel/4RC/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.011075949593714758
+     },
+     "reproj": {
+      "value": 0.16729224612936378,
+      "img": "assets/r4d_davis_camel/4RC/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_camel/4RC/cv_reproj.gif",
+      "baseline": 0.2527741873636842
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_camel/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.013333333333333334,
+      "agree_teacher": 0.8033333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_camel/4RC/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_camel/4RC/cv_rigid.gif",
+      "res_px": 0.8838634046160245,
+      "total_px": 16.13072804112073
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_camel/4RC/trk2d.jpg",
+      "gif": "assets/r4d_davis_camel/4RC/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.09462997709924738,
+      "rot_deg": 6.308930828173303,
+      "n": 9
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 0.9931075920766803,
+      "img": "assets/r4d_davis_camel/Any4D/cv_epi.jpg",
+      "gif": "assets/r4d_davis_camel/Any4D/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.1602500625886023,
+      "img": "assets/r4d_davis_camel/Any4D/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_camel/Any4D/cv_reproj.gif",
+      "baseline": 0.2528475262224674
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_camel/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.28833333333333333,
+      "agree_teacher": 0.28833333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_camel/Any4D/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_camel/Any4D/cv_rigid.gif",
+      "res_px": 72.0843557796673,
+      "total_px": 71.98612501122082
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_camel/Any4D/trk2d.jpg",
+      "gif": "assets/r4d_davis_camel/Any4D/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.09475054383458928,
+      "rot_deg": 5.7329829011434565,
+      "n": 9
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 1.6743812174336543,
+      "img": "assets/r4d_davis_camel/Track4World/cv_epi.jpg",
+      "gif": "assets/r4d_davis_camel/Track4World/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.0019837715105265915
+     },
+     "reproj": {
+      "value": 0.16817588498815894,
+      "img": "assets/r4d_davis_camel/Track4World/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_camel/Track4World/cv_reproj.gif",
+      "baseline": 0.24098659493029118
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_camel/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.0033333333333333335,
+      "agree_teacher": 0.9766666666666667
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_camel/Track4World/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_camel/Track4World/cv_rigid.gif",
+      "res_px": 2.805092921274649,
+      "total_px": 14.932827506105273
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_camel/Track4World/trk2d.jpg",
+      "gif": "assets/r4d_davis_camel/Track4World/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.08881680372009879,
+      "rot_deg": 4.914155662681951,
+      "n": 9
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 9,
+    "n_images": 16,
+    "img": "assets/r4d_davis_camel/cv_colmap.png"
+   },
+   "ranks": {
+    "epi": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "Track4World": 4,
+     "L4P": 5
+    },
+    "reproj": {
+     "L4P": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "4RC": 4,
+     "Track4World": 5
+    },
+    "colmap": {
+     "OmniX": 1,
+     "Track4World": 2,
+     "L4P": 3,
+     "4RC": 4,
+     "Any4D": 5
+    },
+    "lowrank": {},
+    "rigid": {}
+   }
+  },
+  "r4d_davis_dog-control": {
+   "group": "r4d",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 0.9726461748046823,
+      "img": "assets/r4d_davis_dog-control/L4P/cv_epi.jpg",
+      "gif": "assets/r4d_davis_dog-control/L4P/cv_epi.gif",
+      "n_pairs": 112,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.09170913988717591
+     },
+     "reproj": {
+      "value": 0.07823233725503087,
+      "img": "assets/r4d_davis_dog-control/L4P/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_dog-control/L4P/cv_reproj.gif",
+      "baseline": 0.12042236002162099
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_dog-control/L4P/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_dog-control/L4P/cv_rigid.gif",
+      "res_px": 2.0459962446269824,
+      "total_px": 6.145426824513899
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.507573543699679,
+      "img": "assets/r4d_davis_dog-control/OmniX/cv_epi.jpg",
+      "gif": "assets/r4d_davis_dog-control/OmniX/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.11857419104391052
+     },
+     "reproj": {
+      "value": 0.07779434858821332,
+      "img": "assets/r4d_davis_dog-control/OmniX/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_dog-control/OmniX/cv_reproj.gif",
+      "baseline": 0.1304793255403638
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_dog-control/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.08666666666666667,
+      "agree_teacher": 0.9066666666666666
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_dog-control/OmniX/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_dog-control/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 5.1539410393837555
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_dog-control/OmniX/trk2d.jpg",
+      "gif": "assets/r4d_davis_dog-control/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.47348052522706024,
+      "img": "assets/r4d_davis_dog-control/4RC/cv_epi.jpg",
+      "gif": "assets/r4d_davis_dog-control/4RC/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.08187136045221939
+     },
+     "reproj": {
+      "value": 0.07881792611442506,
+      "img": "assets/r4d_davis_dog-control/4RC/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_dog-control/4RC/cv_reproj.gif",
+      "baseline": 0.13134486554190516
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_dog-control/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.145,
+      "agree_teacher": 0.9366666666666666
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_dog-control/4RC/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_dog-control/4RC/cv_rigid.gif",
+      "res_px": 0.7710699158283604,
+      "total_px": 5.059196138138156
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_dog-control/4RC/trk2d.jpg",
+      "gif": "assets/r4d_davis_dog-control/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 0.8542720975746421,
+      "img": "assets/r4d_davis_dog-control/Any4D/cv_epi.jpg",
+      "gif": "assets/r4d_davis_dog-control/Any4D/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.09822123404592276,
+      "img": "assets/r4d_davis_dog-control/Any4D/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_dog-control/Any4D/cv_reproj.gif",
+      "baseline": 0.13016430474817753
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_dog-control/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.13833333333333334,
+      "agree_teacher": 0.7316666666666667
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_dog-control/Any4D/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_dog-control/Any4D/cv_rigid.gif",
+      "res_px": 0.1998541832982951,
+      "total_px": 16.66266404162829
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_dog-control/Any4D/trk2d.jpg",
+      "gif": "assets/r4d_davis_dog-control/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 0.41174046035353795,
+      "img": "assets/r4d_davis_dog-control/Track4World/cv_epi.jpg",
+      "gif": "assets/r4d_davis_dog-control/Track4World/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.0951864742374753
+     },
+     "reproj": {
+      "value": 0.07563432026654482,
+      "img": "assets/r4d_davis_dog-control/Track4World/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_dog-control/Track4World/cv_reproj.gif",
+      "baseline": 0.12106790510006249
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_dog-control/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.055,
+      "agree_teacher": 0.9633333333333334
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_dog-control/Track4World/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_dog-control/Track4World/cv_rigid.gif",
+      "res_px": 1.1513478997572664,
+      "total_px": 4.697464697932423
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_dog-control/Track4World/trk2d.jpg",
+      "gif": "assets/r4d_davis_dog-control/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 4,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {
+     "Track4World": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "reproj": {
+     "Track4World": 1,
+     "OmniX": 2,
+     "L4P": 3,
+     "4RC": 4,
+     "Any4D": 5
+    },
+    "colmap": {},
+    "lowrank": {},
+    "rigid": {}
+   }
+  },
+  "r4d_davis_skate-park": {
+   "group": "r4d",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 4.7889476031718665,
+      "img": "assets/r4d_davis_skate-park/L4P/cv_epi.jpg",
+      "gif": "assets/r4d_davis_skate-park/L4P/cv_epi.gif",
+      "n_pairs": 119,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.00015939493380955403
+     },
+     "reproj": {
+      "value": 0.03230703400913626,
+      "img": "assets/r4d_davis_skate-park/L4P/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_skate-park/L4P/cv_reproj.gif",
+      "baseline": 0.0783369179116562
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_skate-park/L4P/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_skate-park/L4P/cv_rigid.gif",
+      "res_px": 1.415476098180836,
+      "total_px": 16.713144169054445
+     },
+     "colmap": {
+      "value": 0.13341146127533487,
+      "rot_deg": 4.497674721141635,
+      "n": 16
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.7338053498780638,
+      "img": "assets/r4d_davis_skate-park/OmniX/cv_epi.jpg",
+      "gif": "assets/r4d_davis_skate-park/OmniX/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.004154234836378058
+     },
+     "reproj": {
+      "value": 0.04111808689776808,
+      "img": "assets/r4d_davis_skate-park/OmniX/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_skate-park/OmniX/cv_reproj.gif",
+      "baseline": 0.08426737494301051
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_skate-park/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.02,
+      "agree_teacher": 0.9933333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_skate-park/OmniX/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_skate-park/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 17.68633754379483
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_skate-park/OmniX/trk2d.jpg",
+      "gif": "assets/r4d_davis_skate-park/OmniX/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.0936678386225167,
+      "rot_deg": 3.669757595146681,
+      "n": 16
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 1.4138007615223893,
+      "img": "assets/r4d_davis_skate-park/4RC/cv_epi.jpg",
+      "gif": "assets/r4d_davis_skate-park/4RC/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.005992194558080361
+     },
+     "reproj": {
+      "value": 0.03741098241880536,
+      "img": "assets/r4d_davis_skate-park/4RC/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_skate-park/4RC/cv_reproj.gif",
+      "baseline": 0.08486917975824326
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_skate-park/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.028333333333333332,
+      "agree_teacher": 0.9933333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_skate-park/4RC/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_skate-park/4RC/cv_rigid.gif",
+      "res_px": 0.6341109599606823,
+      "total_px": 16.667915842464247
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_skate-park/4RC/trk2d.jpg",
+      "gif": "assets/r4d_davis_skate-park/4RC/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.12621120702411104,
+      "rot_deg": 3.4694654645784353,
+      "n": 16
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 1.4692530088273754,
+      "img": "assets/r4d_davis_skate-park/Any4D/cv_epi.jpg",
+      "gif": "assets/r4d_davis_skate-park/Any4D/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.051233479054644704,
+      "img": "assets/r4d_davis_skate-park/Any4D/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_skate-park/Any4D/cv_reproj.gif",
+      "baseline": 0.08345264883246273
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_skate-park/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.028333333333333332,
+      "agree_teacher": 0.9866666666666667
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_skate-park/Any4D/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_skate-park/Any4D/cv_rigid.gif",
+      "res_px": 0.1880036456927799,
+      "total_px": 235.97205896947477
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_skate-park/Any4D/trk2d.jpg",
+      "gif": "assets/r4d_davis_skate-park/Any4D/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.14530677354832242,
+      "rot_deg": 4.610731717555952,
+      "n": 16
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 3.3198689533181103,
+      "img": "assets/r4d_davis_skate-park/Track4World/cv_epi.jpg",
+      "gif": "assets/r4d_davis_skate-park/Track4World/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.481004683110506
+     },
+     "reproj": {
+      "value": 0.050773126422427595,
+      "img": "assets/r4d_davis_skate-park/Track4World/cv_reproj.jpg",
+      "gif": "assets/r4d_davis_skate-park/Track4World/cv_reproj.gif",
+      "baseline": 0.07627002522349358
+     },
+     "lowrank": {
+      "img": "assets/r4d_davis_skate-park/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.058333333333333334,
+      "agree_teacher": 0.28833333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_davis_skate-park/Track4World/cv_rigid.jpg",
+      "gif": "assets/r4d_davis_skate-park/Track4World/cv_rigid.gif",
+      "res_px": 5.289643431227619,
+      "total_px": 18.067096545802478
+     },
+     "trk2d": {
+      "img": "assets/r4d_davis_skate-park/Track4World/trk2d.jpg",
+      "gif": "assets/r4d_davis_skate-park/Track4World/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.09777943746138178,
+      "rot_deg": 3.8922567389131917,
+      "n": 16
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 16,
+    "n_images": 16,
+    "img": "assets/r4d_davis_skate-park/cv_colmap.png"
+   },
+   "ranks": {
+    "epi": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "Track4World": 4,
+     "L4P": 5
+    },
+    "reproj": {
+     "L4P": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "Any4D": 5
+    },
+    "colmap": {
+     "OmniX": 1,
+     "Track4World": 2,
+     "4RC": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "lowrank": {},
+    "rigid": {}
+   }
+  },
+  "r4d_waymo_10289507": {
+   "group": "r4d",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 4.058274275455967,
+      "img": "assets/r4d_waymo_10289507/L4P/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_10289507/L4P/cv_epi.gif",
+      "n_pairs": 89,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.049676968149446145
+     },
+     "reproj": {
+      "value": 0.13626124756410718,
+      "img": "assets/r4d_waymo_10289507/L4P/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_10289507/L4P/cv_reproj.gif",
+      "baseline": 0.15932863019406796
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_10289507/L4P/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_10289507/L4P/cv_rigid.gif",
+      "res_px": 7.97117494068678,
+      "total_px": 29.881695885714805
+     },
+     "colmap": {
+      "value": 0.051820488232771376,
+      "rot_deg": 1.3316399974234625,
+      "n": 16
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 1.6739157478223539,
+      "img": "assets/r4d_waymo_10289507/OmniX/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_10289507/OmniX/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.11044546644202927
+     },
+     "reproj": {
+      "value": 0.1646390873938799,
+      "img": "assets/r4d_waymo_10289507/OmniX/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_10289507/OmniX/cv_reproj.gif",
+      "baseline": 0.16720416955649853
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_10289507/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.10666666666666667,
+      "agree_teacher": 0.9883333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_10289507/OmniX/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_10289507/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 45.06841740400323
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_10289507/OmniX/trk2d.jpg",
+      "gif": "assets/r4d_waymo_10289507/OmniX/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.0029088152763415195,
+      "rot_deg": 0.7419391363355419,
+      "n": 16
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.6767279600359962,
+      "img": "assets/r4d_waymo_10289507/4RC/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_10289507/4RC/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.05412088565990792
+     },
+     "reproj": {
+      "value": 0.149764871224761,
+      "img": "assets/r4d_waymo_10289507/4RC/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_10289507/4RC/cv_reproj.gif",
+      "baseline": 0.16849540453404188
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_10289507/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.09166666666666666,
+      "agree_teacher": 0.9966666666666667
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_10289507/4RC/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_10289507/4RC/cv_rigid.gif",
+      "res_px": 1.499034257882092,
+      "total_px": 39.71345514194439
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_10289507/4RC/trk2d.jpg",
+      "gif": "assets/r4d_waymo_10289507/4RC/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.003445435438919611,
+      "rot_deg": 0.3527871080942174,
+      "n": 16
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 1.3735682028562453,
+      "img": "assets/r4d_waymo_10289507/Any4D/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_10289507/Any4D/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.14272998832166195,
+      "img": "assets/r4d_waymo_10289507/Any4D/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_10289507/Any4D/cv_reproj.gif",
+      "baseline": 0.16464472468942404
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_10289507/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.5183333333333333,
+      "agree_teacher": 0.6
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_10289507/Any4D/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_10289507/Any4D/cv_rigid.gif",
+      "res_px": 3.778188380738457,
+      "total_px": 47.039399178585626
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_10289507/Any4D/trk2d.jpg",
+      "gif": "assets/r4d_waymo_10289507/Any4D/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.02266375321846099,
+      "rot_deg": 0.5443607572636288,
+      "n": 16
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 2.5099398341269614,
+      "img": "assets/r4d_waymo_10289507/Track4World/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_10289507/Track4World/cv_epi.gif",
+      "n_pairs": 120,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.9742164792268391
+     },
+     "reproj": {
+      "value": 0.1374240922741592,
+      "img": "assets/r4d_waymo_10289507/Track4World/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_10289507/Track4World/cv_reproj.gif",
+      "baseline": 0.1540946764871478
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_10289507/Track4World/cv_lowrank.jpg",
+      "frac_moving": 1.0,
+      "agree_teacher": 0.9916666666666667
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_10289507/Track4World/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_10289507/Track4World/cv_rigid.gif",
+      "res_px": 11.703411995247693,
+      "total_px": 28.54899313139574
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_10289507/Track4World/trk2d.jpg",
+      "gif": "assets/r4d_waymo_10289507/Track4World/trk2d.gif"
+     },
+     "colmap": {
+      "value": 0.022684543975537316,
+      "rot_deg": 0.6681710884165594,
+      "n": 16
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 16,
+    "n_images": 16,
+    "img": "assets/r4d_waymo_10289507/cv_colmap.png"
+   },
+   "ranks": {
+    "epi": {
+     "4RC": 1,
+     "Any4D": 2,
+     "OmniX": 3,
+     "Track4World": 4,
+     "L4P": 5
+    },
+    "reproj": {
+     "L4P": 1,
+     "Track4World": 2,
+     "Any4D": 3,
+     "4RC": 4,
+     "OmniX": 5
+    },
+    "colmap": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "Track4World": 4,
+     "L4P": 5
+    },
+    "lowrank": {},
+    "rigid": {}
+   }
+  },
+  "r4d_waymo_11053382": {
+   "group": "r4d",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 1.2496445879304114,
+      "img": "assets/r4d_waymo_11053382/L4P/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11053382/L4P/cv_epi.gif",
+      "n_pairs": 56,
+      "n_adjacent": 14,
+      "n_total": 120,
+      "dyn_on_static": 0.022913886507404498
+     },
+     "reproj": {
+      "value": 0.06835134094581008,
+      "img": "assets/r4d_waymo_11053382/L4P/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11053382/L4P/cv_reproj.gif",
+      "baseline": 0.07817561249248683
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11053382/L4P/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11053382/L4P/cv_rigid.gif",
+      "res_px": 4.24424390002338,
+      "total_px": 7.569137884680683
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.33209327720110415,
+      "img": "assets/r4d_waymo_11053382/OmniX/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11053382/OmniX/cv_epi.gif",
+      "n_pairs": 92,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.021491413304903943
+     },
+     "reproj": {
+      "value": 0.05894391960464418,
+      "img": "assets/r4d_waymo_11053382/OmniX/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11053382/OmniX/cv_reproj.gif",
+      "baseline": 0.08190932252909988
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11053382/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.03833333333333333,
+      "agree_teacher": 0.9966666666666667
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11053382/OmniX/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11053382/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 14.030088532580889
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11053382/OmniX/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11053382/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.2931585456680849,
+      "img": "assets/r4d_waymo_11053382/4RC/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11053382/4RC/cv_epi.gif",
+      "n_pairs": 93,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.0157422963381566
+     },
+     "reproj": {
+      "value": 0.05402205022983253,
+      "img": "assets/r4d_waymo_11053382/4RC/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11053382/4RC/cv_reproj.gif",
+      "baseline": 0.08236437127925456
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11053382/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.03333333333333333,
+      "agree_teacher": 0.995
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11053382/4RC/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11053382/4RC/cv_rigid.gif",
+      "res_px": 0.965862041438462,
+      "total_px": 12.066090677412381
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11053382/4RC/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11053382/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 0.739540815785769,
+      "img": "assets/r4d_waymo_11053382/Any4D/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11053382/Any4D/cv_epi.gif",
+      "n_pairs": 93,
+      "n_adjacent": 15,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.06998902000486851,
+      "img": "assets/r4d_waymo_11053382/Any4D/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11053382/Any4D/cv_reproj.gif",
+      "baseline": 0.08122449635993689
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11053382/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 0.7383333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11053382/Any4D/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11053382/Any4D/cv_rigid.gif",
+      "res_px": 0.4424814919093799,
+      "total_px": 50.806362268997695
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11053382/Any4D/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11053382/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 0.6818298885600249,
+      "img": "assets/r4d_waymo_11053382/Track4World/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11053382/Track4World/cv_epi.gif",
+      "n_pairs": 112,
+      "n_adjacent": 15,
+      "n_total": 120,
+      "dyn_on_static": 0.5090855473370436
+     },
+     "reproj": {
+      "value": 0.05869096459355205,
+      "img": "assets/r4d_waymo_11053382/Track4World/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11053382/Track4World/cv_reproj.gif",
+      "baseline": 0.07447701168712229
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11053382/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.8583333333333333,
+      "agree_teacher": 0.6
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11053382/Track4World/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11053382/Track4World/cv_rigid.gif",
+      "res_px": 5.396329199706974,
+      "total_px": 9.31284142730718
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11053382/Track4World/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11053382/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 2,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Track4World": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "reproj": {
+     "4RC": 1,
+     "Track4World": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "colmap": {},
+    "lowrank": {},
+    "rigid": {}
+   }
+  },
+  "r4d_waymo_11356601": {
+   "group": "r4d",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 0 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 0,
+      "n_adjacent": 0,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.025420327263418585,
+      "img": "assets/r4d_waymo_11356601/L4P/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11356601/L4P/cv_reproj.gif",
+      "baseline": 0.025000137160532176
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11356601/L4P/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11356601/L4P/cv_rigid.gif",
+      "res_px": 2.0220959847719397,
+      "total_px": 0.5908640232233822
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.09295017754077486,
+      "img": "assets/r4d_waymo_11356601/OmniX/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11356601/OmniX/cv_epi.gif",
+      "n_pairs": 40,
+      "n_adjacent": 9,
+      "n_total": 120,
+      "dyn_on_static": 0.31887496418745354
+     },
+     "reproj": {
+      "value": 0.023802899522706866,
+      "img": "assets/r4d_waymo_11356601/OmniX/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11356601/OmniX/cv_reproj.gif",
+      "baseline": 0.024100518610794097
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11356601/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.06666666666666667,
+      "agree_teacher": 0.9933333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11356601/OmniX/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11356601/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 0.5427495116179324
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11356601/OmniX/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11356601/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.11860290679827311,
+      "img": "assets/r4d_waymo_11356601/4RC/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11356601/4RC/cv_epi.gif",
+      "n_pairs": 48,
+      "n_adjacent": 10,
+      "n_total": 120,
+      "dyn_on_static": 0.0269626115104754
+     },
+     "reproj": {
+      "value": 0.023542498413007706,
+      "img": "assets/r4d_waymo_11356601/4RC/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11356601/4RC/cv_reproj.gif",
+      "baseline": 0.024814751581288874
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11356601/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.056666666666666664,
+      "agree_teacher": 0.9866666666666667
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11356601/4RC/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11356601/4RC/cv_rigid.gif",
+      "res_px": 0.8581483187013634,
+      "total_px": 1.263387357090469
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11356601/4RC/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11356601/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 0.36421771041100276,
+      "img": "assets/r4d_waymo_11356601/Any4D/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11356601/Any4D/cv_epi.gif",
+      "n_pairs": 46,
+      "n_adjacent": 9,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.027727891923859715,
+      "img": "assets/r4d_waymo_11356601/Any4D/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11356601/Any4D/cv_reproj.gif",
+      "baseline": 0.023877488914877176
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11356601/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.013333333333333334,
+      "agree_teacher": 0.8116666666666666
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11356601/Any4D/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11356601/Any4D/cv_rigid.gif",
+      "res_px": 0.12148475833557146,
+      "total_px": 1.8295648568782366
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11356601/Any4D/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11356601/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 0.22230380986867365,
+      "img": "assets/r4d_waymo_11356601/Track4World/cv_epi.jpg",
+      "gif": "assets/r4d_waymo_11356601/Track4World/cv_epi.gif",
+      "n_pairs": 44,
+      "n_adjacent": 10,
+      "n_total": 120,
+      "dyn_on_static": 0.09072826467384015
+     },
+     "reproj": {
+      "value": 0.021320171013940126,
+      "img": "assets/r4d_waymo_11356601/Track4World/cv_reproj.jpg",
+      "gif": "assets/r4d_waymo_11356601/Track4World/cv_reproj.gif",
+      "baseline": 0.021309867908712476
+     },
+     "lowrank": {
+      "img": "assets/r4d_waymo_11356601/Track4World/cv_lowrank.jpg",
+      "frac_moving": 0.43666666666666665,
+      "agree_teacher": 0.4633333333333333
+     },
+     "rigid": {
+      "img": "assets/r4d_waymo_11356601/Track4World/cv_rigid.jpg",
+      "gif": "assets/r4d_waymo_11356601/Track4World/cv_rigid.gif",
+      "res_px": 12.27566599115054,
+      "total_px": 13.683623723840329
+     },
+     "trk2d": {
+      "img": "assets/r4d_waymo_11356601/Track4World/trk2d.jpg",
+      "gif": "assets/r4d_waymo_11356601/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 2,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "Any4D": 4
+    },
+    "reproj": {
+     "Track4World": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Any4D": 5
+    },
+    "colmap": {},
+    "lowrank": {},
+    "rigid": {}
+   }
+  },
+  "vsti_scene0207_02": {
+   "group": "vsti",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 1 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 1,
+      "n_adjacent": 0,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.24809411726891994,
+      "img": "assets/vsti_scene0207_02/L4P/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0207_02/L4P/cv_reproj.gif",
+      "baseline": 0.20988641865551472
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0207_02/L4P/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0207_02/L4P/cv_rigid.gif",
+      "res_px": 240.68890842911978,
+      "total_px": 196.32422147099197
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 1.5383584768170215,
+      "img": "assets/vsti_scene0207_02/OmniX/cv_epi.jpg",
+      "gif": "assets/vsti_scene0207_02/OmniX/cv_epi.gif",
+      "n_pairs": 5,
+      "n_adjacent": 0,
+      "n_total": 120,
+      "dyn_on_static": 0.07524366471734892
+     },
+     "reproj": {
+      "value": 0.15212893765419722,
+      "img": "assets/vsti_scene0207_02/OmniX/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0207_02/OmniX/cv_reproj.gif",
+      "baseline": 0.17024102341383696
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0207_02/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.018333333333333333,
+      "agree_teacher": 0.945
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0207_02/OmniX/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0207_02/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 744.1299225368375
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0207_02/OmniX/trk2d.jpg",
+      "gif": "assets/vsti_scene0207_02/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 4.99495755539521,
+      "img": "assets/vsti_scene0207_02/4RC/cv_epi.jpg",
+      "gif": "assets/vsti_scene0207_02/4RC/cv_epi.gif",
+      "n_pairs": 10,
+      "n_adjacent": 1,
+      "n_total": 120,
+      "dyn_on_static": 0.0
+     },
+     "reproj": {
+      "value": 0.14903750792145729,
+      "img": "assets/vsti_scene0207_02/4RC/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0207_02/4RC/cv_reproj.gif",
+      "baseline": 0.1600214995443821
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0207_02/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0207_02/4RC/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0207_02/4RC/cv_rigid.gif",
+      "res_px": 0.7894067041222256,
+      "total_px": 684.7227207526159
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0207_02/4RC/trk2d.jpg",
+      "gif": "assets/vsti_scene0207_02/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 73.87448798844619,
+      "img": "assets/vsti_scene0207_02/Any4D/cv_epi.jpg",
+      "gif": "assets/vsti_scene0207_02/Any4D/cv_epi.gif",
+      "n_pairs": 10,
+      "n_adjacent": 1,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.1991938591003418,
+      "img": "assets/vsti_scene0207_02/Any4D/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0207_02/Any4D/cv_reproj.gif",
+      "baseline": 0.15768530294299127
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0207_02/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 0.9066666666666666
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0207_02/Any4D/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0207_02/Any4D/cv_rigid.gif",
+      "res_px": 0.26805722597905457,
+      "total_px": 477.41995256088137
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0207_02/Any4D/trk2d.jpg",
+      "gif": "assets/vsti_scene0207_02/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 46.045634912420226,
+      "img": "assets/vsti_scene0207_02/Track4World/cv_epi.jpg",
+      "gif": "assets/vsti_scene0207_02/Track4World/cv_epi.gif",
+      "n_pairs": 11,
+      "n_adjacent": 0,
+      "n_total": 120,
+      "dyn_on_static": 0.9920255183413079
+     },
+     "reproj": {
+      "value": 0.1554679051041603,
+      "img": "assets/vsti_scene0207_02/Track4World/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0207_02/Track4World/cv_reproj.gif",
+      "baseline": 0.1489889033138752
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0207_02/Track4World/cv_lowrank.jpg",
+      "frac_moving": 1.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0207_02/Track4World/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0207_02/Track4World/cv_rigid.gif",
+      "res_px": 457.87636380543313,
+      "total_px": 267.6441584571301
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0207_02/Track4World/trk2d.jpg",
+      "gif": "assets/vsti_scene0207_02/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 0,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {
+     "OmniX": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "Any4D": 4
+    },
+    "reproj": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Track4World": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "colmap": {},
+    "lowrank": {
+     "4RC": 1,
+     "Any4D": 1,
+     "OmniX": 3,
+     "Track4World": 4
+    },
+    "rigid": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "L4P": 4,
+     "Track4World": 5
+    }
+   }
+  },
+  "vsti_scene0307_01": {
+   "group": "vsti",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": 81.16652691514747,
+      "img": "assets/vsti_scene0307_01/L4P/cv_epi.jpg",
+      "gif": "assets/vsti_scene0307_01/L4P/cv_epi.gif",
+      "n_pairs": 3,
+      "n_adjacent": 0,
+      "n_total": 120,
+      "dyn_on_static": 1.0
+     },
+     "reproj": {
+      "value": 0.24064713157713413,
+      "img": "assets/vsti_scene0307_01/L4P/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0307_01/L4P/cv_reproj.gif",
+      "baseline": 0.2228718288242817
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0307_01/L4P/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0307_01/L4P/cv_rigid.gif",
+      "res_px": 204.66444567917716,
+      "total_px": 217.32870996662334
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.7287282864868709,
+      "img": "assets/vsti_scene0307_01/OmniX/cv_epi.jpg",
+      "gif": "assets/vsti_scene0307_01/OmniX/cv_epi.gif",
+      "n_pairs": 3,
+      "n_adjacent": 0,
+      "n_total": 120,
+      "dyn_on_static": 0.0
+     },
+     "reproj": {
+      "value": 0.18589898305279867,
+      "img": "assets/vsti_scene0307_01/OmniX/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0307_01/OmniX/cv_reproj.gif",
+      "baseline": 0.20199392948831832
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0307_01/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 0.99
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0307_01/OmniX/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0307_01/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 548.6325732511432
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0307_01/OmniX/trk2d.jpg",
+      "gif": "assets/vsti_scene0307_01/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 7.798357686092983,
+      "img": "assets/vsti_scene0307_01/4RC/cv_epi.jpg",
+      "gif": "assets/vsti_scene0307_01/4RC/cv_epi.gif",
+      "n_pairs": 8,
+      "n_adjacent": 2,
+      "n_total": 120,
+      "dyn_on_static": 0.0
+     },
+     "reproj": {
+      "value": 0.17936876948390687,
+      "img": "assets/vsti_scene0307_01/4RC/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0307_01/4RC/cv_reproj.gif",
+      "baseline": 0.20864052857671464
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0307_01/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0307_01/4RC/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0307_01/4RC/cv_rigid.gif",
+      "res_px": 1.0195293215938412,
+      "total_px": 619.9035700998369
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0307_01/4RC/trk2d.jpg",
+      "gif": "assets/vsti_scene0307_01/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 16.940757089904075,
+      "img": "assets/vsti_scene0307_01/Any4D/cv_epi.jpg",
+      "gif": "assets/vsti_scene0307_01/Any4D/cv_epi.gif",
+      "n_pairs": 7,
+      "n_adjacent": 1,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.20473303645849228,
+      "img": "assets/vsti_scene0307_01/Any4D/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0307_01/Any4D/cv_reproj.gif",
+      "baseline": 0.19645307958126068
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0307_01/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0307_01/Any4D/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0307_01/Any4D/cv_rigid.gif",
+      "res_px": 0.279253271957973,
+      "total_px": 437.99823249867273
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0307_01/Any4D/trk2d.jpg",
+      "gif": "assets/vsti_scene0307_01/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 2.7668144186197785,
+      "img": "assets/vsti_scene0307_01/Track4World/cv_epi.jpg",
+      "gif": "assets/vsti_scene0307_01/Track4World/cv_epi.gif",
+      "n_pairs": 7,
+      "n_adjacent": 1,
+      "n_total": 120,
+      "dyn_on_static": 1.0
+     },
+     "reproj": {
+      "value": 0.19229879762445176,
+      "img": "assets/vsti_scene0307_01/Track4World/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0307_01/Track4World/cv_reproj.gif",
+      "baseline": 0.18833166360855103
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0307_01/Track4World/cv_lowrank.jpg",
+      "frac_moving": 1.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0307_01/Track4World/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0307_01/Track4World/cv_rigid.gif",
+      "res_px": 255.82522855531684,
+      "total_px": 200.6584849326449
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0307_01/Track4World/trk2d.jpg",
+      "gif": "assets/vsti_scene0307_01/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 0,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {
+     "OmniX": 1,
+     "Track4World": 2,
+     "4RC": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "reproj": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Track4World": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "colmap": {},
+    "lowrank": {
+     "OmniX": 1,
+     "4RC": 1,
+     "Any4D": 1,
+     "Track4World": 4
+    },
+    "rigid": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "L4P": 4,
+     "Track4World": 5
+    }
+   }
+  },
+  "vsti_scene0329_00": {
+   "group": "vsti",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 1 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 1,
+      "n_adjacent": 0,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.24600880686193705,
+      "img": "assets/vsti_scene0329_00/L4P/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0329_00/L4P/cv_reproj.gif",
+      "baseline": 0.2021586773917079
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0329_00/L4P/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0329_00/L4P/cv_rigid.gif",
+      "res_px": 395.23023898741894,
+      "total_px": 319.97239597133023
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 1 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 1,
+      "n_adjacent": 0,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.208009023219347,
+      "img": "assets/vsti_scene0329_00/OmniX/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0329_00/OmniX/cv_reproj.gif",
+      "baseline": 0.18957315757870674
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0329_00/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 0.995
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0329_00/OmniX/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0329_00/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 1063.5862302855035
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0329_00/OmniX/trk2d.jpg",
+      "gif": "assets/vsti_scene0329_00/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 1 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 1,
+      "n_adjacent": 0,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.13269580900669098,
+      "img": "assets/vsti_scene0329_00/4RC/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0329_00/4RC/cv_reproj.gif",
+      "baseline": 0.15243931114673615
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0329_00/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0329_00/4RC/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0329_00/4RC/cv_rigid.gif",
+      "res_px": 2.112942575563473,
+      "total_px": 1311.577683284729
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0329_00/4RC/trk2d.jpg",
+      "gif": "assets/vsti_scene0329_00/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 1 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 1,
+      "n_adjacent": 0,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.1673926023973359,
+      "img": "assets/vsti_scene0329_00/Any4D/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0329_00/Any4D/cv_reproj.gif",
+      "baseline": 0.17154608335759905
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0329_00/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0329_00/Any4D/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0329_00/Any4D/cv_rigid.gif",
+      "res_px": 0.5408436912264054,
+      "total_px": 910.5683641834328
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0329_00/Any4D/trk2d.jpg",
+      "gif": "assets/vsti_scene0329_00/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 1 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 1,
+      "n_adjacent": 0,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.12802878580987453,
+      "img": "assets/vsti_scene0329_00/Track4World/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0329_00/Track4World/cv_reproj.gif",
+      "baseline": 0.13432099111378193
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0329_00/Track4World/cv_lowrank.jpg",
+      "frac_moving": 1.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0329_00/Track4World/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0329_00/Track4World/cv_rigid.gif",
+      "res_px": 882.0126704987082,
+      "total_px": 292.3781914128542
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0329_00/Track4World/trk2d.jpg",
+      "gif": "assets/vsti_scene0329_00/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 0,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {},
+    "reproj": {
+     "Track4World": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "OmniX": 4,
+     "L4P": 5
+    },
+    "colmap": {},
+    "lowrank": {
+     "OmniX": 1,
+     "4RC": 1,
+     "Any4D": 1,
+     "Track4World": 4
+    },
+    "rigid": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "L4P": 4,
+     "Track4World": 5
+    }
+   }
+  },
+  "vsti_scene0559_02": {
+   "group": "vsti",
+   "teachers": {
+    "L4P": {
+     "epi": {
+      "value": null,
+      "note": "16 幀之間重疊太少：120 個幀對中只有 2 對有足夠的對應點（≥25 個），無法檢查",
+      "n_pairs": 2,
+      "n_adjacent": 2,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.1838392843492329,
+      "img": "assets/vsti_scene0559_02/L4P/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0559_02/L4P/cv_reproj.gif",
+      "baseline": 0.16544809937477112
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0559_02/L4P/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0559_02/L4P/cv_rigid.gif",
+      "res_px": 152.46823914803304,
+      "total_px": 173.32628524239328
+     }
+    },
+    "OmniX": {
+     "epi": {
+      "value": 0.9111270212138365,
+      "img": "assets/vsti_scene0559_02/OmniX/cv_epi.jpg",
+      "gif": "assets/vsti_scene0559_02/OmniX/cv_epi.gif",
+      "n_pairs": 5,
+      "n_adjacent": 4,
+      "n_total": 120,
+      "dyn_on_static": 0.027586206896551724
+     },
+     "reproj": {
+      "value": 0.13033439381979406,
+      "img": "assets/vsti_scene0559_02/OmniX/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0559_02/OmniX/cv_reproj.gif",
+      "baseline": 0.15610087709501386
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0559_02/OmniX/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 0.9983333333333333
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0559_02/OmniX/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0559_02/OmniX/cv_rigid.gif",
+      "res_px": 0.0,
+      "total_px": 214.98506815514082
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0559_02/OmniX/trk2d.jpg",
+      "gif": "assets/vsti_scene0559_02/OmniX/trk2d.gif"
+     }
+    },
+    "4RC": {
+     "epi": {
+      "value": 0.7103068237281895,
+      "img": "assets/vsti_scene0559_02/4RC/cv_epi.jpg",
+      "gif": "assets/vsti_scene0559_02/4RC/cv_epi.gif",
+      "n_pairs": 5,
+      "n_adjacent": 4,
+      "n_total": 120,
+      "dyn_on_static": 0.0
+     },
+     "reproj": {
+      "value": 0.11128801293671131,
+      "img": "assets/vsti_scene0559_02/4RC/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0559_02/4RC/cv_reproj.gif",
+      "baseline": 0.15093879541382194
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0559_02/4RC/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0559_02/4RC/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0559_02/4RC/cv_rigid.gif",
+      "res_px": 0.7262755126717414,
+      "total_px": 223.23710263821212
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0559_02/4RC/trk2d.jpg",
+      "gif": "assets/vsti_scene0559_02/4RC/trk2d.gif"
+     }
+    },
+    "Any4D": {
+     "epi": {
+      "value": 2.9617586125936044,
+      "img": "assets/vsti_scene0559_02/Any4D/cv_epi.jpg",
+      "gif": "assets/vsti_scene0559_02/Any4D/cv_epi.gif",
+      "n_pairs": 5,
+      "n_adjacent": 4,
+      "n_total": 120
+     },
+     "reproj": {
+      "value": 0.13665134062369663,
+      "img": "assets/vsti_scene0559_02/Any4D/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0559_02/Any4D/cv_reproj.gif",
+      "baseline": 0.14276818285385767
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0559_02/Any4D/cv_lowrank.jpg",
+      "frac_moving": 0.0,
+      "agree_teacher": 1.0
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0559_02/Any4D/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0559_02/Any4D/cv_rigid.gif",
+      "res_px": 0.19530005619024218,
+      "total_px": 485.46010226081023
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0559_02/Any4D/trk2d.jpg",
+      "gif": "assets/vsti_scene0559_02/Any4D/trk2d.gif"
+     }
+    },
+    "Track4World": {
+     "epi": {
+      "value": 12.612886481846784,
+      "img": "assets/vsti_scene0559_02/Track4World/cv_epi.jpg",
+      "gif": "assets/vsti_scene0559_02/Track4World/cv_epi.gif",
+      "n_pairs": 8,
+      "n_adjacent": 5,
+      "n_total": 120,
+      "dyn_on_static": 0.9967948717948718
+     },
+     "reproj": {
+      "value": 0.13017525058239698,
+      "img": "assets/vsti_scene0559_02/Track4World/cv_reproj.jpg",
+      "gif": "assets/vsti_scene0559_02/Track4World/cv_reproj.gif",
+      "baseline": 0.138672249391675
+     },
+     "lowrank": {
+      "img": "assets/vsti_scene0559_02/Track4World/cv_lowrank.jpg",
+      "frac_moving": 1.0,
+      "agree_teacher": 0.9966666666666667
+     },
+     "rigid": {
+      "img": "assets/vsti_scene0559_02/Track4World/cv_rigid.jpg",
+      "gif": "assets/vsti_scene0559_02/Track4World/cv_rigid.gif",
+      "res_px": 56.671343399267954,
+      "total_px": 156.46852790620176
+     },
+     "trk2d": {
+      "img": "assets/vsti_scene0559_02/Track4World/trk2d.jpg",
+      "gif": "assets/vsti_scene0559_02/Track4World/trk2d.gif"
+     }
+    }
+   },
+   "colmap": {
+    "n_registered": 3,
+    "n_images": 16
+   },
+   "ranks": {
+    "epi": {
+     "4RC": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "Track4World": 4
+    },
+    "reproj": {
+     "4RC": 1,
+     "Track4World": 2,
+     "OmniX": 3,
+     "Any4D": 4,
+     "L4P": 5
+    },
+    "colmap": {},
+    "lowrank": {
+     "OmniX": 1,
+     "4RC": 1,
+     "Any4D": 1,
+     "Track4World": 4
+    },
+    "rigid": {
+     "OmniX": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "Track4World": 4,
+     "L4P": 5
+    }
+   }
+  }
+ },
+ "rankings": {
+  "epi": {
+   "groups": {
+    "vsti": {
+     "metric": "相機對極誤差（px）",
+     "better": "low",
+     "values": {
+      "L4P": 81.16652691514747,
+      "OmniX": 1.059404594839243,
+      "4RC": 4.501207355072127,
+      "Any4D": 31.259001230314624,
+      "Track4World": 20.47511193762893
+     },
+     "ranks": {
+      "OmniX": 1,
+      "4RC": 2,
+      "Track4World": 3,
+      "Any4D": 4,
+      "L4P": 5
+     }
+    },
+    "movi": {
+     "metric": "相機對極誤差（px）",
+     "better": "low",
+     "values": {
+      "L4P": 0.7253046543404099,
+      "OmniX": 0.4513072722176732,
+      "4RC": 0.45532562239020113,
+      "Any4D": 0.7928486058904414,
+      "Track4World": 0.7127435666531431
+     },
+     "ranks": {
+      "OmniX": 1,
+      "4RC": 2,
+      "Track4World": 3,
+      "L4P": 4,
+      "Any4D": 5
+     }
+    },
+    "r4d": {
+     "metric": "相機對極誤差（px）",
+     "better": "low",
+     "values": {
+      "L4P": 2.813826813956323,
+      "OmniX": 0.6735729249526402,
+      "4RC": 0.7546642881660589,
+      "Any4D": 0.9656599045886193,
+      "Track4World": 1.4700106939434938
+     },
+     "ranks": {
+      "OmniX": 1,
+      "4RC": 2,
+      "Any4D": 3,
+      "Track4World": 4,
+      "L4P": 5
+     }
+    }
+   },
+   "mean_rank": {
+    "L4P": 4.666666666666667,
+    "OmniX": 1.0,
+    "4RC": 2.0,
+    "Any4D": 4.0,
+    "Track4World": 3.3333333333333335
+   },
+   "overall": {
+    "OmniX": 1,
+    "4RC": 2,
+    "Track4World": 3,
+    "Any4D": 4,
+    "L4P": 5
+   }
+  },
+  "reproj": {
+   "groups": {
+    "vsti": {
+     "metric": "重投影誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.229647335014306,
+      "OmniX": 0.16909283443653422,
+      "4RC": 0.14309752483719163,
+      "Any4D": 0.17699270964496666,
+      "Track4World": 0.1514926847802209
+     },
+     "ranks": {
+      "4RC": 1,
+      "Track4World": 2,
+      "OmniX": 3,
+      "Any4D": 4,
+      "L4P": 5
+     }
+    },
+    "movi": {
+     "metric": "重投影誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.02731823147769319,
+      "OmniX": 0.024962285860965494,
+      "4RC": 0.019857711216900498,
+      "Any4D": 0.023719038341369014,
+      "Track4World": 0.019848314208502416
+     },
+     "ranks": {
+      "Track4World": 1,
+      "4RC": 2,
+      "Any4D": 3,
+      "OmniX": 4,
+      "L4P": 5
+     }
+    },
+    "r4d": {
+     "metric": "重投影誤差",
+     "better": "low",
+     "values": {
+      "L4P": 0.07685562885793236,
+      "OmniX": 0.08227342470005776,
+      "4RC": 0.08514176242169924,
+      "Any4D": 0.09169194598992665,
+      "Track4World": 0.08533642659313045
+     },
+     "ranks": {
+      "L4P": 1,
+      "OmniX": 2,
+      "4RC": 3,
+      "Track4World": 4,
+      "Any4D": 5
+     }
+    }
+   },
+   "mean_rank": {
+    "L4P": 3.6666666666666665,
+    "OmniX": 3.0,
+    "4RC": 2.0,
+    "Any4D": 4.0,
+    "Track4World": 2.3333333333333335
+   },
+   "overall": {
+    "4RC": 1,
+    "Track4World": 2,
+    "OmniX": 3,
+    "L4P": 4,
+    "Any4D": 5
+   }
+  },
+  "colmap": {
+   "groups": {
+    "movi": {
+     "metric": "對 COLMAP 的軌跡誤差 ATE／路徑長",
+     "better": "low",
+     "values": {
+      "L4P": 0.02125303093041067,
+      "OmniX": 0.015097729702901819,
+      "4RC": 0.01465632669699938,
+      "Any4D": 0.022014473243744465,
+      "Track4World": 0.015161267807623155
+     },
+     "ranks": {
+      "4RC": 1,
+      "OmniX": 2,
+      "Track4World": 3,
+      "L4P": 4,
+      "Any4D": 5
+     }
+    },
+    "r4d": {
+     "metric": "對 COLMAP 的軌跡誤差 ATE／路徑長",
+     "better": "low",
+     "values": {
+      "L4P": 0.09206894104672247,
+      "OmniX": 0.06151860560040917,
+      "4RC": 0.07476220652075934,
+      "Any4D": 0.08757369020045756,
+      "Track4World": 0.06976026171900596
+     },
+     "ranks": {
+      "OmniX": 1,
+      "Track4World": 2,
+      "4RC": 3,
+      "Any4D": 4,
+      "L4P": 5
+     }
+    }
+   },
+   "mean_rank": {
+    "L4P": 4.5,
+    "OmniX": 1.5,
+    "4RC": 2.0,
+    "Any4D": 4.5,
+    "Track4World": 2.5
+   },
+   "overall": {
+    "OmniX": 1,
+    "4RC": 2,
+    "Track4World": 3,
+    "L4P": 4,
+    "Any4D": 4
+   }
+  },
+  "lowrank": {
+   "groups": {
+    "vsti": {
+     "metric": "被判為在動的軌跡比例",
+     "better": "low",
+     "values": {
+      "OmniX": 0.004583333333333333,
+      "4RC": 0.0,
+      "Any4D": 0.0,
+      "Track4World": 1.0
+     },
+     "ranks": {
+      "4RC": 1,
+      "Any4D": 1,
+      "OmniX": 3,
+      "Track4World": 4
+     }
+    },
+    "movi": {
+     "metric": "分辨真值動／靜的 AUROC",
+     "better": "high",
+     "values": {
+      "OmniX": 0.903869655770742,
+      "4RC": 0.9868862168415949,
+      "Any4D": 0.8790300845574609,
+      "Track4World": 0.8269628316892266
+     },
+     "ranks": {
+      "4RC": 1,
+      "OmniX": 2,
+      "Any4D": 3,
+      "Track4World": 4
+     }
+    }
+   },
+   "mean_rank": {
+    "OmniX": 2.5,
+    "4RC": 1.0,
+    "Any4D": 2.0,
+    "Track4World": 4.0
+   },
+   "overall": {
+    "4RC": 1,
+    "Any4D": 2,
+    "OmniX": 3,
+    "Track4World": 4
+   }
+  },
+  "rigid": {
+   "groups": {
+    "vsti": {
+     "metric": "靜態場景殘差流（px）",
+     "better": "low",
+     "values": {
+      "L4P": 248.26295806093722,
+      "OmniX": 0.0,
+      "4RC": 1.1620385284878203,
+      "Any4D": 0.3208635613384188,
+      "Track4World": 413.0964015646815
+     },
+     "ranks": {
+      "OmniX": 1,
+      "Any4D": 2,
+      "4RC": 3,
+      "L4P": 4,
+      "Track4World": 5
+     }
+    },
+    "movi": {
+     "metric": "殘差流分辨真值動／靜的 AUROC",
+     "better": "high",
+     "values": {
+      "L4P": 0.885269705641575,
+      "OmniX": 0.9542148713109256,
+      "4RC": 0.9478170036789846,
+      "Any4D": 0.9224928268180297,
+      "Track4World": 0.7397115198129953
+     },
+     "ranks": {
+      "OmniX": 1,
+      "4RC": 2,
+      "Any4D": 3,
+      "L4P": 4,
+      "Track4World": 5
+     }
+    }
+   },
+   "mean_rank": {
+    "L4P": 4.0,
+    "OmniX": 1.0,
+    "4RC": 2.5,
+    "Any4D": 2.5,
+    "Track4World": 5.0
+   },
+   "overall": {
+    "OmniX": 1,
+    "4RC": 2,
+    "Any4D": 2,
+    "L4P": 4,
+    "Track4World": 5
+   }
+  }
+ },
+ "validation": {
+  "epi": {
+   "spearman": 0.4195488721804511,
+   "n": 20,
+   "points": [
+    [
+     "movi_1453",
+     "L4P",
+     1.02906057877386,
+     0.012580136372027735
+    ],
+    [
+     "movi_1453",
+     "OmniX",
+     0.5628312426785778,
+     0.004737901242488628
+    ],
+    [
+     "movi_1453",
+     "4RC",
+     0.5151310656590015,
+     0.0034309896182069125
+    ],
+    [
+     "movi_1453",
+     "Any4D",
+     1.220825418597538,
+     0.011312711848475139
+    ],
+    [
+     "movi_1453",
+     "Track4World",
+     0.9081233415003642,
+     0.011737090591109412
+    ],
+    [
+     "movi_5674",
+     "L4P",
+     0.7803513188732396,
+     0.013708507858368458
+    ],
+    [
+     "movi_5674",
+     "OmniX",
+     0.4329169501981407,
+     0.004897099728101783
+    ],
+    [
+     "movi_5674",
+     "4RC",
+     0.6480889224400616,
+     0.003235055818102831
+    ],
+    [
+     "movi_5674",
+     "Any4D",
+     0.7318785672475804,
+     0.03192028722125984
+    ],
+    [
+     "movi_5674",
+     "Track4World",
+     0.7255193420203794,
+     0.010770635570138732
+    ],
+    [
+     "movi_5893",
+     "L4P",
+     0.5490649276558157,
+     0.014911982255581971
+    ],
+    [
+     "movi_5893",
+     "OmniX",
+     0.36403888135956447,
+     0.013306884332777857
+    ],
+    [
+     "movi_5893",
+     "4RC",
+     0.340095264179363,
+     0.00528710237549139
+    ],
+    [
+     "movi_5893",
+     "Any4D",
+     0.6158850344475529,
+     0.0588266861916534
+    ],
+    [
+     "movi_5893",
+     "Track4World",
+     0.6831407604871644,
+     0.034136598411399106
+    ],
+    [
+     "movi_646",
+     "L4P",
+     0.5427417920587243,
+     0.011926029213484807
+    ],
+    [
+     "movi_646",
+     "OmniX",
+     0.4454420146344099,
+     0.003489583437676035
+    ],
+    [
+     "movi_646",
+     "4RC",
+     0.31798723728237877,
+     0.004090564495970921
+    ],
+    [
+     "movi_646",
+     "Any4D",
+     0.6028054032690942,
+     0.014397390007056095
+    ],
+    [
+     "movi_646",
+     "Track4World",
+     0.5341908226046646,
+     0.007803391733693334
+    ]
+   ]
+  },
+  "reproj": {
+   "spearman": -0.21954887218045113,
+   "n": 20,
+   "points": [
+    [
+     "movi_1453",
+     "L4P",
+     0.039835774223320186,
+     0.012580136372027735
+    ],
+    [
+     "movi_1453",
+     "OmniX",
+     0.030269749695435166,
+     0.004737901242488628
+    ],
+    [
+     "movi_1453",
+     "4RC",
+     0.02523783582728356,
+     0.0034309896182069125
+    ],
+    [
+     "movi_1453",
+     "Any4D",
+     0.03179450647439808,
+     0.011312711848475139
+    ],
+    [
+     "movi_1453",
+     "Track4World",
+     0.027986941393464804,
+     0.011737090591109412
+    ],
+    [
+     "movi_5674",
+     "L4P",
+     0.027594601502642035,
+     0.013708507858368458
+    ],
+    [
+     "movi_5674",
+     "OmniX",
+     0.028780545806512237,
+     0.004897099728101783
+    ],
+    [
+     "movi_5674",
+     "4RC",
+     0.02057624573353678,
+     0.003235055818102831
+    ],
+    [
+     "movi_5674",
+     "Any4D",
+     0.026107323355972767,
+     0.03192028722125984
+    ],
+    [
+     "movi_5674",
+     "Track4World",
+     0.019172127940692008,
+     0.010770635570138732
+    ],
+    [
+     "movi_5893",
+     "L4P",
+     0.009097998758079484,
+     0.014911982255581971
+    ],
+    [
+     "movi_5893",
+     "OmniX",
+     0.008493615809129551,
+     0.013306884332777857
+    ],
+    [
+     "movi_5893",
+     "4RC",
+     0.008262451039627194,
+     0.00528710237549139
+    ],
+    [
+     "movi_5893",
+     "Any4D",
+     0.009504527173703536,
+     0.0588266861916534
+    ],
+    [
+     "movi_5893",
+     "Track4World",
+     0.008296375075588003,
+     0.034136598411399106
+    ],
+    [
+     "movi_646",
+     "L4P",
+     0.03274455142673105,
+     0.011926029213484807
+    ],
+    [
+     "movi_646",
+     "OmniX",
+     0.03230523213278502,
+     0.003489583437676035
+    ],
+    [
+     "movi_646",
+     "4RC",
+     0.025354312267154455,
+     0.004090564495970921
+    ],
+    [
+     "movi_646",
+     "Any4D",
+     0.027469796361401677,
+     0.014397390007056095
+    ],
+    [
+     "movi_646",
+     "Track4World",
+     0.023937812424264848,
+     0.007803391733693334
+    ]
+   ]
+  },
+  "colmap": {
+   "spearman": 0.5464285714285714,
+   "n": 15,
+   "points": [
+    [
+     "movi_1453",
+     "L4P",
+     0.01333158455315788,
+     0.012580136372027735
+    ],
+    [
+     "movi_1453",
+     "OmniX",
+     0.006781358728631562,
+     0.004737901242488628
+    ],
+    [
+     "movi_1453",
+     "4RC",
+     0.0074462476665475025,
+     0.0034309896182069125
+    ],
+    [
+     "movi_1453",
+     "Any4D",
+     0.012031898474917079,
+     0.011312711848475139
+    ],
+    [
+     "movi_1453",
+     "Track4World",
+     0.008905551854673571,
+     0.011737090591109412
+    ],
+    [
+     "movi_5674",
+     "L4P",
+     0.03835607964800953,
+     0.013708507858368458
+    ],
+    [
+     "movi_5674",
+     "OmniX",
+     0.03454141371812413,
+     0.004897099728101783
+    ],
+    [
+     "movi_5674",
+     "4RC",
+     0.03205587040527585,
+     0.003235055818102831
+    ],
+    [
+     "movi_5674",
+     "Any4D",
+     0.04000296909537935,
+     0.03192028722125984
+    ],
+    [
+     "movi_5674",
+     "Track4World",
+     0.028722575239392183,
+     0.010770635570138732
+    ],
+    [
+     "movi_646",
+     "L4P",
+     0.012071428590064609,
+     0.011926029213484807
+    ],
+    [
+     "movi_646",
+     "OmniX",
+     0.003970416661949771,
+     0.003489583437676035
+    ],
+    [
+     "movi_646",
+     "4RC",
+     0.004466862019174797,
+     0.004090564495970921
+    ],
+    [
+     "movi_646",
+     "Any4D",
+     0.01400855216093698,
+     0.014397390007056095
+    ],
+    [
+     "movi_646",
+     "Track4World",
+     0.00785567632880371,
+     0.007803391733693334
+    ]
+   ]
+  },
+  "colmap_vs_gt": {
+   "mean": 0.014279648887458909,
+   "n": 3
+  },
+  "lowrank": {
+   "auroc_mean": {
+    "L4P": null,
+    "OmniX": 0.903869655770742,
+    "4RC": 0.9868862168415949,
+    "Any4D": 0.8790300845574609,
+    "Track4World": 0.8269628316892266
+   }
+  },
+  "rigid": {
+   "auroc_mean": {
+    "L4P": 0.885269705641575,
+    "OmniX": 0.9542148713109256,
+    "4RC": 0.9478170036789846,
+    "Any4D": 0.9224928268180297,
+    "Track4World": 0.7397115198129953
+   }
+  }
+ }
+}

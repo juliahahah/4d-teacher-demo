@@ -1,0 +1,872 @@
+{
+ "videos": {
+  "movi_1453": {
+   "OmniX": {
+    "img": "assets/movi_1453/OmniX/feat.jpg",
+    "gif": "assets/movi_1453/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/movi_1453/4RC/feat.jpg",
+    "gif": "assets/movi_1453/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x36",
+    "raw_shape": [
+     1,
+     20768,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/movi_1453/Any4D/feat.jpg",
+    "gif": "assets/movi_1453/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x37",
+    "raw_shape": [
+     17,
+     1369,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/movi_1453/Track4World/feat.jpg",
+    "gif": "assets/movi_1453/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x45",
+    "raw_shape": [
+     1,
+     32416,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/movi_1453/L4P/feat.jpg",
+    "gif": "assets/movi_1453/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "movi_5674": {
+   "OmniX": {
+    "img": "assets/movi_5674/OmniX/feat.jpg",
+    "gif": "assets/movi_5674/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/movi_5674/4RC/feat.jpg",
+    "gif": "assets/movi_5674/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x36",
+    "raw_shape": [
+     1,
+     20768,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/movi_5674/Any4D/feat.jpg",
+    "gif": "assets/movi_5674/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x37",
+    "raw_shape": [
+     17,
+     1369,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/movi_5674/Track4World/feat.jpg",
+    "gif": "assets/movi_5674/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x45",
+    "raw_shape": [
+     1,
+     32416,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/movi_5674/L4P/feat.jpg",
+    "gif": "assets/movi_5674/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "movi_5893": {
+   "OmniX": {
+    "img": "assets/movi_5893/OmniX/feat.jpg",
+    "gif": "assets/movi_5893/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/movi_5893/4RC/feat.jpg",
+    "gif": "assets/movi_5893/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x36",
+    "raw_shape": [
+     1,
+     20768,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/movi_5893/Any4D/feat.jpg",
+    "gif": "assets/movi_5893/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x37",
+    "raw_shape": [
+     17,
+     1369,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/movi_5893/Track4World/feat.jpg",
+    "gif": "assets/movi_5893/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x45",
+    "raw_shape": [
+     1,
+     32416,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/movi_5893/L4P/feat.jpg",
+    "gif": "assets/movi_5893/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "movi_646": {
+   "OmniX": {
+    "img": "assets/movi_646/OmniX/feat.jpg",
+    "gif": "assets/movi_646/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/movi_646/4RC/feat.jpg",
+    "gif": "assets/movi_646/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x36",
+    "raw_shape": [
+     1,
+     20768,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/movi_646/Any4D/feat.jpg",
+    "gif": "assets/movi_646/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x37",
+    "raw_shape": [
+     17,
+     1369,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/movi_646/Track4World/feat.jpg",
+    "gif": "assets/movi_646/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x45",
+    "raw_shape": [
+     1,
+     32416,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/movi_646/L4P/feat.jpg",
+    "gif": "assets/movi_646/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "r4d_davis_camel": {
+   "OmniX": {
+    "img": "assets/r4d_davis_camel/OmniX/feat.jpg",
+    "gif": "assets/r4d_davis_camel/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/r4d_davis_camel/4RC/feat.jpg",
+    "gif": "assets/r4d_davis_camel/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11552,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/r4d_davis_camel/Any4D/feat.jpg",
+    "gif": "assets/r4d_davis_camel/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x21",
+    "raw_shape": [
+     17,
+     777,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/r4d_davis_camel/Track4World/feat.jpg",
+    "gif": "assets/r4d_davis_camel/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "43x23",
+    "raw_shape": [
+     1,
+     15856,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/r4d_davis_camel/L4P/feat.jpg",
+    "gif": "assets/r4d_davis_camel/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "r4d_davis_dog-control": {
+   "OmniX": {
+    "img": "assets/r4d_davis_dog-control/OmniX/feat.jpg",
+    "gif": "assets/r4d_davis_dog-control/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/r4d_davis_dog-control/4RC/feat.jpg",
+    "gif": "assets/r4d_davis_dog-control/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11552,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/r4d_davis_dog-control/Any4D/feat.jpg",
+    "gif": "assets/r4d_davis_dog-control/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x21",
+    "raw_shape": [
+     17,
+     777,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/r4d_davis_dog-control/Track4World/feat.jpg",
+    "gif": "assets/r4d_davis_dog-control/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "43x23",
+    "raw_shape": [
+     1,
+     15856,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/r4d_davis_dog-control/L4P/feat.jpg",
+    "gif": "assets/r4d_davis_dog-control/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "r4d_davis_skate-park": {
+   "OmniX": {
+    "img": "assets/r4d_davis_skate-park/OmniX/feat.jpg",
+    "gif": "assets/r4d_davis_skate-park/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/r4d_davis_skate-park/4RC/feat.jpg",
+    "gif": "assets/r4d_davis_skate-park/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11552,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/r4d_davis_skate-park/Any4D/feat.jpg",
+    "gif": "assets/r4d_davis_skate-park/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x21",
+    "raw_shape": [
+     17,
+     777,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/r4d_davis_skate-park/Track4World/feat.jpg",
+    "gif": "assets/r4d_davis_skate-park/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "43x23",
+    "raw_shape": [
+     1,
+     15856,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/r4d_davis_skate-park/L4P/feat.jpg",
+    "gif": "assets/r4d_davis_skate-park/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "r4d_waymo_10289507": {
+   "OmniX": {
+    "img": "assets/r4d_waymo_10289507/OmniX/feat.jpg",
+    "gif": "assets/r4d_waymo_10289507/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/r4d_waymo_10289507/4RC/feat.jpg",
+    "gif": "assets/r4d_waymo_10289507/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11552,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/r4d_waymo_10289507/Any4D/feat.jpg",
+    "gif": "assets/r4d_waymo_10289507/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x21",
+    "raw_shape": [
+     17,
+     777,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/r4d_waymo_10289507/Track4World/feat.jpg",
+    "gif": "assets/r4d_waymo_10289507/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "43x23",
+    "raw_shape": [
+     1,
+     15856,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/r4d_waymo_10289507/L4P/feat.jpg",
+    "gif": "assets/r4d_waymo_10289507/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "r4d_waymo_11053382": {
+   "OmniX": {
+    "img": "assets/r4d_waymo_11053382/OmniX/feat.jpg",
+    "gif": "assets/r4d_waymo_11053382/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/r4d_waymo_11053382/4RC/feat.jpg",
+    "gif": "assets/r4d_waymo_11053382/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11552,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/r4d_waymo_11053382/Any4D/feat.jpg",
+    "gif": "assets/r4d_waymo_11053382/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x21",
+    "raw_shape": [
+     17,
+     777,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/r4d_waymo_11053382/Track4World/feat.jpg",
+    "gif": "assets/r4d_waymo_11053382/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "43x23",
+    "raw_shape": [
+     1,
+     15856,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/r4d_waymo_11053382/L4P/feat.jpg",
+    "gif": "assets/r4d_waymo_11053382/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "r4d_waymo_11356601": {
+   "OmniX": {
+    "img": "assets/r4d_waymo_11356601/OmniX/feat.jpg",
+    "gif": "assets/r4d_waymo_11356601/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/r4d_waymo_11356601/4RC/feat.jpg",
+    "gif": "assets/r4d_waymo_11356601/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11552,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/r4d_waymo_11356601/Any4D/feat.jpg",
+    "gif": "assets/r4d_waymo_11356601/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x21",
+    "raw_shape": [
+     17,
+     777,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/r4d_waymo_11356601/Track4World/feat.jpg",
+    "gif": "assets/r4d_waymo_11356601/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "43x23",
+    "raw_shape": [
+     1,
+     15856,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/r4d_waymo_11356601/L4P/feat.jpg",
+    "gif": "assets/r4d_waymo_11356601/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "vsti_scene0207_02": {
+   "OmniX": {
+    "img": "assets/vsti_scene0207_02/OmniX/feat.jpg",
+    "gif": "assets/vsti_scene0207_02/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/vsti_scene0207_02/4RC/feat.jpg",
+    "gif": "assets/vsti_scene0207_02/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x27",
+    "raw_shape": [
+     1,
+     15584,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/vsti_scene0207_02/Any4D/feat.jpg",
+    "gif": "assets/vsti_scene0207_02/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x28",
+    "raw_shape": [
+     17,
+     1036,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/vsti_scene0207_02/Track4World/feat.jpg",
+    "gif": "assets/vsti_scene0207_02/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x32",
+    "raw_shape": [
+     1,
+     23056,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/vsti_scene0207_02/L4P/feat.jpg",
+    "gif": "assets/vsti_scene0207_02/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "vsti_scene0307_01": {
+   "OmniX": {
+    "img": "assets/vsti_scene0307_01/OmniX/feat.jpg",
+    "gif": "assets/vsti_scene0307_01/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/vsti_scene0307_01/4RC/feat.jpg",
+    "gif": "assets/vsti_scene0307_01/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x27",
+    "raw_shape": [
+     1,
+     15584,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/vsti_scene0307_01/Any4D/feat.jpg",
+    "gif": "assets/vsti_scene0307_01/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x28",
+    "raw_shape": [
+     17,
+     1036,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/vsti_scene0307_01/Track4World/feat.jpg",
+    "gif": "assets/vsti_scene0307_01/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x32",
+    "raw_shape": [
+     1,
+     23056,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/vsti_scene0307_01/L4P/feat.jpg",
+    "gif": "assets/vsti_scene0307_01/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "vsti_scene0329_00": {
+   "OmniX": {
+    "img": "assets/vsti_scene0329_00/OmniX/feat.jpg",
+    "gif": "assets/vsti_scene0329_00/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/vsti_scene0329_00/4RC/feat.jpg",
+    "gif": "assets/vsti_scene0329_00/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x27",
+    "raw_shape": [
+     1,
+     15584,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/vsti_scene0329_00/Any4D/feat.jpg",
+    "gif": "assets/vsti_scene0329_00/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x28",
+    "raw_shape": [
+     17,
+     1036,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/vsti_scene0329_00/Track4World/feat.jpg",
+    "gif": "assets/vsti_scene0329_00/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x32",
+    "raw_shape": [
+     1,
+     23056,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/vsti_scene0329_00/L4P/feat.jpg",
+    "gif": "assets/vsti_scene0329_00/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  },
+  "vsti_scene0559_02": {
+   "OmniX": {
+    "img": "assets/vsti_scene0559_02/OmniX/feat.jpg",
+    "gif": "assets/vsti_scene0559_02/OmniX/feat.gif",
+    "layer": "net.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x20",
+    "raw_shape": [
+     1,
+     11536,
+     1536
+    ]
+   },
+   "4RC": {
+    "img": "assets/vsti_scene0559_02/4RC/feat.jpg",
+    "gif": "assets/vsti_scene0559_02/4RC/feat.gif",
+    "layer": "backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "36x27",
+    "raw_shape": [
+     1,
+     15584,
+     1536
+    ]
+   },
+   "Any4D": {
+    "img": "assets/vsti_scene0559_02/Any4D/feat.jpg",
+    "gif": "assets/vsti_scene0559_02/Any4D/feat.gif",
+    "layer": "info_sharing.self_attention_blocks.23",
+    "dim": 768,
+    "grid": "37x28",
+    "raw_shape": [
+     17,
+     1036,
+     768
+    ]
+   },
+   "Track4World": {
+    "img": "assets/vsti_scene0559_02/Track4World/feat.jpg",
+    "gif": "assets/vsti_scene0559_02/Track4World/feat.gif",
+    "layer": "backbone.model.da3.backbone.pretrained.blocks.39",
+    "dim": 1536,
+    "grid": "45x32",
+    "raw_shape": [
+     1,
+     23056,
+     1536
+    ]
+   },
+   "L4P": {
+    "img": "assets/vsti_scene0559_02/L4P/feat.jpg",
+    "gif": "assets/vsti_scene0559_02/L4P/feat.gif",
+    "layer": "_forward_module.l4p_model.video_encoder.blocks.39",
+    "dim": 1408,
+    "grid": "16x16",
+    "raw_shape": [
+     1,
+     2048,
+     1408
+    ]
+   }
+  }
+ }
+}
