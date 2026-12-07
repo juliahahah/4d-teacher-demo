@@ -106,6 +106,6 @@
 <text x="485" y="407" text-anchor="middle" font-size="16" fill="#222">可以直接問</text>
 <text x="485" y="431" text-anchor="middle" font-size="16" fill="#222">「狗在哪、怎麼走」</text>
 <rect x="650" y="380" width="290" height="66" rx="10" fill="#fde7ea" stroke="#d6455d"/>
-<text x="795" y="407" text-anchor="middle" font-size="16" fill="#222">代價：每支影片要另外</text>
-<text x="795" y="431" text-anchor="middle" font-size="16" fill="#222">最佳化幾分鐘～幾小時</text>
+<text x="795" y="407" text-anchor="middle" font-size="16" fill="#222">傳統 4DGS 要逐支影片最佳化；</text>
+<text x="795" y="431" text-anchor="middle" font-size="16" fill="#222">C4G 改成模型直接前饋輸出</text>
 </svg>
