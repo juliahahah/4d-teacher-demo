@@ -118,12 +118,13 @@ a.itemlink{color:var(--acc)}
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const COLORS = {"L4P":"#7f7f7f","OmniX":"#d62728","4RC":"#1f77b4","Any4D":"#2ca02c","Track4World":"#9467bd"};
+const COLORS = {"L4P":"#7f7f7f","OmniX":"#d62728","4RC":"#1f77b4","Any4D":"#2ca02c","Track4World":"#9467bd","MoSE3":"#e377c2"};
 const ROWS = [["rgb","輸入"],["depth","Depth"],["dyn","動態分數 / mask"],["flow2d","2D flow"],["motion","3D 運動大小"],["motionxyz","3D 運動方向"]];
 const ROWHELP = {rgb:"老師前處理後實際吃進去的 16 幀（第幾格 = 學生的第幾幀）",depth:"逆深度，每位老師整段 16 幀用同一個色階；顏色越暖越近",dyn:"紅色越深 = 動態分數越高；沒有 mask head 的老師由 3D 位移大小換算（見下方定義）",flow2d:"HSV：色相 = 方向、飽和度 = 大小（整段同一尺度）",motion:"每個像素的 3D 位移大小，整段同一色階；靜態場景理想上應全黑",motionxyz:"位移向量 (x,y,z) 映射到 (R,G,B)，灰色 = 不動"};
 const D = await (await fetch("data.json")).json();
 const C = await fetch("classic.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const F = await fetch("features.json").then(r => r.ok ? r.json() : null).catch(() => null);
+const SE3 = await fetch("se3.json").then(r => r.ok ? r.json() : null).catch(() => null);
 let ck = "epi", mk = "depth";
 let vi = 0, row = "depth", teacher = null;
 const $ = s => document.querySelector(s);
@@ -306,7 +307,7 @@ const MODS = [
   {k: "dyn", name: "動態 mask", prod: "GeoMotion、OmniX 動態分數、SAM3", vlm: "DynTrace", row: "dyn", help: "哪些像素屬於自己在動的物體。只有 L4P、OmniX 有直接輸出；其他三位由 3D 位移大小換算。"},
   {k: "flow", name: "scene flow / 3D 位移", prod: "Any4D、Track4World、Flow4R", vlm: "—（沒有論文拿來教 VLM）", row: "motion", row2: "motionxyz", help: "每個像素在相鄰兩幀之間的 3D 位移。上排是大小、下排是方向（xyz→rgb）。L4P 只有 2D flow。"},
   {k: "tracks", name: "dense 3D tracks", prod: "DePT3R、TrackCraft3R、OmniX", vlm: "DynTrace（物體級）", cv: "trk2d", help: "同一個 3D 點在 16 幀裡的完整軌跡。這裡把每位老師的 200 條軌跡用它自己的相機投影回畫面，線是走過的路、點是現在位置；靜止的點應該跟著畫面平順移動、不亂飄。"},
-  {k: "se3", name: "每像素 SE(3)（含旋轉）", prod: "MoSE3", vlm: "—（沒有論文拿來教 VLM）", fig: "assets/diagrams/se3.svg", none: "我們跑的五位老師都沒有每像素旋轉的輸出。MoSE3（arXiv 2610.03716，NeurIPS 2026）已公開推論程式與權重（github.com/mose3-tracker/MoSE3），正在當第 6 位老師跑同樣的 16 幀，結果出來後會放在這裡。"},
+  {k: "se3", name: "每像素 SE(3)（含旋轉）", prod: "MoSE3", vlm: "—（沒有論文拿來教 VLM）", fig: "assets/diagrams/se3.svg", none: "我們跑的五位老師都沒有每像素旋轉的輸出。MoSE3（arXiv 2610.03716，NeurIPS 2026）已公開推論程式與權重（github.com/mose3-tracker/MoSE3），這支影片還沒有 MoSE3 結果。"},
   {k: "gs", name: "4D Gaussians / 特徵場", prod: "C4G", vlm: "—（沒有論文拿來教 VLM）", fig: "assets/diagrams/gs4d.svg", none: "我們跑的五位老師都不輸出 4D Gaussians，所以這格沒有結果。C4G（arXiv 2605.31595，程式中改名 T4GS）已公開程式與預訓練權重（github.com/cvlab-kaist/C4G），可直接前饋輸出 4D Gaussians，我們還沒跑；論文中的 4D 特徵場（feature lifting）程式尚未放出。"},
   {k: "feat", name: "encoder 中間特徵", prod: "VGGT、π³、V-DPM", vlm: "3DRS、GeoThinker、GeoSR、DynThinker", feat: true, help: "老師 encoder 最後幾層的 token 特徵（AdaPD 目前蒸餾的就是這一種）。高維特徵用 PCA 降到 3 維當 RGB：顏色相近 = 特徵相近。好的特徵會讓同一個物體同色、和背景分開，而且同一個物體在 16 幀裡顏色穩定。取的層：OmniX、4RC、Track4World 是 DA3 backbone 第 40 層；Any4D 是多視角 transformer 最後一層（它的 DINOv2 encoder 是單幀各算各的）；L4P 是 VideoMAE encoder 第 40 層，每 2 幀合成 1 個時間 token，所以相鄰兩格會一樣。L4P 的圖若主要是左下到右上的漸層，代表 PCA 前三軸被位置編碼佔掉，物體資訊比較弱；這是肉眼觀察，還沒量化。"},
 ];
@@ -318,6 +319,21 @@ function drawModal() {
   document.querySelectorAll("#mbar .t").forEach(b => b.classList.toggle("on", b.dataset.k === mk));
   const m = MODS.find(x => x.k === mk), v = D.videos[vi];
   let h = `<table style="margin-bottom:8px"><tr><th>模態</th><th>誰產生（teacher，補充 3）</th><th>誰拿來教 VLM</th></tr><tr><td><b>${esc(m.name)}</b></td><td>${esc(m.prod)}</td><td>${esc(m.vlm)}</td></tr></table>`;
+  if (m.k === "se3" && SE3?.videos?.[v.name]) {
+    const x = SE3.videos[v.name], f = n => n == null ? "—" : n.toFixed(n < 1 ? 3 : 1);
+    h += `<div class="meta" style="margin-bottom:6px">MoSE3（NeurIPS 2026，github.com/mose3-tracker/MoSE3）當第 6 位老師，輸入同樣的 16 幀，解析度 ${esc(x.res)}${x.seconds ? `，${x.seconds.toFixed(1)} 秒（含載入模型）` : ""}。以第 0 幀為查詢幀：每個像素給一組「第 0 幀 → 第 t 幀」的剛體運動（旋轉＋平移），座標系是第 0 幀的相機，所以相機自己的移動已扣掉。<br>
+第 1 列：第 t 幀畫面；第 2 列：每個像素轉了幾度（0–30°，越亮轉越多）；第 3 列：每個像素的點在 3D 移動多遠（以中位深度為單位，0–0.3）。第 2、3 列都畫在第 0 幀的像素位置上。點圖放大；放大後再點一次看動畫。</div>`;
+    h += imgStrip("MoSE3", x.img, x.gif, "每像素 SE(3)");
+    h += `<div class="meta" style="margin:8px 0 4px">剛體分組：把 MoSE3 的 rigidity embedding 在第 0 幀做 k-means（k=6），同色＝模型認為一起做剛體運動的區域。</div><img src="${x.groups_img}" class="cmpimg" style="width:100%;max-width:840px;cursor:zoom-in" alt="rigid groups">`;
+    h += `<table style="margin-top:8px"><tr><th>指標</th><th>數值</th><th>怎麼看</th></tr>
+<tr><td>第 0 幀的點在其他幀看得見的比例</td><td>${f(x.visible_frac * 100)}%</td><td>MoSE3 自己回報的可見度。下面兩項只用看得見的幀計算；看不見時給的運動是外插的。</td></tr>
+<tr><td>會動的像素比例</td><td>${f(x.frac_moving * 100)}%</td><td>任一（看得見的）幀位移 &gt; 3% 中位深度或轉 &gt; 5°。VSTI 是靜態場景，應接近 0（其他老師：4RC 0.0%、Any4D 0.2%、OmniX 1.2%、L4P 46.9%、Track4World 93.5%）。不限可見時是 ${f(x.frac_moving_all * 100)}%。</td></tr>
+<tr><td>旋轉角中位數</td><td>${f(x.rot_median_deg)}°</td><td>每個像素取看得見的幀中最大的旋轉角，再取中位數。不限可見時是 ${f(x.rot_median_deg_all)}°。</td></tr>
+<tr><td>SE(3) 擬合成功比例</td><td>${f(x.valid_frac * 100)}%</td><td>MoSE3 自己回報的閉式解是否穩定。</td></tr>
+${x.group === "movi" ? `<tr><td>AUROC（旋轉）</td><td>${f(x.auroc_rot)}</td><td>MOVi 真值：用最大旋轉角分辨會動／不會動的物體（不限可見時 ${f(x.auroc_rot_all)}）。</td></tr><tr><td>AUROC（位移）</td><td>${f(x.auroc_disp)}</td><td>MOVi 真值：用最大 3D 位移分辨。可和古典 CV 的軌跡低秩、剛體流 AUROC 對照。</td></tr>` : ""}</table>`;
+    h += `<details class="rank"><summary>概念示意圖（自己畫的，不是模型輸出）</summary><img src="${m.fig}" class="cmpimg" style="width:100%;max-width:960px;cursor:zoom-in" alt="SE(3) 示意圖"></details>`;
+    $("#mbody").innerHTML = h; return;
+  }
   if (m.none) { $("#mbody").innerHTML = h + `<div class="miss">${esc(m.none)}</div>` + (m.fig ? `<div class="meta" style="margin:10px 0 4px">示意圖（自己畫的概念圖，不是模型輸出）：</div><img src="${m.fig}" class="cmpimg" style="width:100%;max-width:960px;cursor:zoom-in;border:1px solid #ddd;border-radius:8px" alt="${esc(m.name)} 示意圖">` : ""); return; }
   h += `<div class="meta" style="margin-bottom:6px">${esc(m.help)} 點圖放大；放大後再點一次看動畫。</div>`;
   if (m.k === "camera") {
