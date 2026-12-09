@@ -79,6 +79,10 @@ a.itemlink{color:var(--acc)}
     <div class="meta">想法：不用真值，看同一個像素各老師的判斷是否一致；一致的地方多學，分歧的地方少學（蒸餾權重）。這裡先在 MOVi（有真值）檢查「一致」是否真的代表「比較對」，再看 VSTI、R4D 上分歧落在哪裡。<br>
     做法：每位老師的畫面裁切不同，只比所有老師都看得到的中央區域（長邊取 96 格）。L4P、OmniX、4RC、Track4World 的輸出畫在第 t 幀的像素上，每一對相鄰幀都投票；Any4D、MoSE3 畫在第 0 幀的像素上，只在第 0→1 幀和其他老師對得上，所以只投這一對。動態分數 &gt; 0.5 算「判動」。沒有 mask head 的老師（4RC、Any4D、Track4World、MoSE3）的動態分數由 3D 位移大小換算，和「各老師輸出定義」相同。</div>
     <div id="conbody"></div></div>
+  <div class="card" id="dense"><h2>稠密幀老師：只看 16 幀時，老師少了什麼？</h2>
+    <div class="meta">想法：學生只拿到 16 幀，但老師可以看更密的幀。同一位老師（MoSE3，demo 裡的老師）跑兩次：一次只看學生的 16 幀，一次看約 4 倍密的幀（約 61 幀，學生的 16 幀全部包含在內；MOVi 只有 24 幀、DAVIS dog-control 只有 60 幀，就全部給）。兩次都追蹤第 0 幀的同一批像素、都用第 0 幀相機座標，所以可以在學生的每一幀逐像素比較。要檢查的假設：差距大的像素＝稀疏取樣下老師不可靠的地方。<br>
+    比較前先對齊尺度：稠密版乘上 s = 兩次第 0 幀深度中位數的比。差距 = 兩次 3D 位置的距離 ÷ 第 0 幀深度中位數。「在動」= 稠密版說這個像素從第 0 幀起移動超過深度中位數的 3%。只比兩次都判為「看得到」的像素（MoSE3 的 visibility 輸出）：幀距大時第 0 幀的像素多半已經離開畫面，它們的軌跡是模型猜的，不能拿來比。</div>
+    <div id="dnbody"></div></div>
   <div class="card" id="modal"><h2>依 4D 模態瀏覽：同一種訊號，五位老師並排</h2>
     <div class="meta">對應週報補充 3：模態（knowledge）是訊號的形式，老師（teacher）是產生它的模型。選一種模態，看這支影片上每位老師給出的版本；我們跑的五位老師沒有的模態會直接註明。</div>
     <div class="bar" id="mbar"><span class="lab">模態</span></div>
@@ -129,6 +133,7 @@ const D = await (await fetch("data.json")).json();
 const C = await fetch("classic.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const F = await fetch("features.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const CON = await fetch("consensus.json").then(r => r.ok ? r.json() : null).catch(() => null);
+const DN = await fetch("dense.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const SE3 = await fetch("se3.json").then(r => r.ok ? r.json() : null).catch(() => null);
 let ck = "epi", mk = "depth";
 let vi = 0, row = "depth", teacher = null;
@@ -203,7 +208,7 @@ function draw() {
     for (const t of D.teachers) h += stripHTML(t, row, v.teachers[t]);
   }
   $("#strips").innerHTML = h;
-  drawClassic(); drawModal(); drawConsensus();
+  drawClassic(); drawModal(); drawConsensus(); drawDense();
   $("#cmp3d").innerHTML = v.compare3d ? `<img src="${v.compare3d}" alt="3D comparison" style="width:100%;cursor:zoom-in" class="cmpimg">` : `<div class="miss">這支影片還沒有對照圖</div>`;
   $("#cams").innerHTML = `<h2>相機軌跡（所有老師疊在一起）</h2>` + (v.cameras ? `<img src="${v.cameras}" alt="camera trajectories">` : `<div class="miss">沒有相機輸出</div>`)
     + `<details class="rank"><summary>相機排名（只有 MOVi 有真值）</summary>${rankTable("camera")}</details>`;
@@ -277,6 +282,34 @@ function validationHTML() {
   h += `</table><details class="rank"><summary>每一點的數值</summary><table><tr><th>方法</th><th>影片</th><th>老師</th><th>分數</th><th>真值相機誤差</th></tr>`;
   for (const m of ["epi", "reproj", "colmap"]) for (const [vid, t, x, y] of V_[m].points) h += `<tr><td>${esc(M_[m].name)}</td><td>${vid}</td><td>${t}</td><td>${fmt(x)}</td><td>${fmt(y)}</td></tr>`;
   return h + `</table></details>`;
+}
+function drawDense() {
+  if (!DN) { $("#dnbody").innerHTML = `<div class="miss">稠密幀結果還沒產生。</div>`; return; }
+  const v = D.videos[vi], r = DN.videos[v.name], S = DN.summary, GN = {movi: "MOVi", r4d: "R4D", vsti: "VSTI"};
+  const f2 = x => x == null ? "—" : x.toFixed(2), p_ = x => x == null ? "—" : pct(x);
+  let h = `<table><tr><th>資料集</th><th>學生每幾幀取一張</th><th>稠密版每幾幀取一張</th><th>第 0 幀像素還看得到</th><th>差距中位數（佔深度）</th><th>差距 &gt; 5% 的像素</th><th>在動像素的差距</th><th>靜止像素的差距</th><th>在動像素方向 cos</th><th>相機位置差距</th></tr>`;
+  for (const g of ["movi", "r4d", "vsti"]) { const x = S[g]; if (!x) continue;
+    h += `<tr><td>${GN[g]}</td><td>${x.student_stride.toFixed(1)}</td><td>${x.dense_stride.toFixed(1)}</td><td>${p_(x.frac_visible)}</td><td><b>${p_(x.gap_med)}</b></td><td>${p_(x.frac_gap_gt5)}</td><td>${p_(x.gap_moving)}</td><td>${p_(x.gap_static)}</td><td>${f2(x.cos_moving)}</td><td>${p_(x.cam_gap)}</td></tr>`; }
+  h += `</table><div class="meta" style="margin:6px 0 10px">方向 cos：同一個像素「第 0 幀→第 t 幀」位移，在 16 幀版和稠密版之間的夾角餘弦（1 = 同方向）。</div>
+  <div class="meta" style="margin:0 0 10px"><b>結果：</b>學生幀距越大，兩次的差距越大（MOVi 幀距 1.5 → ${p_(S.movi?.gap_med)}；R4D 幀距 9 → ${p_(S.r4d?.gap_med)}；VSTI 幀距 136 → ${p_(S.vsti?.gap_med)}），差距超過 5% 的像素也從 ${p_(S.movi?.frac_gap_gt5)} 增加到 ${p_(S.vsti?.frac_gap_gt5)}。VSTI 上第 0 幀的像素平均只剩 ${p_(S.vsti?.frac_visible)} 還看得到：稀疏取樣最大的損失是「追蹤的點不見了」，而這點稠密版也一樣（看得到的比例幾乎相同）。</div>`;
+  if (S.vsti) h += `<table><tr><th>哪一次比較準？VSTI 是靜態場景：看得到的點從第 0 幀起的位移全是誤差</th><th>位移中位數（佔深度）</th></tr>
+      <tr><td>只看 16 幀</td><td><b>${p_(S.vsti.drift_sparse)}</b></td></tr><tr><td>看 61 幀</td><td><b>${p_(S.vsti.drift_dense)}</b></td></tr></table>
+    <div class="meta" style="margin:6px 0 10px">兩次一樣準（4 支影片中稠密版 1 支較好、3 支較差）。也就是說，對 MoSE3 而言，多給幀會讓答案<b>不同</b>，但目前沒有證據顯示會<b>更對</b>。要真的回答「稠密老師是否更可信」，下一步應該用有真值的長影片：ScanNet（VSTI 的來源）有真值相機與深度，可以直接算兩次的誤差。</div>`;
+  if (S.movi_gt) { const m = S.movi_gt;
+    h += `<h2>MOVi 對真值：哪一次比較準？（每個在動物體 × 每個學生幀，共 ${m.n} 筆）</h2><table><tr><th></th><th>物體位移方向和真值的 cos</th></tr>
+      <tr><td>只看 16 幀</td><td><b>${f2(m.cos_sparse)}</b></td></tr><tr><td>看全部 24 幀</td><td><b>${f2(m.cos_dense)}</b></td></tr>
+      <tr><td>稠密版比較準的比例</td><td>${pct(m.dense_better_frac)}</td></tr>
+      <tr><td>16 幀版：兩次差距大的一半</td><td>${f2(m.cos_sparse_high_gap)}</td></tr><tr><td>16 幀版：兩次差距小的一半</td><td>${f2(m.cos_sparse_low_gap)}</td></tr>
+      <tr><td>差距和 16 幀版正確度的 Spearman</td><td>${(m.spearman_gap_vs_sparse_cos >= 0 ? "+" : "") + f2(m.spearman_gap_vs_sparse_cos)}</td></tr></table>
+      <div class="meta" style="margin:6px 0 10px">稠密版只略好一點，而且兩次差距大的物體，16 幀版反而沒有比較不準（相關係數接近 0、方向還相反），所以在 MOVi 上「差距」不能當可靠度訊號。不過 MOVi 整支只有 24 幀，稠密版只比學生多 8 幀，這一項是很弱的測試；真正幀距差很多的是 R4D（學生每 6–13 幀一張）和 VSTI（每 50–220 幀一張），但它們沒有真值。</div>`; }
+  h += `<h2 style="margin-top:14px">${esc(v.name)}</h2>`;
+  if (!r) { $("#dnbody").innerHTML = h + `<div class="miss">這支影片沒有稠密幀結果。</div>`; return; }
+  h += `<div class="meta" style="margin-bottom:6px">原影片 ${r.n_frames} 幀；學生每 ${r.student_stride.toFixed(1)} 幀取一張，稠密版 ${r.n_dense} 幀（每 ${r.dense_stride.toFixed(1)} 幀）。尺度比 s = ${r.scale.toFixed(3)}。第 0 幀像素平均 ${pct(r.frac_visible)} 還看得到。差距中位數 ${pct(r.gap_med)}，差距 &gt; 5% 的像素 ${pct(r.frac_gap_gt5)}；在動像素 ${p_(r.gap_moving)}、靜止像素 ${p_(r.gap_static)}。</div>
+    <div class="meta" style="margin-bottom:6px">怎麼看圖：第一列是學生的幀（括號是原影片幀號）；第二、三列是兩次執行中，第 0 幀每個像素到第 t 幀的位移大小（同一色階）；第四列是兩次的位置差距，越亮差越多（色階 0–20% 深度），灰色 = 至少一次判為看不到、不比較。點圖放大。</div>
+    <img src="${r.fig}" class="cmpimg" style="width:100%;max-width:1100px;cursor:zoom-in;background:#fff;border-radius:4px" alt="dense vs sparse">`;
+  h += `<details class="rank"><summary>逐幀數值</summary><table><tr><th>學生幀</th><th>看得到</th><th>差距中位數</th><th>差距 90 百分位</th><th>&gt; 5%</th><th>在動像素</th><th>在動差距</th><th>在動方向 cos</th></tr>`;
+  for (const x of r.per_t) h += `<tr><td>${x.t}</td><td>${pct(x.frac_visible)}</td><td>${p_(x.gap_med)}</td><td>${p_(x.gap_p90)}</td><td>${pct(x.frac_gap_gt5)}</td><td>${pct(x.frac_moving)}</td><td>${p_(x.gap_moving)}</td><td>${f2(x.cos_moving)}</td></tr>`;
+  $("#dnbody").innerHTML = h + `</table></details>`;
 }
 function drawConsensus() {
   if (!CON) { $("#conbody").innerHTML = `<div class="miss">共識結果還沒產生。</div>`; return; }
