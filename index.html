@@ -75,6 +75,10 @@ a.itemlink{color:var(--acc)}
     <div class="meta">VSTI 和 R4D 沒有真值，上面的排名只能用「老師和自己比」的自我一致性；一個一致地錯的老師也會拿高分。這裡用五個和老師無關的古典方法再檢查一次（週報補充 4）。每個方法都在學生的 16 幀上、對每位老師的輸出跑。最後一顆按鈕是在 MOVi（有真值）上檢查這些方法本身可不可信（補充 5）。</div>
     <div class="bar" id="cbar"><span class="lab">方法</span></div>
     <div id="cbody"></div></div>
+  <div class="card" id="consensus"><h2>多老師共識：老師意見一致的地方比較可信嗎？</h2>
+    <div class="meta">想法：不用真值，看同一個像素各老師的判斷是否一致；一致的地方多學，分歧的地方少學（蒸餾權重）。這裡先在 MOVi（有真值）檢查「一致」是否真的代表「比較對」，再看 VSTI、R4D 上分歧落在哪裡。<br>
+    做法：每位老師的畫面裁切不同，只比所有老師都看得到的中央區域（長邊取 96 格）。L4P、OmniX、4RC、Track4World 的輸出畫在第 t 幀的像素上，每一對相鄰幀都投票；Any4D、MoSE3 畫在第 0 幀的像素上，只在第 0→1 幀和其他老師對得上，所以只投這一對。動態分數 &gt; 0.5 算「判動」。沒有 mask head 的老師（4RC、Any4D、Track4World、MoSE3）的動態分數由 3D 位移大小換算，和「各老師輸出定義」相同。</div>
+    <div id="conbody"></div></div>
   <div class="card" id="modal"><h2>依 4D 模態瀏覽：同一種訊號，五位老師並排</h2>
     <div class="meta">對應週報補充 3：模態（knowledge）是訊號的形式，老師（teacher）是產生它的模型。選一種模態，看這支影片上每位老師給出的版本；我們跑的五位老師沒有的模態會直接註明。</div>
     <div class="bar" id="mbar"><span class="lab">模態</span></div>
@@ -124,6 +128,7 @@ const ROWHELP = {rgb:"老師前處理後實際吃進去的 16 幀（第幾格 = 
 const D = await (await fetch("data.json")).json();
 const C = await fetch("classic.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const F = await fetch("features.json").then(r => r.ok ? r.json() : null).catch(() => null);
+const CON = await fetch("consensus.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const SE3 = await fetch("se3.json").then(r => r.ok ? r.json() : null).catch(() => null);
 let ck = "epi", mk = "depth";
 let vi = 0, row = "depth", teacher = null;
@@ -198,7 +203,7 @@ function draw() {
     for (const t of D.teachers) h += stripHTML(t, row, v.teachers[t]);
   }
   $("#strips").innerHTML = h;
-  drawClassic(); drawModal();
+  drawClassic(); drawModal(); drawConsensus();
   $("#cmp3d").innerHTML = v.compare3d ? `<img src="${v.compare3d}" alt="3D comparison" style="width:100%;cursor:zoom-in" class="cmpimg">` : `<div class="miss">這支影片還沒有對照圖</div>`;
   $("#cams").innerHTML = `<h2>相機軌跡（所有老師疊在一起）</h2>` + (v.cameras ? `<img src="${v.cameras}" alt="camera trajectories">` : `<div class="miss">沒有相機輸出</div>`)
     + `<details class="rank"><summary>相機排名（只有 MOVi 有真值）</summary>${rankTable("camera")}</details>`;
@@ -272,6 +277,44 @@ function validationHTML() {
   h += `</table><details class="rank"><summary>每一點的數值</summary><table><tr><th>方法</th><th>影片</th><th>老師</th><th>分數</th><th>真值相機誤差</th></tr>`;
   for (const m of ["epi", "reproj", "colmap"]) for (const [vid, t, x, y] of V_[m].points) h += `<tr><td>${esc(M_[m].name)}</td><td>${vid}</td><td>${t}</td><td>${fmt(x)}</td><td>${fmt(y)}</td></tr>`;
   return h + `</table></details>`;
+}
+function drawConsensus() {
+  if (!CON) { $("#conbody").innerHTML = `<div class="miss">共識結果還沒產生。</div>`; return; }
+  const v = D.videos[vi], r = CON.videos[v.name], S = CON.summary_movi, SV = CON.summary_vsti;
+  const f3 = x => x == null ? "—" : x.toFixed(3), f2 = x => x == null ? "—" : x.toFixed(2);
+  let h = "";
+  if (S) {
+    const e = S.err_by_agree, d = S.direction;
+    h += `<h2 style="margin-top:4px">MOVi 驗證（4 支影片，有真值）</h2>
+    <table><tr><th>第 1 幀以後（4 位老師投票）</th><th>像素被多數決判錯的比例</th></tr>
+      <tr><td>4 票一致</td><td><b>${pct(e["4"])}</b></td></tr>
+      <tr><td>3 比 1</td><td><b>${pct(e["3"])}</b></td></tr>
+      <tr><td>2 比 2（平手算「不動」）</td><td><b>${pct(e["2"])}</b></td></tr></table>
+    <div class="meta" style="margin:6px 0 12px">一致程度越高，判錯越少：老師意見一致的像素幾乎都是對的，錯誤集中在分歧的像素。這正是「依共識加權」需要的性質。但要注意：4 票一致的像素平均約佔 ${pct(Object.values(CON.videos).filter(x => x.err_by_agree).map(x => x.err_by_agree["4"].frac).reduce((a, b, _, A) => a + b / A.length, 0))}，大多是靜止背景，本來就好判；共識的用處在於指出剩下那些分歧像素。</div>
+    <table><tr><th>3D 運動方向（每個在動物體 × 每個幀對，共 ${d.n} 筆）</th><th>和真值方向的 cos（1 = 完全一致）</th></tr>
+      <tr><td>老師方向最一致的一半</td><td><b>${f2(d.cos_high_agree)}</b></td></tr>
+      <tr><td>老師方向最分歧的一半</td><td><b>${f2(d.cos_low_agree)}</b></td></tr>
+      <tr><td>一致度和正確度的 Spearman 相關</td><td><b>${(d.spearman_R_vs_cos >= 0 ? "+" : "") + f2(d.spearman_R_vs_cos)}</b></td></tr></table>
+    <div class="meta" style="margin:6px 0 12px">一致度 R = 各老師方向單位向量平均後的長度（1 = 全部指同一方向）。方向只比，不比大小（各老師尺度不同）。每筆至少要有 3 位老師在該物體上有輸出。</div>
+    <details class="rank"><summary>多數決本身是不是更好的老師？（不是）</summary><table><tr><th>老師</th><th>判動區域和真值的 IoU</th><th>方向 cos 平均</th></tr>`;
+    for (const t of [...D.teachers, "MoSE3"]) h += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td><td>${f3(S.dyn_iou[t])}</td><td>${f2(d.cos_teacher_mean[t])}</td></tr>`;
+    h += `<tr><td><b>多數決</b></td><td><b>${f3(S.dyn_iou.majority)}</b></td><td>共識方向 ${f2(d.cos_consensus_mean)}</td></tr></table>
+      <div class="meta">多數決的 IoU 比 L4P、OmniX 單獨用還低：有兩位老師判動太少，把票拉低了。所以共識適合當「哪裡可信」的權重，不適合直接拿多數決當新的老師。Any4D、MoSE3 只投第 0→1 幀，IoU 只算那一對。</div></details>`;
+  }
+  if (SV) {
+    h += `<details class="rank"><summary>VSTI 靜態場景：被判成在動的像素比例（理想 0）</summary><table><tr><th>老師</th><th>誤判率</th></tr>`;
+    for (const [t, x] of Object.entries(SV)) h += `<tr><td>${t === "majority" ? "<b>多數決</b>" : `<span class="dot" style="background:${COLORS[t]}"></span>${t}`}</td><td>${pct(x)}</td></tr>`;
+    h += `</table><div class="meta">VSTI 上 L4P、Track4World 大量判動，OmniX、4RC 幾乎不判動，所以第 1 幀以後常是 2 比 2，分歧度很高。平手算不動，所以多數決誤判率接近 0；但這也表示在 VSTI 上，共識給的訊號是「這些像素不可信」，而不是「這些像素是對的」。</div></details>`;
+  }
+  h += `<h2 style="margin-top:14px">${esc(v.name)}</h2>`;
+  if (!r) { $("#conbody").innerHTML = h + `<div class="miss">這支影片沒有共識結果。</div>`; return; }
+  h += `<div class="meta" style="margin-bottom:6px">比較區域 ${r.grid[0]}×${r.grid[1]} 格（原畫面 ${r.orig[0]}×${r.orig[1]} 中的 ${r.region[2].toFixed(0)}×${r.region[3].toFixed(0)}）。平均分歧度 ${f3(r.mean_disagreement)}（0 = 全體一致、1 = 對半分）。`;
+  if (r.dyn_iou) h += ` 本片多數決 IoU ${f3(r.dyn_iou.majority)}；判錯率：4 票一致 ${pct(r.err_by_agree["4"]?.err ?? 0)}、3 比 1 ${r.err_by_agree["3"] ? pct(r.err_by_agree["3"].err) : "—"}、2 比 2 ${r.err_by_agree["2"] ? pct(r.err_by_agree["2"].err) : "—"}。`;
+  h += `</div><div class="meta" style="margin-bottom:6px">怎麼看圖：第一列是畫面；第二列是判動票數比例（越亮越多老師說在動）；第三列是分歧度（越亮越分歧，也就是蒸餾時應該少學的地方）${r.dyn_iou ? "；第四列是真值的在動物體" : ""}。標題括號是那一對幀有幾位老師投票。點圖放大。</div>
+    <img src="${r.fig}" class="cmpimg" style="width:100%;max-width:1100px;cursor:zoom-in;background:#fff;border-radius:4px" alt="consensus">`;
+  const al = Object.entries(r.rgb_align_mae).filter(([t]) => t !== "OmniX").map(([t, x]) => `${t} ${f3(x)}`).join("、");
+  h += `<div class="meta" style="margin-top:6px">對齊檢查：各老師輸入畫面取到共同區域後，和 OmniX 的 RGB 平均絕對差（0–1）：${al}。數字小代表各老師的像素確實對到同一個位置（L4P 把整張畫面壓成 224×224，其他老師是放大後置中裁切；Track4World 會把尺寸調成 64 的倍數，所以在 DAVIS 上差距稍大，約 0.1）。</div>`;
+  $("#conbody").innerHTML = h;
 }
 CMETH.forEach(([k, l]) => { const b = document.createElement("button"); b.className = "t"; b.dataset.k = k; b.textContent = l; b.onclick = () => { ck = k; drawClassic(); }; $("#cbar").appendChild(b); });
 function drawClassic() {
