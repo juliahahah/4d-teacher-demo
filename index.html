@@ -133,6 +133,7 @@ const D = await (await fetch("data.json")).json();
 const C = await fetch("classic.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const F = await fetch("features.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const CON = await fetch("consensus.json").then(r => r.ok ? r.json() : null).catch(() => null);
+const SG = await fetch("scannet_gt.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const DN = await fetch("dense.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const SE3 = await fetch("se3.json").then(r => r.ok ? r.json() : null).catch(() => null);
 let ck = "epi", mk = "depth";
@@ -294,14 +295,29 @@ function drawDense() {
   <div class="meta" style="margin:0 0 10px"><b>結果：</b>學生幀距越大，兩次的差距越大（MOVi 幀距 1.5 → ${p_(S.movi?.gap_med)}；R4D 幀距 9 → ${p_(S.r4d?.gap_med)}；VSTI 幀距 136 → ${p_(S.vsti?.gap_med)}），差距超過 5% 的像素也從 ${p_(S.movi?.frac_gap_gt5)} 增加到 ${p_(S.vsti?.frac_gap_gt5)}。VSTI 上第 0 幀的像素平均只剩 ${p_(S.vsti?.frac_visible)} 還看得到：稀疏取樣最大的損失是「追蹤的點不見了」，而這點稠密版也一樣（看得到的比例幾乎相同）。</div>`;
   if (S.vsti) h += `<table><tr><th>哪一次比較準？VSTI 是靜態場景：看得到的點從第 0 幀起的位移全是誤差</th><th>位移中位數（佔深度）</th></tr>
       <tr><td>只看 16 幀</td><td><b>${p_(S.vsti.drift_sparse)}</b></td></tr><tr><td>看 61 幀</td><td><b>${p_(S.vsti.drift_dense)}</b></td></tr></table>
-    <div class="meta" style="margin:6px 0 10px">兩次一樣準（4 支影片中稠密版 1 支較好、3 支較差）。也就是說，對 MoSE3 而言，多給幀會讓答案<b>不同</b>，但目前沒有證據顯示會<b>更對</b>。要真的回答「稠密老師是否更可信」，下一步應該用有真值的長影片：ScanNet（VSTI 的來源）有真值相機與深度，可以直接算兩次的誤差。</div>`;
+    <div class="meta" style="margin:6px 0 10px">兩次一樣準（4 支影片中稠密版 1 支較好、3 支較差）。也就是說，對 MoSE3 而言，多給幀會讓答案<b>不同</b>，但目前沒有證據顯示會<b>更對</b>。這個指標只看「靜止點有沒有亂飄」；下方用 ScanNet 真值直接回答「哪一次比較對」。</div>`;
   if (S.movi_gt) { const m = S.movi_gt;
     h += `<h2>MOVi 對真值：哪一次比較準？（每個在動物體 × 每個學生幀，共 ${m.n} 筆）</h2><table><tr><th></th><th>物體位移方向和真值的 cos</th></tr>
       <tr><td>只看 16 幀</td><td><b>${f2(m.cos_sparse)}</b></td></tr><tr><td>看全部 24 幀</td><td><b>${f2(m.cos_dense)}</b></td></tr>
       <tr><td>稠密版比較準的比例</td><td>${pct(m.dense_better_frac)}</td></tr>
       <tr><td>16 幀版：兩次差距大的一半</td><td>${f2(m.cos_sparse_high_gap)}</td></tr><tr><td>16 幀版：兩次差距小的一半</td><td>${f2(m.cos_sparse_low_gap)}</td></tr>
       <tr><td>差距和 16 幀版正確度的 Spearman</td><td>${(m.spearman_gap_vs_sparse_cos >= 0 ? "+" : "") + f2(m.spearman_gap_vs_sparse_cos)}</td></tr></table>
-      <div class="meta" style="margin:6px 0 10px">稠密版只略好一點，而且兩次差距大的物體，16 幀版反而沒有比較不準（相關係數接近 0、方向還相反），所以在 MOVi 上「差距」不能當可靠度訊號。不過 MOVi 整支只有 24 幀，稠密版只比學生多 8 幀，這一項是很弱的測試；真正幀距差很多的是 R4D（學生每 6–13 幀一張）和 VSTI（每 50–220 幀一張），但它們沒有真值。</div>`; }
+      <div class="meta" style="margin:6px 0 10px">稠密版只略好一點，而且兩次差距大的物體，16 幀版反而沒有比較不準（相關係數接近 0、方向還相反），所以在 MOVi 上「差距」不能當可靠度訊號。不過 MOVi 整支只有 24 幀，稠密版只比學生多 8 幀，這一項是很弱的測試；真正幀距差很多的是 R4D（學生每 6–13 幀一張）和 VSTI（每 50–220 幀一張），R4D 沒有真值，VSTI 的真值見下方 ScanNet。</div>`; }
+  if (SG?.summary) { const a = SG.summary.sparse, b = SG.summary.dense, w = SG.summary.dense_better, n = SG.summary.n_scenes, gq = SG.summary.gap_vs_sparse_err;
+    const row = (lab, k, f, note) => `<tr><td>${lab}</td><td><b>${f(a[k])}</b></td><td><b>${f(b[k])}</b></td><td>${w[k]}／${n}</td><td class="meta">${note}</td></tr>`;
+    const P = x => pct(x), P2 = x => (x * 100).toFixed(2) + "%", F1 = x => x.toFixed(1), F2 = x => x.toFixed(2);
+    h += `<h2 style="margin-top:4px">ScanNet 真值驗證（VSTI 的 ${n} 個場景，用 ScanNet 原始資料的真值相機與深度）</h2>
+    <table><tr><th>指標（越小越好）</th><th>只看 16 幀</th><th>看 61 幀</th><th>稠密版較好的場景</th><th>算法</th></tr>
+    ${row("相機位置誤差（ATE ÷ 真值路徑長）", "cam_ate", P2, "16 個學生幀的相機中心，Sim(3) 對齊後")}
+    ${row("相鄰學生幀的相機旋轉誤差（度）", "cam_rot", F1, "")}
+    ${row("第 0 幀深度 AbsRel", "depth0_absrel", P, "中位數對齊尺度")}
+    ${row("追蹤點 3D 誤差（佔深度）", "track_err", P, "第 0 幀像素在第 t 幀相機中的位置；只算真值判為看得到、MoSE3 也判為看得到的點")}
+    ${row("追蹤點 2D 誤差（像素，640×480）", "track_px", F1, "同上，投影到畫面")}</table>
+    <div class="meta" style="margin:6px 0 4px">第 0 幀像素在之後的學生幀中，真值判為仍看得到的平均只有 ${pct(a.frac_gt_visible)}，和 MoSE3 自己的 visibility 判斷一致。</div>`;
+    if (gq) h += `<div class="meta" style="margin:0 0 10px"><b>「兩次差距」能不能指出 16 幀版錯在哪？</b>逐像素 Spearman（差距 vs 16 幀版的真值誤差）= ${(gq.spearman >= 0 ? "+" : "") + F2(gq.spearman)}；差距大的一半誤差 ${pct(gq.err_high_gap)}，差距小的一半 ${pct(gq.err_low_gap)}。</div>`;
+    const gs = Object.values(SG.scenes).map(x => x.gap_vs_sparse_err?.spearman).filter(x => x != null), gpos = gs.filter(x => x > 0).length;
+    h += `<div class="meta" style="margin:0 0 10px"><b>結論：</b>看 61 幀<b>只在相機軌跡上穩定變好</b>：相機位置誤差 ${n} 個場景都下降（平均 ${P2(a.cam_ate)} → ${P2(b.cam_ate)}，約少 ${Math.round((1 - b.cam_ate / a.cam_ate) * 100)}%），旋轉誤差 ${w.cam_rot}／${n} 個場景下降。深度和逐點追蹤則沒有一致的改善（各只有 ${w.depth0_absrel}／${n}、${w.track_err}／${n} 個場景較好）。兩次的差距對「16 幀版哪裡錯」有一點預測力（${gpos}／${gs.length} 個場景為正相關），但不強，單靠它挑可信像素還不夠。只有 ${n} 個場景，算是初步結果：${n}／${n} 的符號檢定單尾 p ≈ ${(0.5 ** n).toFixed(3)}。每個場景的幀數都和 VSTI 影片一致（逐幀比對畫面的平均差 &lt; 6／255）。</div>`;
+  }
   h += `<h2 style="margin-top:14px">${esc(v.name)}</h2>`;
   if (!r) { $("#dnbody").innerHTML = h + `<div class="miss">這支影片沒有稠密幀結果。</div>`; return; }
   h += `<div class="meta" style="margin-bottom:6px">原影片 ${r.n_frames} 幀；學生每 ${r.student_stride.toFixed(1)} 幀取一張，稠密版 ${r.n_dense} 幀（每 ${r.dense_stride.toFixed(1)} 幀）。尺度比 s = ${r.scale.toFixed(3)}。第 0 幀像素平均 ${pct(r.frac_visible)} 還看得到。差距中位數 ${pct(r.gap_med)}，差距 &gt; 5% 的像素 ${pct(r.frac_gap_gt5)}；在動像素 ${p_(r.gap_moving)}、靜止像素 ${p_(r.gap_static)}。</div>
