@@ -5,7 +5,12 @@
   "OmniX",
   "4RC",
   "Any4D",
-  "Track4World"
+  "Track4World",
+  "MoRe",
+  "GeoMotion",
+  "Flow4RT",
+  "TrackCraft3R",
+  "C4G"
  ],
  "videos": [
   {
@@ -362,6 +367,222 @@
        "rot_deg": 0.3209861032758855
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/movi_1453/MoRe/rgb.jpg",
+      "depth": "assets/movi_1453/MoRe/depth.jpg",
+      "dyn": "assets/movi_1453/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x518",
+      "seconds": 16.28994369506836,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.186 – 1.97",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.105",
+      "動態像素比例（分數>0.5）": "1.6%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.00780659756388649,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.19445296212051497,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.006806066114617934,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.3471051267178925
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/movi_1453/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/movi_1453/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 64.219482421875,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "15.7%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.41105544293985774,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/movi_1453/Flow4RT/rgb.jpg",
+      "depth": "assets/movi_1453/Flow4RT/depth.jpg",
+      "dyn": "assets/movi_1453/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_1453/Flow4RT/motion.jpg",
+      "motionxyz": "assets/movi_1453/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x518",
+      "seconds": 64.57649230957031,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.277 – 5.78",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.254",
+      "動態像素比例（分數>0.5）": "17.4%",
+      "|3D 運動| 中位數 / 99%": "0.00238 / 0.415"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.002879247672237025,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.41344099403922113,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9383188165297708,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.7909224423097897,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 78
+      },
+      "camera": {
+       "value": 0.0027838088498852533,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.03662313574635121
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/movi_1453/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/movi_1453/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_1453/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/movi_1453/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 427.9,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "63.0%",
+      "|3D 運動| 中位數 / 99%": "0.0236 / 0.721"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.10171650346381464,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.7361121832635813,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": -0.3739905972270772,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 63
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/movi_1453/C4G/rgb.jpg",
+      "depth": "assets/movi_1453/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/movi_1453/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 28.771019220352173,
+      "hw": "RTX 5090",
+      "psnr": 27.453507660081172,
+      "psnr_unaligned": 18.451091766357422,
+      "encoder_seconds": 0.82814621925354,
+      "align_seconds": 27.942873001098633,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "84.4 – 1.53e+03",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.07",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "18.5 → 27.5 dB",
+      "秒數拆分": "encoder 0.83 秒＋相機對齊 28 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.057360008737401526,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      },
+      "camera": {
+       "value": 0.008864846445048506,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 1.2919074204809815,
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "movi",
@@ -526,40 +747,52 @@
    "ranks": {
     "depth": {
      "4RC": 1,
-     "L4P": 2,
-     "OmniX": 3,
-     "Track4World": 4,
-     "Any4D": 5
+     "Flow4RT": 2,
+     "L4P": 3,
+     "OmniX": 4,
+     "Track4World": 5,
+     "MoRe": 6,
+     "Any4D": 7
     },
     "dyn": {
      "L4P": 1,
      "OmniX": 2,
-     "4RC": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "Flow4RT": 3,
+     "GeoMotion": 4,
+     "4RC": 5,
+     "Any4D": 6,
+     "MoRe": 7,
+     "Track4World": 8,
+     "TrackCraft3R": 9
     },
     "flow2d": {
      "Track4World": 1,
      "L4P": 2
     },
     "motion": {
-     "OmniX": 1,
-     "4RC": 2,
-     "Any4D": 3,
-     "Track4World": 4
+     "Flow4RT": 1,
+     "OmniX": 2,
+     "4RC": 3,
+     "Any4D": 4,
+     "TrackCraft3R": 5,
+     "Track4World": 6
     },
     "motionxyz": {
-     "Any4D": 1,
-     "4RC": 2,
-     "OmniX": 3,
-     "Track4World": 4
+     "Flow4RT": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "OmniX": 4,
+     "Track4World": 5,
+     "TrackCraft3R": 6
     },
     "camera": {
-     "4RC": 1,
-     "OmniX": 2,
-     "Any4D": 3,
-     "Track4World": 4,
-     "L4P": 5
+     "Flow4RT": 1,
+     "4RC": 2,
+     "OmniX": 3,
+     "MoRe": 4,
+     "Any4D": 5,
+     "Track4World": 6,
+     "L4P": 7
     },
     "speed": {
      "Any4D": 1,
@@ -925,6 +1158,222 @@
        "rot_deg": 0.095264894932661
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/movi_5674/MoRe/rgb.jpg",
+      "depth": "assets/movi_5674/MoRe/depth.jpg",
+      "dyn": "assets/movi_5674/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x518",
+      "seconds": 5.582788467407227,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.368 – 2.43",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0897",
+      "動態像素比例（分數>0.5）": "0.7%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.002336651293051254,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.04116899832667703,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.007597744483222236,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.20010691920257334
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/movi_5674/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/movi_5674/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 32.14814758300781,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "20.0%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.7876707774553776,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/movi_5674/Flow4RT/rgb.jpg",
+      "depth": "assets/movi_5674/Flow4RT/depth.jpg",
+      "dyn": "assets/movi_5674/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5674/Flow4RT/motion.jpg",
+      "motionxyz": "assets/movi_5674/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x518",
+      "seconds": 43.19054412841797,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.517 – 6.78",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.179",
+      "動態像素比例（分數>0.5）": "22.1%",
+      "|3D 運動| 中位數 / 99%": "0.00148 / 0.406"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.002612753813566303,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.6566233253201221,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9694958213246635,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.5349579851541625,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 60
+      },
+      "camera": {
+       "value": 0.004852087773395568,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.08835920001915801
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/movi_5674/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/movi_5674/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5674/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/movi_5674/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 464.4,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "76.2%",
+      "|3D 運動| 中位數 / 99%": "0.0226 / 0.479"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.24770298167695456,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.7737353249932202,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.3159051995171705,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 60
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/movi_5674/C4G/rgb.jpg",
+      "depth": "assets/movi_5674/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/movi_5674/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 28.99002504348755,
+      "hw": "RTX 5090",
+      "psnr": 26.262693403943903,
+      "psnr_unaligned": 25.57619857788086,
+      "encoder_seconds": 0.7884659767150879,
+      "align_seconds": 28.20155906677246,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "265 – 1.52e+03",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.07",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "25.6 → 26.3 dB",
+      "秒數拆分": "encoder 0.79 秒＋相機對齊 28 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.010529707831580888,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      },
+      "camera": {
+       "value": 0.015655101584960505,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.0638867295064163,
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "movi",
@@ -1073,17 +1522,23 @@
    "ranks": {
     "depth": {
      "4RC": 1,
-     "L4P": 2,
-     "OmniX": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "MoRe": 2,
+     "Flow4RT": 3,
+     "L4P": 4,
+     "OmniX": 5,
+     "Any4D": 6,
+     "Track4World": 7
     },
     "dyn": {
      "L4P": 1,
      "OmniX": 2,
-     "4RC": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "GeoMotion": 3,
+     "4RC": 4,
+     "Flow4RT": 5,
+     "Any4D": 6,
+     "TrackCraft3R": 7,
+     "Track4World": 8,
+     "MoRe": 9
     },
     "flow2d": {
      "L4P": 1,
@@ -1092,21 +1547,27 @@
     "motion": {
      "4RC": 1,
      "OmniX": 2,
-     "Any4D": 3,
-     "Track4World": 4
+     "Flow4RT": 3,
+     "Any4D": 4,
+     "TrackCraft3R": 5,
+     "Track4World": 6
     },
     "motionxyz": {
-     "Any4D": 1,
-     "4RC": 2,
-     "Track4World": 3,
-     "OmniX": 4
+     "Flow4RT": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "TrackCraft3R": 4,
+     "Track4World": 5,
+     "OmniX": 6
     },
     "camera": {
      "4RC": 1,
-     "OmniX": 2,
-     "Track4World": 3,
-     "L4P": 4,
-     "Any4D": 5
+     "Flow4RT": 2,
+     "OmniX": 3,
+     "MoRe": 4,
+     "Track4World": 5,
+     "L4P": 6,
+     "Any4D": 7
     },
     "speed": {
      "L4P": 1,
@@ -1472,6 +1933,222 @@
        "rot_deg": 0.30674568898496885
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/movi_5893/MoRe/rgb.jpg",
+      "depth": "assets/movi_5893/MoRe/depth.jpg",
+      "dyn": "assets/movi_5893/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x518",
+      "seconds": 1.1786274909973145,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.73 – 1.24",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0558",
+      "動態像素比例（分數>0.5）": "0.0%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.001169565957460395,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.004527844055885225,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.03463059216205721,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.2920457635423297
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/movi_5893/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/movi_5893/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 24.787004470825195,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "2.2%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.30980679698907965,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/movi_5893/Flow4RT/rgb.jpg",
+      "depth": "assets/movi_5893/Flow4RT/depth.jpg",
+      "dyn": "assets/movi_5893/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5893/Flow4RT/motion.jpg",
+      "motionxyz": "assets/movi_5893/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x518",
+      "seconds": 10.174819946289062,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.25 – 2.44",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.099",
+      "動態像素比例（分數>0.5）": "3.6%",
+      "|3D 運動| 中位數 / 99%": "0.0006 / 0.103"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.0006823882946645647,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.4168541480567578,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9820747059717989,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.642079090385597,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 70
+      },
+      "camera": {
+       "value": 0.00986134206080289,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.30320679854168175
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/movi_5893/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/movi_5893/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_5893/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/movi_5893/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 444.6,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "4.0%",
+      "|3D 運動| 中位數 / 99%": "0.00144 / 0.0335"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.05041281476944073,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.637705770789997,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": -0.3989885799118459,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 55
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/movi_5893/C4G/rgb.jpg",
+      "depth": "assets/movi_5893/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/movi_5893/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 29.12756037712097,
+      "hw": "RTX 5090",
+      "psnr": 28.52166843755838,
+      "psnr_unaligned": 25.618465423583984,
+      "encoder_seconds": 0.893843412399292,
+      "align_seconds": 28.23371696472168,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "590 – 1.35e+03",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.74",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "25.6 → 28.5 dB",
+      "秒數拆分": "encoder 0.89 秒＋相機對齊 28 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.003018559990663622,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      },
+      "camera": {
+       "value": 0.010588381293175462,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 1.3340079451309719,
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "movi",
@@ -1636,40 +2313,52 @@
    "ranks": {
     "depth": {
      "4RC": 1,
-     "L4P": 2,
-     "OmniX": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "Flow4RT": 2,
+     "L4P": 3,
+     "MoRe": 4,
+     "OmniX": 5,
+     "Any4D": 6,
+     "Track4World": 7
     },
     "dyn": {
      "L4P": 1,
-     "OmniX": 2,
-     "Any4D": 3,
-     "Track4World": 4,
-     "4RC": 5
+     "Flow4RT": 2,
+     "OmniX": 3,
+     "GeoMotion": 4,
+     "Any4D": 5,
+     "TrackCraft3R": 6,
+     "Track4World": 7,
+     "4RC": 8,
+     "MoRe": 9
     },
     "flow2d": {
      "L4P": 1,
      "Track4World": 2
     },
     "motion": {
-     "OmniX": 1,
-     "Any4D": 2,
-     "4RC": 3,
-     "Track4World": 4
+     "Flow4RT": 1,
+     "OmniX": 2,
+     "Any4D": 3,
+     "4RC": 4,
+     "Track4World": 5,
+     "TrackCraft3R": 6
     },
     "motionxyz": {
      "4RC": 1,
-     "Track4World": 2,
-     "Any4D": 3,
-     "OmniX": 4
+     "Flow4RT": 2,
+     "Track4World": 3,
+     "Any4D": 4,
+     "OmniX": 5,
+     "TrackCraft3R": 6
     },
     "camera": {
      "4RC": 1,
-     "OmniX": 2,
-     "L4P": 3,
-     "Track4World": 4,
-     "Any4D": 5
+     "Flow4RT": 2,
+     "OmniX": 3,
+     "L4P": 4,
+     "Track4World": 5,
+     "MoRe": 6,
+     "Any4D": 7
     },
     "speed": {
      "L4P": 1,
@@ -2035,6 +2724,222 @@
        "rot_deg": 0.053032981075128126
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/movi_646/MoRe/rgb.jpg",
+      "depth": "assets/movi_646/MoRe/depth.jpg",
+      "dyn": "assets/movi_646/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x518",
+      "seconds": 3.9774115085601807,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.412 – 2.46",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0988",
+      "動態像素比例（分數>0.5）": "3.1%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.002039697170832384,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.37442058510689824,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "camera": {
+       "value": 0.0058205848763957955,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.11251161437593502
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/movi_646/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/movi_646/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 57.85818099975586,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "13.7%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.5419473587995043,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/movi_646/Flow4RT/rgb.jpg",
+      "depth": "assets/movi_646/Flow4RT/depth.jpg",
+      "dyn": "assets/movi_646/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_646/Flow4RT/motion.jpg",
+      "motionxyz": "assets/movi_646/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x518",
+      "seconds": 8.678122520446777,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.672 – 6.11",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.204",
+      "動態像素比例（分數>0.5）": "10.9%",
+      "|3D 運動| 中位數 / 99%": "0.000861 / 0.582"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.0015129211159405943,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.5286725618476947,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.9774308392617571,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.9135391508211604,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 47
+      },
+      "camera": {
+       "value": 0.002385548051077007,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 0.022761926663383378
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/movi_646/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/movi_646/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/movi_646/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/movi_646/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 227.8,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "45.3%",
+      "|3D 運動| 中位數 / 99%": "0.0151 / 0.51"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.0782198256329171,
+       "metric": "與真值移動物體的 IoU",
+       "better": "high"
+      },
+      "motion": {
+       "value": 0.7274218435559553,
+       "metric": "分辨動／靜像素的 AUROC",
+       "better": "high"
+      },
+      "motionxyz": {
+       "value": 0.3888223631005727,
+       "metric": "與真值位移方向的 cos",
+       "better": "high",
+       "n": 32
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/movi_646/C4G/rgb.jpg",
+      "depth": "assets/movi_646/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/movi_646/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 28.88156819343567,
+      "hw": "RTX 5090",
+      "psnr": 26.12432457654057,
+      "psnr_unaligned": 24.264503479003906,
+      "encoder_seconds": 0.7677738666534424,
+      "align_seconds": 28.113794326782227,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "232 – 1.49e+03",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.04",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "24.3 → 26.1 dB",
+      "秒數拆分": "encoder 0.77 秒＋相機對齊 28 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.025067302006576905,
+       "metric": "跨幀一致性誤差（只算真值靜止像素）",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      },
+      "camera": {
+       "value": 0.013031338314894798,
+       "metric": "對齊後軌跡誤差 ATE／路徑長",
+       "better": "low",
+       "rot_deg": 1.190146117681345,
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "movi",
@@ -2223,17 +3128,23 @@
    "ranks": {
     "depth": {
      "4RC": 1,
-     "L4P": 2,
-     "OmniX": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "Flow4RT": 2,
+     "MoRe": 3,
+     "L4P": 4,
+     "OmniX": 5,
+     "Any4D": 6,
+     "Track4World": 7
     },
     "dyn": {
      "L4P": 1,
      "OmniX": 2,
      "4RC": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "GeoMotion": 4,
+     "Flow4RT": 5,
+     "Any4D": 6,
+     "MoRe": 7,
+     "Track4World": 8,
+     "TrackCraft3R": 9
     },
     "flow2d": {
      "Track4World": 1,
@@ -2241,22 +3152,28 @@
     },
     "motion": {
      "OmniX": 1,
-     "4RC": 2,
-     "Any4D": 3,
-     "Track4World": 4
+     "Flow4RT": 2,
+     "4RC": 3,
+     "Any4D": 4,
+     "Track4World": 5,
+     "TrackCraft3R": 6
     },
     "motionxyz": {
-     "4RC": 1,
-     "Track4World": 2,
-     "OmniX": 3,
-     "Any4D": 4
-    },
-    "camera": {
-     "OmniX": 1,
+     "Flow4RT": 1,
      "4RC": 2,
      "Track4World": 3,
-     "L4P": 4,
-     "Any4D": 5
+     "OmniX": 4,
+     "Any4D": 5,
+     "TrackCraft3R": 6
+    },
+    "camera": {
+     "Flow4RT": 1,
+     "OmniX": 2,
+     "4RC": 3,
+     "MoRe": 4,
+     "Track4World": 5,
+     "L4P": 6,
+     "Any4D": 7
     },
     "speed": {
      "L4P": 1,
@@ -2523,6 +3440,159 @@
        "baseline": 0.11659841239452362
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/MoRe/rgb.jpg",
+      "depth": "assets/r4d_davis_camel/MoRe/depth.jpg",
+      "dyn": "assets/r4d_davis_camel/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x294",
+      "seconds": 1.3911850452423096,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.743 – 1.63",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0257",
+      "動態像素比例（分數>0.5）": "14.4%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.0059186141020951405,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/r4d_davis_camel/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 28.49009132385254,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "12.7%"
+     },
+     "metrics": {}
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/Flow4RT/rgb.jpg",
+      "depth": "assets/r4d_davis_camel/Flow4RT/depth.jpg",
+      "dyn": "assets/r4d_davis_camel/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_camel/Flow4RT/motion.jpg",
+      "motionxyz": "assets/r4d_davis_camel/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x280",
+      "seconds": 3.3161814212799072,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "1.05 – 4.78",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0498",
+      "動態像素比例（分數>0.5）": "30.0%",
+      "|3D 運動| 中位數 / 99%": "0.0118 / 0.313"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.011006497171434947,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/r4d_davis_camel/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_camel/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/r4d_davis_camel/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 478,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "18.5%",
+      "|3D 運動| 中位數 / 99%": "0.0684 / 1.58"
+     },
+     "metrics": {}
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_camel/C4G/rgb.jpg",
+      "depth": "assets/r4d_davis_camel/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/r4d_davis_camel/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 62.62436270713806,
+      "hw": "RTX 5090",
+      "psnr": 20.912254709122188,
+      "psnr_unaligned": 10.977293014526367,
+      "encoder_seconds": 0.8465383052825928,
+      "align_seconds": 61.77782440185547,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "107 – 203",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.981",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "11.0 → 20.9 dB",
+      "秒數拆分": "encoder 0.85 秒＋相機對齊 62 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.044089971243271256,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "r4d",
@@ -2670,10 +3740,12 @@
    "ranks": {
     "depth": {
      "Track4World": 1,
-     "L4P": 2,
-     "Any4D": 3,
-     "4RC": 4,
-     "OmniX": 5
+     "MoRe": 2,
+     "L4P": 3,
+     "Any4D": 4,
+     "4RC": 5,
+     "OmniX": 6,
+     "Flow4RT": 7
     },
     "flow2d": {
      "L4P": 1,
@@ -2944,6 +4016,159 @@
        "baseline": 0.08355582505464554
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/MoRe/rgb.jpg",
+      "depth": "assets/r4d_davis_dog-control/MoRe/depth.jpg",
+      "dyn": "assets/r4d_davis_dog-control/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x294",
+      "seconds": 4.291847229003906,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.472 – 1.88",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.045",
+      "動態像素比例（分數>0.5）": "17.4%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.006653997438041839,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/r4d_davis_dog-control/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 58.186527252197266,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "18.7%"
+     },
+     "metrics": {}
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/Flow4RT/rgb.jpg",
+      "depth": "assets/r4d_davis_dog-control/Flow4RT/depth.jpg",
+      "dyn": "assets/r4d_davis_dog-control/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_dog-control/Flow4RT/motion.jpg",
+      "motionxyz": "assets/r4d_davis_dog-control/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x280",
+      "seconds": 7.605912208557129,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.747 – 5.38",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0491",
+      "動態像素比例（分數>0.5）": "16.4%",
+      "|3D 運動| 中位數 / 99%": "0.00479 / 0.556"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.013407122482536098,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/r4d_davis_dog-control/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_dog-control/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/r4d_davis_dog-control/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 189.2,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "33.3%",
+      "|3D 運動| 中位數 / 99%": "0.0379 / 1.6"
+     },
+     "metrics": {}
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_dog-control/C4G/rgb.jpg",
+      "depth": "assets/r4d_davis_dog-control/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/r4d_davis_dog-control/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 38.11961269378662,
+      "hw": "RTX 5090",
+      "psnr": 22.283689703221985,
+      "psnr_unaligned": 15.194926261901855,
+      "encoder_seconds": 0.8485937118530273,
+      "align_seconds": 37.271018981933594,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "239 – 717",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.1",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "15.2 → 22.3 dB",
+      "秒數拆分": "encoder 0.85 秒＋相機對齊 37 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.03736932853968238,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "r4d",
@@ -3046,10 +4271,12 @@
    "ranks": {
     "depth": {
      "Track4World": 1,
-     "4RC": 2,
-     "L4P": 3,
-     "OmniX": 4,
-     "Any4D": 5
+     "MoRe": 2,
+     "4RC": 3,
+     "L4P": 4,
+     "OmniX": 5,
+     "Any4D": 6,
+     "Flow4RT": 7
     },
     "flow2d": {
      "L4P": 1,
@@ -3320,6 +4547,159 @@
        "baseline": 0.05898628011345863
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/MoRe/rgb.jpg",
+      "depth": "assets/r4d_davis_skate-park/MoRe/depth.jpg",
+      "dyn": "assets/r4d_davis_skate-park/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x294",
+      "seconds": 4.061373710632324,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.327 – 1.5",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0242",
+      "動態像素比例（分數>0.5）": "1.9%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.004412829734881233,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/r4d_davis_skate-park/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 50.08562469482422,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "0.9%"
+     },
+     "metrics": {}
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/Flow4RT/rgb.jpg",
+      "depth": "assets/r4d_davis_skate-park/Flow4RT/depth.jpg",
+      "dyn": "assets/r4d_davis_skate-park/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_skate-park/Flow4RT/motion.jpg",
+      "motionxyz": "assets/r4d_davis_skate-park/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x280",
+      "seconds": 3.6688406467437744,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.76 – 14",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.0807",
+      "動態像素比例（分數>0.5）": "22.9%",
+      "|3D 運動| 中位數 / 99%": "0.00484 / 0.785"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.007290807139385882,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/r4d_davis_skate-park/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_davis_skate-park/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/r4d_davis_skate-park/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 191.8,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "58.5%",
+      "|3D 運動| 中位數 / 99%": "0.0975 / 2.48"
+     },
+     "metrics": {}
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/r4d_davis_skate-park/C4G/rgb.jpg",
+      "depth": "assets/r4d_davis_skate-park/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/r4d_davis_skate-park/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 61.92635917663574,
+      "hw": "RTX 5090",
+      "psnr": 23.36281661962657,
+      "psnr_unaligned": 10.605052947998047,
+      "encoder_seconds": 0.8883304595947266,
+      "align_seconds": 61.038028717041016,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "138 – 478",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.04",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "10.6 → 23.4 dB",
+      "秒數拆分": "encoder 0.89 秒＋相機對齊 61 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.019780760531073117,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "r4d",
@@ -3436,11 +4816,13 @@
    "cameras": "assets/r4d_davis_skate-park/cameras.png",
    "ranks": {
     "depth": {
-     "L4P": 1,
-     "4RC": 2,
-     "Any4D": 3,
-     "OmniX": 4,
-     "Track4World": 5
+     "MoRe": 1,
+     "L4P": 2,
+     "4RC": 3,
+     "Flow4RT": 4,
+     "Any4D": 5,
+     "OmniX": 6,
+     "Track4World": 7
     },
     "flow2d": {
      "L4P": 1,
@@ -3711,6 +5093,159 @@
        "baseline": 0.09612473100423813
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/MoRe/rgb.jpg",
+      "depth": "assets/r4d_waymo_10289507/MoRe/depth.jpg",
+      "dyn": "assets/r4d_waymo_10289507/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x294",
+      "seconds": 0.7713472843170166,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.198 – 1.44",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.43",
+      "動態像素比例（分數>0.5）": "11.2%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.07418485748115676,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/r4d_waymo_10289507/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 141.05618286132812,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "8.4%"
+     },
+     "metrics": {}
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/Flow4RT/rgb.jpg",
+      "depth": "assets/r4d_waymo_10289507/Flow4RT/depth.jpg",
+      "dyn": "assets/r4d_waymo_10289507/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_10289507/Flow4RT/motion.jpg",
+      "motionxyz": "assets/r4d_waymo_10289507/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x280",
+      "seconds": 3.9800760746002197,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.339 – 13.5",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "3.77",
+      "動態像素比例（分數>0.5）": "71.0%",
+      "|3D 運動| 中位數 / 99%": "0.0406 / 1.91"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.0484060220798916,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/r4d_waymo_10289507/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_10289507/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/r4d_waymo_10289507/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 167.6,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "81.2%",
+      "|3D 運動| 中位數 / 99%": "0.761 / 50.3"
+     },
+     "metrics": {}
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_10289507/C4G/rgb.jpg",
+      "depth": "assets/r4d_waymo_10289507/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/r4d_waymo_10289507/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 28.77259111404419,
+      "hw": "RTX 5090",
+      "psnr": 23.680992899572605,
+      "psnr_unaligned": 19.69706153869629,
+      "encoder_seconds": 0.9012646675109863,
+      "align_seconds": 27.871326446533203,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "36 – 592",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.4",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "19.7 → 23.7 dB",
+      "秒數拆分": "encoder 0.90 秒＋相機對齊 28 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.06254846011768166,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "r4d",
@@ -3802,11 +5337,13 @@
    "cameras": "assets/r4d_waymo_10289507/cameras.png",
    "ranks": {
     "depth": {
-     "Any4D": 1,
-     "L4P": 2,
-     "4RC": 3,
-     "Track4World": 4,
-     "OmniX": 5
+     "Flow4RT": 1,
+     "Any4D": 2,
+     "L4P": 3,
+     "MoRe": 4,
+     "4RC": 5,
+     "Track4World": 6,
+     "OmniX": 7
     },
     "flow2d": {
      "Track4World": 1,
@@ -4077,6 +5614,159 @@
        "baseline": 0.051457591354846954
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/MoRe/rgb.jpg",
+      "depth": "assets/r4d_waymo_11053382/MoRe/depth.jpg",
+      "dyn": "assets/r4d_waymo_11053382/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x294",
+      "seconds": 3.699800491333008,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.346 – 1.59",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.07",
+      "動態像素比例（分數>0.5）": "2.0%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.031976900535458076,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/r4d_waymo_11053382/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 46.6851806640625,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "6.9%"
+     },
+     "metrics": {}
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/Flow4RT/rgb.jpg",
+      "depth": "assets/r4d_waymo_11053382/Flow4RT/depth.jpg",
+      "dyn": "assets/r4d_waymo_11053382/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11053382/Flow4RT/motion.jpg",
+      "motionxyz": "assets/r4d_waymo_11053382/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x280",
+      "seconds": 8.645546913146973,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.551 – 10.4",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "2.22",
+      "動態像素比例（分數>0.5）": "35.3%",
+      "|3D 運動| 中位數 / 99%": "0.0199 / 0.628"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.02258939279145303,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/r4d_waymo_11053382/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11053382/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/r4d_waymo_11053382/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 163.1,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "33.5%",
+      "|3D 運動| 中位數 / 99%": "0.328 / 13"
+     },
+     "metrics": {}
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11053382/C4G/rgb.jpg",
+      "depth": "assets/r4d_waymo_11053382/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/r4d_waymo_11053382/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 28.600833654403687,
+      "hw": "RTX 5090",
+      "psnr": 28.87774712100719,
+      "psnr_unaligned": 26.305286407470703,
+      "encoder_seconds": 0.828439474105835,
+      "align_seconds": 27.77239418029785,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "30.8 – 462",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.02",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "26.3 → 28.9 dB",
+      "秒數拆分": "encoder 0.83 秒＋相機對齊 28 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.0267117859877986,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "r4d",
@@ -4170,9 +5860,11 @@
     "depth": {
      "4RC": 1,
      "L4P": 2,
-     "OmniX": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "Flow4RT": 3,
+     "OmniX": 4,
+     "Any4D": 5,
+     "MoRe": 6,
+     "Track4World": 7
     },
     "flow2d": {
      "L4P": 1,
@@ -4443,6 +6135,159 @@
        "baseline": 0.021330691874027252
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/MoRe/rgb.jpg",
+      "depth": "assets/r4d_waymo_11356601/MoRe/depth.jpg",
+      "dyn": "assets/r4d_waymo_11356601/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x294",
+      "seconds": 0.8458218574523926,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.469 – 2.18",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "1.65",
+      "動態像素比例（分數>0.5）": "4.0%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.03901987490940548,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/r4d_waymo_11356601/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 43.86711502075195,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "3.6%"
+     },
+     "metrics": {}
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/Flow4RT/rgb.jpg",
+      "depth": "assets/r4d_waymo_11356601/Flow4RT/depth.jpg",
+      "dyn": "assets/r4d_waymo_11356601/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11356601/Flow4RT/motion.jpg",
+      "motionxyz": "assets/r4d_waymo_11356601/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x280",
+      "seconds": 2.977254867553711,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.503 – 10.5",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "2.15",
+      "動態像素比例（分數>0.5）": "17.7%",
+      "|3D 運動| 中位數 / 99%": "0.00662 / 0.464"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.04312964685563829,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/r4d_waymo_11356601/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/r4d_waymo_11356601/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/r4d_waymo_11356601/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 195.3,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "13.3%",
+      "|3D 運動| 中位數 / 99%": "0.242 / 12.8"
+     },
+     "metrics": {}
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/r4d_waymo_11356601/C4G/rgb.jpg",
+      "depth": "assets/r4d_waymo_11356601/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/r4d_waymo_11356601/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 28.99052858352661,
+      "hw": "RTX 5090",
+      "psnr": 31.59246282766652,
+      "psnr_unaligned": 30.228853225708008,
+      "encoder_seconds": 0.8185009956359863,
+      "align_seconds": 28.172027587890625,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "36.7 – 520",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "0.994",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "30.2 → 31.6 dB",
+      "秒數拆分": "encoder 0.82 秒＋相機對齊 28 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.025929412817132222,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "r4d",
@@ -4520,9 +6365,11 @@
     "depth": {
      "L4P": 1,
      "4RC": 2,
-     "OmniX": 3,
-     "Any4D": 4,
-     "Track4World": 5
+     "MoRe": 3,
+     "OmniX": 4,
+     "Any4D": 5,
+     "Flow4RT": 6,
+     "Track4World": 7
     },
     "flow2d": {
      "L4P": 1,
@@ -4838,6 +6685,191 @@
        "better": "low"
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/MoRe/rgb.jpg",
+      "depth": "assets/vsti_scene0207_02/MoRe/depth.jpg",
+      "dyn": "assets/vsti_scene0207_02/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x392",
+      "seconds": 1.1190028190612793,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.398 – 1.27",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "4.94",
+      "動態像素比例（分數>0.5）": "0.0%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.09206063340567139,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.0,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/vsti_scene0207_02/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 34.39899444580078,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "8.8%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.08818792765462649,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/Flow4RT/rgb.jpg",
+      "depth": "assets/vsti_scene0207_02/Flow4RT/depth.jpg",
+      "dyn": "assets/vsti_scene0207_02/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0207_02/Flow4RT/motion.jpg",
+      "motionxyz": "assets/vsti_scene0207_02/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x378",
+      "seconds": 8.062145233154297,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.588 – 2.5",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "8.77",
+      "動態像素比例（分數>0.5）": "49.1%",
+      "|3D 運動| 中位數 / 99%": "0.0208 / 0.119"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.11119009774308405,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.4910701517844375,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.015794051811099052,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/vsti_scene0207_02/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0207_02/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/vsti_scene0207_02/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 192.3,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "69.0%",
+      "|3D 運動| 中位數 / 99%": "0.0385 / 0.375"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.689727783203125,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.02055908925831318,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0207_02/C4G/rgb.jpg",
+      "depth": "assets/vsti_scene0207_02/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/vsti_scene0207_02/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 127.58584642410278,
+      "hw": "RTX 5090",
+      "psnr": 14.516782191262859,
+      "psnr_unaligned": 11.421768188476562,
+      "encoder_seconds": 0.894951343536377,
+      "align_seconds": 126.6908950805664,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "6.97 – 232",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "18.6",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "11.4 → 14.5 dB",
+      "秒數拆分": "encoder 0.89 秒＋相機對齊 127 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 1.7488597641648058,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "vsti",
@@ -4848,18 +6880,24 @@
    "cameras": "assets/vsti_scene0207_02/cameras.png",
    "ranks": {
     "depth": {
-     "4RC": 1,
-     "OmniX": 2,
-     "Any4D": 3,
-     "L4P": 4,
-     "Track4World": 5
+     "MoRe": 1,
+     "Flow4RT": 2,
+     "4RC": 3,
+     "OmniX": 4,
+     "Any4D": 5,
+     "L4P": 6,
+     "Track4World": 7
     },
     "dyn": {
-     "4RC": 1,
-     "Any4D": 2,
-     "OmniX": 3,
-     "L4P": 4,
-     "Track4World": 5
+     "MoRe": 1,
+     "4RC": 2,
+     "Any4D": 3,
+     "OmniX": 4,
+     "GeoMotion": 5,
+     "L4P": 6,
+     "Flow4RT": 7,
+     "TrackCraft3R": 8,
+     "Track4World": 9
     },
     "flow2d": {
      "Track4World": 1,
@@ -4869,7 +6907,9 @@
      "OmniX": 1,
      "Any4D": 2,
      "4RC": 3,
-     "Track4World": 4
+     "Flow4RT": 4,
+     "TrackCraft3R": 5,
+     "Track4World": 6
     },
     "speed": {
      "L4P": 1,
@@ -5181,6 +7221,191 @@
        "better": "low"
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/MoRe/rgb.jpg",
+      "depth": "assets/vsti_scene0307_01/MoRe/depth.jpg",
+      "dyn": "assets/vsti_scene0307_01/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x392",
+      "seconds": 4.056658744812012,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.458 – 1.44",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "7.09",
+      "動態像素比例（分數>0.5）": "0.0%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.1147146669298043,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.0,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/vsti_scene0307_01/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 27.68193817138672,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "4.5%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.044830130737466646,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/Flow4RT/rgb.jpg",
+      "depth": "assets/vsti_scene0307_01/Flow4RT/depth.jpg",
+      "dyn": "assets/vsti_scene0307_01/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0307_01/Flow4RT/motion.jpg",
+      "motionxyz": "assets/vsti_scene0307_01/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x378",
+      "seconds": 3.1961326599121094,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.68 – 3.01",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "14",
+      "動態像素比例（分數>0.5）": "27.2%",
+      "|3D 運動| 中位數 / 99%": "0.0123 / 0.0834"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.04228511310370327,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.2724047389225961,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.009064811281859875,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/vsti_scene0307_01/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0307_01/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/vsti_scene0307_01/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 164.8,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "73.9%",
+      "|3D 運動| 中位數 / 99%": "0.0451 / 0.925"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.7389172676282051,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.02299126610159874,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0307_01/C4G/rgb.jpg",
+      "depth": "assets/vsti_scene0307_01/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/vsti_scene0307_01/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 52.96630263328552,
+      "hw": "RTX 5090",
+      "psnr": 16.635946042811515,
+      "psnr_unaligned": 14.334440231323242,
+      "encoder_seconds": 0.8456895351409912,
+      "align_seconds": 52.12061309814453,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "36.1 – 221",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "10.9",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "14.3 → 16.6 dB",
+      "秒數拆分": "encoder 0.85 秒＋相機對齊 52 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.2906715854838235,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "vsti",
@@ -5191,18 +7416,24 @@
    "cameras": "assets/vsti_scene0307_01/cameras.png",
    "ranks": {
     "depth": {
-     "Track4World": 1,
-     "4RC": 2,
-     "Any4D": 3,
-     "OmniX": 4,
-     "L4P": 5
+     "Flow4RT": 1,
+     "Track4World": 2,
+     "4RC": 3,
+     "Any4D": 4,
+     "MoRe": 5,
+     "OmniX": 6,
+     "L4P": 7
     },
     "dyn": {
-     "Any4D": 1,
-     "4RC": 2,
-     "OmniX": 3,
-     "L4P": 4,
-     "Track4World": 5
+     "MoRe": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "OmniX": 4,
+     "GeoMotion": 5,
+     "Flow4RT": 6,
+     "TrackCraft3R": 7,
+     "L4P": 8,
+     "Track4World": 9
     },
     "flow2d": {
      "L4P": 1,
@@ -5212,7 +7443,9 @@
      "OmniX": 1,
      "Any4D": 2,
      "4RC": 3,
-     "Track4World": 4
+     "Flow4RT": 4,
+     "TrackCraft3R": 5,
+     "Track4World": 6
     },
     "speed": {
      "L4P": 1,
@@ -5524,6 +7757,191 @@
        "better": "low"
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/MoRe/rgb.jpg",
+      "depth": "assets/vsti_scene0329_00/MoRe/depth.jpg",
+      "dyn": "assets/vsti_scene0329_00/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x392",
+      "seconds": 0.7757296562194824,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.384 – 1.51",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "4.96",
+      "動態像素比例（分數>0.5）": "0.0%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.1227084010951024,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.0,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/vsti_scene0329_00/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 50.90790557861328,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "23.0%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.22971738457983631,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/Flow4RT/rgb.jpg",
+      "depth": "assets/vsti_scene0329_00/Flow4RT/depth.jpg",
+      "dyn": "assets/vsti_scene0329_00/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0329_00/Flow4RT/motion.jpg",
+      "motionxyz": "assets/vsti_scene0329_00/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x378",
+      "seconds": 2.6124508380889893,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.604 – 3.05",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "9.13",
+      "動態像素比例（分數>0.5）": "15.8%",
+      "|3D 運動| 中位數 / 99%": "0.00813 / 0.0807"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.14229661013520395,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.1577767180445752,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.006801655516028404,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/vsti_scene0329_00/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0329_00/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/vsti_scene0329_00/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 175.8,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "85.1%",
+      "|3D 運動| 中位數 / 99%": "0.0468 / 0.189"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.8511502779447115,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.029025044292211533,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0329_00/C4G/rgb.jpg",
+      "depth": "assets/vsti_scene0329_00/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/vsti_scene0329_00/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 97.65031337738037,
+      "hw": "RTX 5090",
+      "psnr": 14.165021344251588,
+      "psnr_unaligned": 11.099029541015625,
+      "encoder_seconds": 0.8503713607788086,
+      "align_seconds": 96.79994201660156,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "28.5 – 204",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "13.3",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "11.1 → 14.2 dB",
+      "秒數拆分": "encoder 0.85 秒＋相機對齊 97 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.5723848651116741,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "vsti",
@@ -5535,17 +7953,23 @@
    "ranks": {
     "depth": {
      "Track4World": 1,
-     "Any4D": 2,
-     "4RC": 3,
-     "L4P": 4,
-     "OmniX": 5
+     "MoRe": 2,
+     "Any4D": 3,
+     "Flow4RT": 4,
+     "4RC": 5,
+     "L4P": 6,
+     "OmniX": 7
     },
     "dyn": {
-     "Any4D": 1,
-     "4RC": 2,
-     "OmniX": 3,
-     "L4P": 4,
-     "Track4World": 5
+     "MoRe": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "OmniX": 4,
+     "Flow4RT": 5,
+     "GeoMotion": 6,
+     "L4P": 7,
+     "TrackCraft3R": 8,
+     "Track4World": 9
     },
     "flow2d": {
      "Track4World": 1,
@@ -5555,7 +7979,9 @@
      "OmniX": 1,
      "Any4D": 2,
      "4RC": 3,
-     "Track4World": 4
+     "Flow4RT": 4,
+     "TrackCraft3R": 5,
+     "Track4World": 6
     },
     "speed": {
      "L4P": 1,
@@ -5867,6 +8293,191 @@
        "better": "low"
       }
      }
+    },
+    "MoRe": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/MoRe/rgb.jpg",
+      "depth": "assets/vsti_scene0559_02/MoRe/depth.jpg",
+      "dyn": "assets/vsti_scene0559_02/MoRe/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "MoRe",
+      "res": "518x392",
+      "seconds": 1.1590416431427002,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（MoRe 給深度、相機、點雲和動態分割）",
+      "dyn_def": "motion head 輸出（sigmoid）",
+      "notes": "omniworld_full 設定（全序列 attention，不是串流版）；長邊 518；秒數在 RTX 5090 量，含第一支的 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.263 – 1.38",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "3.04",
+      "動態像素比例（分數>0.5）": "0.0%"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.09057767769886897,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.0,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "GeoMotion": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/GeoMotion/rgb.jpg",
+      "depth": "此老師沒有 depth 輸出",
+      "dyn": "assets/vsti_scene0559_02/GeoMotion/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出"
+     },
+     "meta": {
+      "teacher": "GeoMotion",
+      "res": "518x518",
+      "seconds": 41.57386016845703,
+      "hw": "RTX 5090",
+      "motion_def": "沒有 3D 運動輸出（GeoMotion 只輸出動態 mask）",
+      "dyn_def": "motion segmentation 機率（Pi3 幾何特徵＋RAFT 光流）；沒用 SAM2 細修",
+      "notes": "輸入縮成 518×518；秒數含 RAFT 光流；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "15.4%"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.1542612662303782,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      }
+     }
+    },
+    "Flow4RT": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/Flow4RT/rgb.jpg",
+      "depth": "assets/vsti_scene0559_02/Flow4RT/depth.jpg",
+      "dyn": "assets/vsti_scene0559_02/Flow4RT/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0559_02/Flow4RT/motion.jpg",
+      "motionxyz": "assets/vsti_scene0559_02/Flow4RT/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "Flow4RT",
+      "res": "518x378",
+      "seconds": 6.8777031898498535,
+      "hw": "RTX 5090",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（tracks 輸出，世界座標＝第 0 幀相機）；畫在第 0 幀的像素格上",
+      "dyn_def": "rigidity 輸出幾乎全為 0，不能當分數；改以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "Flow4R 沒有公開程式碼，這裡是 Flow4RT（同作者群的公開版本）；長邊 518；相機焦距由模型輸出、主點設在影像中心；第 1 支影片（movi_1453）的秒數含 warm-up"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "0.412 – 3.03",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "6.82",
+      "動態像素比例（分數>0.5）": "35.3%",
+      "|3D 運動| 中位數 / 99%": "0.0211 / 0.166"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.025191265557315268,
+       "metric": "跨幀一致性誤差",
+       "better": "low"
+      },
+      "dyn": {
+       "value": 0.3528844533308819,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.0162128284573555,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "TrackCraft3R": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/TrackCraft3R/rgb.jpg",
+      "depth": "深度是 Depth Anything 3 給的輸入，不是此老師的輸出",
+      "dyn": "assets/vsti_scene0559_02/TrackCraft3R/dyn.jpg",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "assets/vsti_scene0559_02/TrackCraft3R/motion.jpg",
+      "motionxyz": "assets/vsti_scene0559_02/TrackCraft3R/motionxyz.jpg"
+     },
+     "meta": {
+      "teacher": "TrackCraft3R",
+      "res": "832x480",
+      "seconds": 149.5,
+      "hw": "RTX 5090，含每支重新載入 17 GB 模型",
+      "frame0_grid": true,
+      "motion_def": "第 0 幀像素從第 0 幀到第 t 幀的 3D 位移（track_map，第 0 幀相機座標）；畫在第 0 幀的像素格上",
+      "dyn_def": "沒有 mask head；以 |3D 位移| / (3% 第 0 幀中位深度) 截到 [0,1]，疊在第 0 幀上",
+      "notes": "照官方流程：深度和相機由 Depth Anything 3（DA3NESTED-GIANT-LARGE）給，當作輸入，所以這裡不顯示它的深度和相機；輸入縮成 480×832（VSTI 和 MOVi 被拉寬）；官方腳本不輸出 visibility"
+     },
+     "stats": {
+      "動態像素比例（分數>0.5）": "26.2%",
+      "|3D 運動| 中位數 / 99%": "0.0284 / 0.0845"
+     },
+     "metrics": {
+      "dyn": {
+       "value": 0.26202063927283653,
+       "metric": "靜態場景誤判率",
+       "better": "low"
+      },
+      "motion": {
+       "value": 0.010809560306370258,
+       "metric": "靜態場景假運動量",
+       "better": "low"
+      }
+     }
+    },
+    "C4G": {
+     "imgs": {
+      "rgb": "assets/vsti_scene0559_02/C4G/rgb.jpg",
+      "depth": "assets/vsti_scene0559_02/C4G/depth.jpg",
+      "dyn": "此老師沒有動態分數 / mask",
+      "flow2d": "此老師沒有 2D flow 輸出",
+      "motion": "此老師沒有逐像素 3D 運動輸出",
+      "motionxyz": "此老師沒有逐像素 3D 運動輸出",
+      "render": "assets/vsti_scene0559_02/C4G/render.jpg"
+     },
+     "meta": {
+      "teacher": "C4G",
+      "res": "224x224",
+      "seconds": 132.26088786125183,
+      "hw": "RTX 5090",
+      "psnr": 15.896477897758846,
+      "psnr_unaligned": 13.874228477478027,
+      "encoder_seconds": 0.8693625926971436,
+      "align_seconds": 131.3915252685547,
+      "motion_def": "每個時間點 2048 個 Gaussian（同一個 token 跨時間對應），沒有逐像素 3D 運動",
+      "dyn_def": "沒有動態分數",
+      "notes": "官方 checkpoint t4gs.ckpt（論文 arXiv v1 叫 C4G）；224×224 中央裁切；encoder 不吃相機，相機先用 Depth Anything 3 初始化，再用 repo 的測試時對齊（對每幀畫面最佳化）求得，所以不參加相機排名；深度是 Gaussian 渲染出來的；秒數 = encoder＋相機對齊"
+     },
+     "stats": {
+      "depth 範圍 (2–98%)": "5.99 – 126",
+      "depth 非有限值比例": "0.00%",
+      "相機路徑長（老師自己的尺度）": "13.4",
+      "重新渲染輸入幀 PSNR（相機對齊前 → 後）": "13.9 → 15.9 dB",
+      "秒數拆分": "encoder 0.87 秒＋相機對齊 131 秒"
+     },
+     "metrics": {
+      "depth": {
+       "value": 0.3548499934522455,
+       "metric": "跨幀一致性誤差",
+       "better": "low",
+       "no_rank": "相機是對畫面最佳化出來的"
+      }
+     }
     }
    },
    "group": "vsti",
@@ -5877,18 +8488,24 @@
    "cameras": "assets/vsti_scene0559_02/cameras.png",
    "ranks": {
     "depth": {
-     "4RC": 1,
-     "Track4World": 2,
-     "OmniX": 3,
-     "Any4D": 4,
-     "L4P": 5
+     "Flow4RT": 1,
+     "4RC": 2,
+     "Track4World": 3,
+     "MoRe": 4,
+     "OmniX": 5,
+     "Any4D": 6,
+     "L4P": 7
     },
     "dyn": {
-     "Any4D": 1,
-     "4RC": 2,
-     "OmniX": 3,
-     "L4P": 4,
-     "Track4World": 5
+     "MoRe": 1,
+     "Any4D": 2,
+     "4RC": 3,
+     "OmniX": 4,
+     "GeoMotion": 5,
+     "TrackCraft3R": 6,
+     "L4P": 7,
+     "Flow4RT": 8,
+     "Track4World": 9
     },
     "flow2d": {
      "Track4World": 1,
@@ -5898,7 +8515,9 @@
      "OmniX": 1,
      "Any4D": 2,
      "4RC": 3,
-     "Track4World": 4
+     "TrackCraft3R": 4,
+     "Flow4RT": 5,
+     "Track4World": 6
     },
     "speed": {
      "L4P": 1,
@@ -5922,14 +8541,18 @@
       "OmniX": 0.16586427721269179,
       "4RC": 0.10078240232542157,
       "Any4D": 0.14330855764330216,
-      "Track4World": 0.10795028880238533
+      "Track4World": 0.10795028880238533,
+      "MoRe": 0.10501534478236177,
+      "Flow4RT": 0.08024077163482664
      },
      "ranks": {
-      "4RC": 1,
-      "Track4World": 2,
-      "Any4D": 3,
-      "OmniX": 4,
-      "L4P": 5
+      "Flow4RT": 1,
+      "4RC": 2,
+      "MoRe": 3,
+      "Track4World": 4,
+      "Any4D": 5,
+      "OmniX": 6,
+      "L4P": 7
      }
     },
     "movi": {
@@ -5940,14 +8563,18 @@
       "OmniX": 0.0036203058822643396,
       "4RC": 0.0014998770493548363,
       "Any4D": 0.00493427075672931,
-      "Track4World": 0.008556434826459736
+      "Track4World": 0.008556434826459736,
+      "MoRe": 0.0033381279963076308,
+      "Flow4RT": 0.0019218277241021217
      },
      "ranks": {
       "4RC": 1,
-      "L4P": 2,
-      "OmniX": 3,
-      "Any4D": 4,
-      "Track4World": 5
+      "Flow4RT": 2,
+      "L4P": 3,
+      "MoRe": 4,
+      "OmniX": 5,
+      "Any4D": 6,
+      "Track4World": 7
      }
     },
     "r4d": {
@@ -5958,31 +8585,39 @@
       "OmniX": 0.03541640863682452,
       "4RC": 0.025240949510286253,
       "Any4D": 0.02524555310732936,
-      "Track4World": 0.05364291796771189
+      "Track4World": 0.05364291796771189,
+      "MoRe": 0.027027845700173084,
+      "Flow4RT": 0.024304914753389972
      },
      "ranks": {
       "L4P": 1,
-      "4RC": 2,
-      "Any4D": 3,
-      "OmniX": 4,
-      "Track4World": 5
+      "Flow4RT": 2,
+      "4RC": 3,
+      "Any4D": 4,
+      "MoRe": 5,
+      "OmniX": 6,
+      "Track4World": 7
      }
     }
    },
    "help": "把第 t 幀的 3D 點用老師自己的相機投影到第 t+1 幀，和老師在第 t+1 幀預測的深度比較，取相對誤差的中位數。深度和相機都對才會低；不需要真值。",
    "mean_rank": {
-    "L4P": 2.6666666666666665,
-    "OmniX": 3.6666666666666665,
-    "4RC": 1.3333333333333333,
-    "Any4D": 3.3333333333333335,
-    "Track4World": 4.0
+    "L4P": 3.6666666666666665,
+    "OmniX": 5.666666666666667,
+    "4RC": 2.0,
+    "Any4D": 5.0,
+    "Track4World": 6.0,
+    "MoRe": 4.0,
+    "Flow4RT": 1.6666666666666667
    },
    "overall": {
-    "4RC": 1,
-    "L4P": 2,
-    "Any4D": 3,
-    "OmniX": 4,
-    "Track4World": 5
+    "Flow4RT": 1,
+    "4RC": 2,
+    "L4P": 3,
+    "MoRe": 4,
+    "Any4D": 5,
+    "OmniX": 6,
+    "Track4World": 7
    }
   },
   "dyn": {
@@ -5995,14 +8630,22 @@
       "OmniX": 0.012297601332199547,
       "4RC": 3.2560284916435713e-05,
       "Any4D": 0.002354030415254905,
-      "Track4World": 0.9348155975341796
+      "Track4World": 0.9348155975341796,
+      "MoRe": 0.0,
+      "GeoMotion": 0.12924917730057692,
+      "Flow4RT": 0.31853401552062266,
+      "TrackCraft3R": 0.6354539920122196
      },
      "ranks": {
-      "4RC": 1,
-      "Any4D": 2,
-      "OmniX": 3,
-      "L4P": 4,
-      "Track4World": 5
+      "MoRe": 1,
+      "4RC": 2,
+      "Any4D": 3,
+      "OmniX": 4,
+      "GeoMotion": 5,
+      "Flow4RT": 6,
+      "L4P": 7,
+      "TrackCraft3R": 8,
+      "Track4World": 9
      }
     },
     "movi": {
@@ -6013,31 +8656,47 @@
       "OmniX": 0.6244122160618095,
       "4RC": 0.41998714158182504,
       "Any4D": 0.35757427457950997,
-      "Track4World": 0.15014880792224405
+      "Track4World": 0.15014880792224405,
+      "MoRe": 0.15364259740249386,
+      "GeoMotion": 0.5126200940459549,
+      "Flow4RT": 0.503897757315949,
+      "TrackCraft3R": 0.11951303138578176
      },
      "ranks": {
       "L4P": 1,
       "OmniX": 2,
-      "4RC": 3,
-      "Any4D": 4,
-      "Track4World": 5
+      "GeoMotion": 3,
+      "Flow4RT": 4,
+      "4RC": 5,
+      "Any4D": 6,
+      "MoRe": 7,
+      "Track4World": 8,
+      "TrackCraft3R": 9
      }
     }
    },
    "help": "VSTI 是靜態場景，算分數 > 0.5 的像素比例（理想 0）。MOVi 用真值：位置在相鄰取樣幀間移動超過 1 cm 的物體就算在動，和老師分數 > 0.5 的區域算 IoU。",
    "mean_rank": {
-    "L4P": 2.5,
-    "OmniX": 2.5,
-    "4RC": 2.0,
-    "Any4D": 3.0,
-    "Track4World": 5.0
+    "L4P": 4.0,
+    "OmniX": 3.0,
+    "4RC": 3.5,
+    "Any4D": 4.5,
+    "Track4World": 8.5,
+    "MoRe": 4.0,
+    "GeoMotion": 4.0,
+    "Flow4RT": 5.0,
+    "TrackCraft3R": 8.5
    },
    "overall": {
-    "4RC": 1,
-    "L4P": 2,
-    "OmniX": 2,
-    "Any4D": 4,
-    "Track4World": 5
+    "OmniX": 1,
+    "4RC": 2,
+    "L4P": 3,
+    "MoRe": 3,
+    "GeoMotion": 3,
+    "Any4D": 6,
+    "Flow4RT": 7,
+    "Track4World": 8,
+    "TrackCraft3R": 8
    }
   },
   "flow2d": {
@@ -6098,13 +8757,17 @@
       "OmniX": 0.0,
       "4RC": 0.0011253979755565524,
       "Any4D": 0.0006242248200578615,
-      "Track4World": 0.6495623886585236
+      "Track4World": 0.6495623886585236,
+      "Flow4RT": 0.011968336766585708,
+      "TrackCraft3R": 0.020846239989623427
      },
      "ranks": {
       "OmniX": 1,
       "Any4D": 2,
       "4RC": 3,
-      "Track4World": 4
+      "Flow4RT": 4,
+      "TrackCraft3R": 5,
+      "Track4World": 6
      }
     },
     "movi": {
@@ -6114,28 +8777,36 @@
       "OmniX": 0.9541206802237088,
       "4RC": 0.9394937466137643,
       "Any4D": 0.9073733068668144,
-      "Track4World": 0.7006811493977725
+      "Track4World": 0.7006811493977725,
+      "Flow4RT": 0.9668300457719976,
+      "TrackCraft3R": 0.7187437806506884
      },
      "ranks": {
-      "OmniX": 1,
-      "4RC": 2,
-      "Any4D": 3,
-      "Track4World": 4
+      "Flow4RT": 1,
+      "OmniX": 2,
+      "4RC": 3,
+      "Any4D": 4,
+      "TrackCraft3R": 5,
+      "Track4World": 6
      }
     }
    },
    "help": "VSTI：靜態場景每個像素的 |3D 運動| 中位數除以中位深度（理想 0）。MOVi：用 |3D 運動| 區分真值在動／不動的像素，算 AUROC（0.5 = 亂猜、1 = 完全分開）。",
    "mean_rank": {
-    "OmniX": 1.0,
-    "4RC": 2.5,
-    "Any4D": 2.5,
-    "Track4World": 4.0
+    "OmniX": 1.5,
+    "4RC": 3.0,
+    "Any4D": 3.0,
+    "Track4World": 6.0,
+    "Flow4RT": 2.5,
+    "TrackCraft3R": 5.0
    },
    "overall": {
     "OmniX": 1,
-    "4RC": 2,
-    "Any4D": 2,
-    "Track4World": 4
+    "Flow4RT": 2,
+    "4RC": 3,
+    "Any4D": 3,
+    "TrackCraft3R": 5,
+    "Track4World": 6
    }
   },
   "motionxyz": {
@@ -6147,28 +8818,36 @@
       "OmniX": 0.49676922480678853,
       "4RC": 0.6164448789030669,
       "Any4D": 0.5631185135309618,
-      "Track4World": 0.524924035697186
+      "Track4World": 0.524924035697186,
+      "Flow4RT": 0.7203746671676774,
+      "TrackCraft3R": -0.017062903630294973
      },
      "ranks": {
-      "4RC": 1,
-      "Any4D": 2,
-      "Track4World": 3,
-      "OmniX": 4
+      "Flow4RT": 1,
+      "4RC": 2,
+      "Any4D": 3,
+      "Track4World": 4,
+      "OmniX": 5,
+      "TrackCraft3R": 6
      }
     }
    },
    "help": "MOVi 每個在動的物體：老師在該物體像素上的平均 3D 運動向量，和真值物體位移，都換到該幀相機座標後算 cos（1 = 方向完全一致）。",
    "mean_rank": {
-    "OmniX": 4.0,
-    "4RC": 1.0,
-    "Any4D": 2.0,
-    "Track4World": 3.0
+    "OmniX": 5.0,
+    "4RC": 2.0,
+    "Any4D": 3.0,
+    "Track4World": 4.0,
+    "Flow4RT": 1.0,
+    "TrackCraft3R": 6.0
    },
    "overall": {
-    "4RC": 1,
-    "Any4D": 2,
-    "Track4World": 3,
-    "OmniX": 4
+    "Flow4RT": 1,
+    "4RC": 2,
+    "Any4D": 3,
+    "Track4World": 4,
+    "OmniX": 5,
+    "TrackCraft3R": 6
    }
   },
   "camera": {
@@ -6181,31 +8860,39 @@
       "OmniX": 0.006607867185261076,
       "4RC": 0.004010928076943014,
       "Any4D": 0.02911426881711112,
-      "Track4World": 0.016111929076585145
+      "Track4World": 0.016111929076585145,
+      "MoRe": 0.013713746909073293,
+      "Flow4RT": 0.00497069668379018
      },
      "ranks": {
       "4RC": 1,
-      "OmniX": 2,
-      "L4P": 3,
-      "Track4World": 4,
-      "Any4D": 5
+      "Flow4RT": 2,
+      "OmniX": 3,
+      "L4P": 4,
+      "MoRe": 5,
+      "Track4World": 6,
+      "Any4D": 7
      }
     }
    },
    "help": "MOVi 真值相機：兩條軌跡都以第 0 幀為原點，做相似變換對齊後算位置誤差 RMSE，再除以真值路徑長；另列旋轉誤差（度）。",
    "mean_rank": {
-    "L4P": 3.0,
-    "OmniX": 2.0,
+    "L4P": 4.0,
+    "OmniX": 3.0,
     "4RC": 1.0,
-    "Any4D": 5.0,
-    "Track4World": 4.0
+    "Any4D": 7.0,
+    "Track4World": 6.0,
+    "MoRe": 5.0,
+    "Flow4RT": 2.0
    },
    "overall": {
     "4RC": 1,
-    "OmniX": 2,
-    "L4P": 3,
-    "Track4World": 4,
-    "Any4D": 5
+    "Flow4RT": 2,
+    "OmniX": 3,
+    "L4P": 4,
+    "MoRe": 5,
+    "Track4World": 6,
+    "Any4D": 7
    }
   },
   "speed": {
@@ -6265,7 +8952,7 @@
      }
     }
    },
-   "help": "單支影片（16 幀）一次推論的秒數，H100。",
+   "help": "單支影片（16 幀）一次推論的秒數，H100。MoRe、GeoMotion、Flow4RT、TrackCraft3R、C4G 是在 RTX 5090 上跑的，秒數列在各自的圖上，不參加這一項排名。",
    "mean_rank": {
     "L4P": 1.0,
     "OmniX": 3.0,
@@ -6281,5 +8968,6 @@
     "4RC": 5
    }
   }
- }
+ },
+ "built_5090": "2026-12-12 15:57"
 }

@@ -126,9 +126,10 @@ a.itemlink{color:var(--acc)}
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const COLORS = {"L4P":"#7f7f7f","OmniX":"#d62728","4RC":"#1f77b4","Any4D":"#2ca02c","Track4World":"#9467bd","MoSE3":"#e377c2"};
-const ROWS = [["rgb","輸入"],["depth","Depth"],["dyn","動態分數 / mask"],["flow2d","2D flow"],["motion","3D 運動大小"],["motionxyz","3D 運動方向"]];
-const ROWHELP = {rgb:"老師前處理後實際吃進去的 16 幀（第幾格 = 學生的第幾幀）",depth:"逆深度，每位老師整段 16 幀用同一個色階；顏色越暖越近",dyn:"紅色越深 = 動態分數越高；沒有 mask head 的老師由 3D 位移大小換算（見下方定義）",flow2d:"HSV：色相 = 方向、飽和度 = 大小（整段同一尺度）",motion:"每個像素的 3D 位移大小，整段同一色階；靜態場景理想上應全黑",motionxyz:"位移向量 (x,y,z) 映射到 (R,G,B)，灰色 = 不動"};
+const COLORS = {"L4P":"#7f7f7f","OmniX":"#d62728","4RC":"#1f77b4","Any4D":"#2ca02c","Track4World":"#9467bd","MoSE3":"#e377c2","MoRe":"#17becf","GeoMotion":"#bcbd22","Flow4RT":"#8c564b","TrackCraft3R":"#ff7f0e","C4G":"#393b79"};
+const hwOf = i => i.meta.hw ? `（${i.meta.hw}）` : "";
+const ROWS = [["rgb","輸入"],["depth","Depth"],["dyn","動態分數 / mask"],["flow2d","2D flow"],["motion","3D 運動大小"],["motionxyz","3D 運動方向"],["render","重新渲染（C4G）"]];
+const ROWHELP = {rgb:"老師前處理後實際吃進去的 16 幀（第幾格 = 學生的第幾幀）",depth:"逆深度，每位老師整段 16 幀用同一個色階；顏色越暖越近",dyn:"紅色越深 = 動態分數越高；沒有 mask head 的老師由 3D 位移大小換算（見下方定義）",flow2d:"HSV：色相 = 方向、飽和度 = 大小（整段同一尺度）",motion:"每個像素的 3D 位移大小，整段同一色階；靜態場景理想上應全黑",motionxyz:"位移向量 (x,y,z) 映射到 (R,G,B)，灰色 = 不動",render:"只有 C4G：用它每個時間點的 2048 個 Gaussian，從對齊後的相機重新畫出輸入畫面（224×224 中央裁切）；越接近上面的輸入，表示 Gaussian 越完整"};
 const D = await (await fetch("data.json")).json();
 const C = await fetch("classic.json").then(r => r.ok ? r.json() : null).catch(() => null);
 const F = await fetch("features.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -141,7 +142,7 @@ let vi = 0, row = "depth", teacher = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
-$("#sub").textContent = `${D.videos.length} 支影片 × ${D.teachers.length} 位老師（${D.teachers.join("、")}）。每支影片用 NVILA 學生的取樣方式 np.linspace(0, N−1, 16) 取 16 幀，直接餵給各老師。產生時間 ${D.built}。`;
+$("#sub").textContent = `${D.videos.length} 支影片 × ${D.teachers.length} 位老師（${D.teachers.join("、")}）。每支影片用 NVILA 學生的取樣方式 np.linspace(0, N−1, 16) 取 16 幀，直接餵給各老師。產生時間 ${D.built}。${D.built_5090 ? `MoRe、GeoMotion、Flow4RT、TrackCraft3R、C4G 在 RTX 5090 上跑，${D.built_5090} 加入；這 5 位只有靜態圖，沒有動畫和 3D 點雲。` : ""}`;
 
 const ITEMS = [["depth", "Depth＋相機一致性"], ["dyn", "動態分數"], ["flow2d", "2D flow"], ["motion", "3D 運動大小"], ["motionxyz", "3D 運動方向"], ["camera", "相機（對真值）"], ["speed", "速度"]];
 const GROUPS = {vsti: "VSTI", movi: "MOVi", r4d: "R4D"};
@@ -185,13 +186,16 @@ const ab = document.createElement("button"); ab.className = "t"; ab.dataset.k = 
 ab.onclick = () => { row = "__all"; draw(); }; $("#rbar").appendChild(ab);
 
 function stripHTML(t, k, info) {
+  if (k === "render" && !info?.imgs?.render) return "";
   if (!info || info.error) return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t}</div><div class="miss">${esc(info ? info.error : "沒有資料")}</div></div>`;
   const src = info.imgs[k];
   const lab = ROWS.find(r => r[0] === k)[1];
   if (!src || !src.endsWith(".jpg")) return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t} <small>${lab}</small></div><div class="miss">${esc(src || "沒有輸出")}</div></div>`;
   const v = D.videos[vi], mk = info.metrics?.[k], rk = v.ranks?.[k]?.[t], n = v.ranks?.[k] ? Object.keys(v.ranks[k]).length : 0;
-  const badge = mk ? `<span class="badge">本片 ${medal(rk)} 第 ${rk}／${n} 名 · ${esc(mk.metric)} ${fmt(mk.value)}</span>` : "";
-  return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t} <small>${lab} · ${esc(info.meta.res)} · ${info.meta.seconds?.toFixed?.(2) ?? "?"} 秒</small>${badge}</div><img loading="lazy" src="${src}" data-gif="${info.imgs[k + "_gif"]}" alt="${t} ${lab}"></div>`;
+  const badge = !mk ? (k === "render" && info.meta.psnr != null ? `<span class="badge">PSNR ${info.meta.psnr.toFixed(1)} dB</span>` : "")
+    : mk.no_rank ? `<span class="badge">${esc(mk.metric)} ${fmt(mk.value)} · 不排名：${esc(mk.no_rank)}</span>`
+    : `<span class="badge">本片 ${medal(rk)} 第 ${rk}／${n} 名 · ${esc(mk.metric)} ${fmt(mk.value)}</span>`;
+  return `<div class="strip"><div class="name"><span class="dot" style="background:${COLORS[t]}"></span>${t} <small>${lab} · ${esc(info.meta.res)} · ${info.meta.seconds?.toFixed?.(2) ?? "?"} 秒${hwOf(info)}</small>${badge}</div><img loading="lazy" src="${src}" data-gif="${info.imgs[k + "_gif"]}" alt="${t} ${lab}"></div>`;
 }
 
 function draw() {
@@ -205,7 +209,7 @@ function draw() {
     for (const t of D.teachers) { h += `<h2 style="margin-top:14px">${t}</h2>`; for (const [k] of ROWS) h += stripHTML(t, k, v.teachers[t]); }
   } else {
     h += `<div class="meta" style="margin-bottom:6px">${ROWHELP[row]}。點圖放大；放大後再點一次看動畫。</div>`;
-    if (row !== "rgb") h += `<details class="rank" open><summary>這一項的排名（全部影片）</summary>${rankTable(row)}</details>`;
+    if (row !== "rgb" && row !== "render") h += `<details class="rank" open><summary>這一項的排名（全部影片）</summary>${rankTable(row)}</details>`;
     for (const t of D.teachers) h += stripHTML(t, row, v.teachers[t]);
   }
   $("#strips").innerHTML = h;
@@ -217,7 +221,7 @@ function draw() {
   for (const t of D.teachers) {
     const i = v.teachers[t];
     if (!i || i.error) { st += `<tr><td>${t}</td><td colspan=3 class="miss">${esc(i ? i.error : "")}</td></tr>`; continue; }
-    st += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td><td>${esc(i.meta.res)}</td><td>${i.meta.seconds?.toFixed?.(2) ?? ""}</td><td>${Object.entries(i.stats).map(([a, b]) => `${esc(a)}：${esc(b)}`).join("<br>")}</td></tr>`;
+    st += `<tr><td><span class="dot" style="background:${COLORS[t]}"></span>${t}</td><td>${esc(i.meta.res)}</td><td>${i.meta.seconds?.toFixed?.(2) ?? ""}${hwOf(i)}</td><td>${Object.entries(i.stats).map(([a, b]) => `${esc(a)}：${esc(b)}`).join("<br>")}</td></tr>`;
   }
   $("#stats").innerHTML = st + "</table>";
   let df = `<table><tr><th>老師</th><th>3D 運動的定義</th><th>動態分數的定義</th><th>備註</th></tr>`;
