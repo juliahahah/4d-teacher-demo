@@ -461,11 +461,13 @@ document.addEventListener("click", e => {
 
 // ---------------- three.js viewer
 const el = $("#viewer");
-const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(devicePixelRatio);
-el.appendChild(renderer.domElement);
+// Without WebGL only the interactive viewer is lost; the rest of the page must still render.
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(devicePixelRatio); el.appendChild(renderer.domElement); }
+catch (err) { console.warn("WebGL unavailable, 3D viewer disabled:", err); el.innerHTML = `<div class="miss">這個瀏覽器沒有開啟 WebGL，互動 3D 檢視無法顯示（頁面其他內容不受影響）。請改用一般的 Chrome／Edge，並確認已開啟硬體加速。</div>`; }
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0e0e12);
 const cam = new THREE.PerspectiveCamera(55, 1, 0.001, 100); cam.up.set(0, -1, 0);
-const ctl = new OrbitControls(cam, renderer.domElement);
+const ctl = new OrbitControls(cam, renderer ? renderer.domElement : el);
 let S = null, groups = {};
 function homeView() {
   // look at the median of frame-0 points from behind and above the first camera
@@ -478,10 +480,10 @@ function homeView() {
   ctl.target.set(...m); cam.position.set(m[0] * 0.3, m[1] - 0.6 * r, -0.9 * r); ctl.update();
 }
 homeView();
-function resize() { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+function resize() { const w = el.clientWidth, h = el.clientHeight; if (!renderer) return; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener("resize", resize); resize();
 $("#adv3d").addEventListener("toggle", () => { resize(); homeView(); });
-(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+if (renderer) (function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
 
 function clear() { for (const g of Object.values(groups)) scene.remove(g); groups = {}; }
 function frameCloud(f, useDyn) {
